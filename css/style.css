@@ -24,9 +24,9 @@
     --welcome-sub:#123a7d; --welcome-note:#5a6b87;
     --welcome-btn-bg:#ffb3c6; --welcome-btn-ink:#10264d;
     --welcome-shadow:0 30px 70px rgba(16,42,84,.26); --welcome-focus:#1e5aa8;
-    --btn-track:#e1eaf6; --btn-active-bg:#fcfdff; --btn-active-ink:#10264d;
+    --btn-track:#e1eaf6; --btn-active-bg:#f7ead2; --btn-active-ink:#10264d;
     --btn-active-shadow:0 2px 0 rgba(120,150,195,.40),0 4px 12px rgba(16,42,84,.16);
-    --btn-bg:#fcfdff; --btn-ink:#1e5aa8; --btn-border:#c9d8ec;
+    --btn-bg:#f7ead2; --btn-ink:#1e5aa8; --btn-border:#c9d8ec;
     --btn-shadow:0 3px 0 #c3d4ea,0 6px 14px rgba(16,42,84,.08);
     --btn-shadow-press:0 1px 0 #c3d4ea,0 3px 8px rgba(16,42,84,.08);
     --btn-primary-bg:#1e5aa8; --btn-primary-ink:#ffffff;
@@ -34,7 +34,7 @@
     --btn-primary-shadow-press:0 1px 0 #123a7d,0 4px 10px rgba(30,90,168,.22);
     --btn-pink-shadow:0 3px 0 #e07a9a,0 8px 18px rgba(229,107,156,.35);
     --btn-pink-shadow-press:0 1px 0 #e07a9a,0 4px 10px rgba(229,107,156,.30);
-    --option-bg:#fcfdff;
+    --option-bg:#f7ead2;
     --cream:#f7ead2; --ok-fill:#ffd3e0; --ok-fill-ink:#14294f; --ok-fill-accent:#a82c5c; --ok-fill-muted:#6b4457;
     --wrong-bg:#0d3268; --wrong-ink:#f7ead2; --wrong-border:#0d3268; --wrong-badge-bg:#f7ead2; --wrong-badge-ink:#0d3268;
   }
@@ -57,7 +57,7 @@
     --welcome-sub:#dbe7f7; --welcome-note:#a9bcd8;
     --welcome-btn-bg:#ffb3c6; --welcome-btn-ink:#10264d;
     --welcome-shadow:0 30px 70px rgba(0,0,0,.5); --welcome-focus:#a8c8f2;
-    --btn-track:#0d2a57; --btn-active-bg:#eaf1fc; --btn-active-ink:#0e2547;
+    --btn-track:#0d2a57; --btn-active-bg:#f7ead2; --btn-active-ink:#0e2547;
     --btn-active-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.35);
     --btn-bg:#10294f; --btn-ink:#a8c8f2; --btn-border:#27497c;
     --btn-shadow:0 3px 0 #04122a,0 6px 14px rgba(0,0,0,.28);
