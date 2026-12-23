@@ -325,6 +325,43 @@
   .vn-result audio{width:100%;display:block}
   .vn-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .vn-actions .chip-btn{text-decoration:none}
+  /* Koreksi pengucapan langsung (pengenal suara browser, de-DE) */
+  .vn-live{margin:12px 0 0;border:1.5px dashed var(--line);border-radius:14px;padding:12px 15px;background:var(--bg);line-height:1.55;font-size:15px}
+  .vn-live .vn-live-label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .vn-live .vn-live-text{font-weight:700;overflow-wrap:break-word}
+  .vn-live .vn-live-text:empty::after{content:"…";color:var(--muted)}
+  .vn-correction{margin-top:14px;border-radius:16px;padding:17px 18px;line-height:1.6;font-size:15px;border:1.5px solid var(--line);background:var(--bg)}
+  .vn-correction.good{background:var(--romantic-bg);border-color:var(--romantic-border);box-shadow:var(--romantic-shadow)}
+  .vn-correction.mid{background:var(--sky-soft)}
+  .vn-correction.low{background:var(--romantic-bg);border-color:#ff8fab;border-style:dashed}
+  .vn-corr-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .vn-score{flex:none;width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface);border:2.5px solid var(--ok);color:var(--ink);line-height:1}
+  .vn-correction.mid .vn-score{border-color:var(--sky)}
+  .vn-correction.low .vn-score{border-color:#ff8fab}
+  .vn-score b{font-size:21px;font-weight:800}
+  .vn-score small{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .vn-verdict{flex:1;min-width:180px}
+  .vn-verdict b{display:block;font-family:"Poppins",system-ui,sans-serif;font-style:italic;font-weight:600;font-size:20px;line-height:1.3;color:var(--love)}
+  .vn-correction.mid .vn-verdict b{color:var(--ink)}
+  .vn-verdict span{color:var(--muted);font-size:14px;line-height:1.55}
+  .vn-corr-label{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+  .vn-words{display:flex;flex-wrap:wrap;gap:6px}
+  .vn-word{border-radius:99px;padding:5px 12px;font-weight:700;font-size:15px;border:1.5px solid transparent;overflow-wrap:break-word}
+  .vn-word.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+  .vn-word.close{background:var(--art-das-bg);border-color:var(--art-das);color:var(--ink)}
+  .vn-word.miss{background:var(--red-soft);border-color:var(--red);color:var(--ink);text-decoration:line-through;text-decoration-thickness:2px}
+  .vn-heard{margin:0;font-weight:600;overflow-wrap:break-word}
+  .vn-heard .vn-extra{color:var(--red);font-weight:800}
+  .vn-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .vn-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .vn-legend .lg-ok{background:var(--ok)}
+  .vn-legend .lg-close{background:var(--art-das)}
+  .vn-legend .lg-miss{background:var(--red)}
+  .vn-tips{margin:6px 0 0;padding-left:19px;display:grid;gap:6px;font-size:14.5px;line-height:1.6}
+  .vn-baca-line{margin:10px 0 0;font-size:14.5px}
+  .vn-baca-line b{background:var(--surface-2);border:1px dashed var(--line);border-radius:9px;padding:3px 9px;display:inline-block;margin-top:3px}
+  .vn-corr-note{margin:13px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+
 
   /* ===== Kucing penyemangat ===== */
   .hero{display:flex;gap:18px;align-items:flex-start}
