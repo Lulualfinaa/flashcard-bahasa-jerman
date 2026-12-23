@@ -8,5 +8,5 @@
   } catch(e){}
   document.documentElement.setAttribute("data-theme", t);
   var m = document.getElementById("themeColorMeta");
-  if (m) m.setAttribute("content", t === "dark" ? "#081226" : "#f6efe3");
+  if (m) m.setAttribute("content", t === "dark" ? "#141631" : "#f6f1f8");
 })();
