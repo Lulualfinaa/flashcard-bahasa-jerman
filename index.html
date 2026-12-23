@@ -577,6 +577,63 @@
   .skel-btn.mid{width:150px}
   .skel-label{margin:22px 0 0;text-align:center;color:var(--muted);font-size:14px;font-weight:700}
   @media (max-width:640px){ .skel-tabs{grid-template-columns:repeat(3,1fr)} .skel-card{height:340px} }
+  /* ===== Panduan der · die · das ===== */
+  :root, :root[data-theme="light"]{
+    --art-der:#1d4ed8; --art-der-bg:#e3ebfb;
+    --art-die:#b83a63; --art-die-bg:#ffe0ea;
+    --art-das:#8a5f00; --art-das-bg:#f7e8bd;
+  }
+  :root[data-theme="dark"]{
+    --art-der:#8db4ff; --art-der-bg:#1c3568;
+    --art-die:#ffb3c6; --art-die-bg:#3d2148;
+    --art-das:#ffd97a; --art-das-bg:#3a2f14;
+  }
+  /* Artikel di muka kartu diwarnai: der biru, die pink, das emas */
+  .face.front .art-der{color:#8db4ff;font-weight:700}
+  .face.front .art-die{color:#ffb3c6;font-weight:700}
+  .face.front .art-das{color:#ffd97a;font-weight:700}
+  .artikel-dots{display:inline-flex;gap:4px;vertical-align:middle}
+  .artikel-dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .artikel-dots .d-der{background:#2563eb}
+  .artikel-dots .d-die{background:#ff8fab}
+  .artikel-dots .d-das{background:#e8a812}
+  .artikel-guide{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:16px;
+  }
+  .artikel-guide h2{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(23px,5.4vw,30px);margin:0 0 8px;font-weight:600;line-height:1.25}
+  .artikel-guide .sub{color:var(--muted);line-height:1.65;margin:0 0 18px;font-size:15px}
+  .artikel-grid{display:grid;gap:12px}
+  @media (min-width:640px){ .artikel-grid{grid-template-columns:repeat(3,1fr)} }
+  .artikel-col{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+  .artikel-col h3{margin:0 0 2px;font-size:26px;font-weight:700;line-height:1.2}
+  .artikel-col .art-kind{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--muted)}
+  .artikel-col.der h3{color:var(--art-der)}
+  .artikel-col.die h3{color:var(--art-die)}
+  .artikel-col.das h3{color:var(--art-das)}
+  .artikel-col ul{margin:0;padding-left:18px;display:grid;gap:9px;font-size:14px;line-height:1.55}
+  .artikel-col li::marker{color:var(--muted)}
+  .artikel-paket{margin:14px 0 0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.6}
+  .artikel-col.der .artikel-paket{background:var(--art-der-bg);color:var(--art-der)}
+  .artikel-col.die .artikel-paket{background:var(--art-die-bg);color:var(--art-die)}
+  .artikel-col.das .artikel-paket{background:var(--art-das-bg);color:var(--art-das)}
+  .artikel-paket small{display:block;font-weight:600;opacity:.85}
+  .artikel-steps{margin:18px 0 0;border:1.5px dashed var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}
+  .artikel-steps h3,.artikel-change h3{margin:0 0 10px;font-size:17px}
+  .artikel-steps ol{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14.5px;line-height:1.6}
+  .artikel-change{margin:18px 0 0}
+  .artikel-change p{color:var(--muted);line-height:1.65;margin:0 0 12px;font-size:14.5px}
+  .change-rows{display:grid;gap:8px}
+  .change-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14.5px;line-height:1.5}
+  .change-row .change-label{font-weight:800;min-width:150px}
+  .change-row .change-ex{color:var(--muted);flex-basis:100%}
+  @media (min-width:640px){ .change-row .change-ex{flex-basis:auto} }
+  .art-chip{font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px}
+  .art-chip.der{background:var(--art-der-bg);color:var(--art-der)}
+  .art-chip.die{background:var(--art-die-bg);color:var(--art-die)}
+  .art-chip.das{background:var(--art-das-bg);color:var(--art-das)}
+  .artikel-tip{margin:18px 0 0;background:var(--romantic-bg);border:1.5px dashed var(--romantic-border);border-radius:16px;padding:15px 18px;line-height:1.65;font-size:14.5px}
+  .artikel-tip b{color:var(--love)}
   @media (prefers-reduced-motion:reduce){
     .skeleton-screen{display:none}
     .face,.face.back{transition:none}
@@ -714,6 +771,64 @@
   </div>
 
   <section class="panel" id="panel-deck" aria-label="Flashcard">
+    <div class="artikel-guide" id="artikelGuide" hidden aria-label="Panduan kapan memakai der, die, dan das">
+      <h2>Kapan pakai <span style="color:var(--art-der)">der</span>, <span style="color:var(--art-die)">die</span>, <span style="color:var(--art-das)">das</span>?</h2>
+      <p class="sub">Tenang, Schatz — ketuker der/die/das itu normal banget, semua yang belajar Deutsch pernah di fase ini. Setiap kata benda punya “jenis” gramatikal: <b>der</b> maskulin, <b>die</b> feminin, <b>das</b> netral. Untuk benda, jenisnya sering nggak masuk akal (meja itu der, pintu itu die), jadi cara paling aman: <b>hafalkan artikelnya bareng katanya</b>, kayak satu paket — bukan “Kaffee” saja, tapi “der Kaffee”. Pola di bawah ini bantu kamu menebak kata baru.</p>
+      <div class="artikel-grid">
+        <div class="artikel-col der">
+          <h3>der</h3>
+          <p class="art-kind">maskulin · biru · dibaca “der”</p>
+          <ul>
+            <li>Orang laki-laki: <b>der Mann</b>, <b>der Vater</b>, <b>der Bruder</b>, <b>der Lehrer</b></li>
+            <li>Hari, bulan, musim: <b>der Montag</b>, <b>der Januar</b>, <b>der Sommer</b></li>
+            <li>Sering berakhiran <b>-er</b> (orang/alat): <b>der Lehrer</b>, <b>der Computer</b> — tapi hati-hati, <b>das Fenster</b> dan <b>die Mutter</b> pengecualian</li>
+          </ul>
+          <p class="artikel-paket">der Kaffee · der Zucker · der Morgen<small>Paket biru dari kartu Kosakata bab 1</small></p>
+        </div>
+        <div class="artikel-col die">
+          <h3>die</h3>
+          <p class="art-kind">feminin · pink · dibaca “di”</p>
+          <ul>
+            <li>Orang perempuan, apalagi berakhiran <b>-in</b>: <b>die Frau</b>, <b>die Mutter</b>, <b>die Lehrerin</b>, <b>die Freundin</b></li>
+            <li>Akhiran <b>-ung, -heit, -keit, -schaft, -ion</b>: <b>die Wohnung</b>, <b>die Rechnung</b>, <b>die Freiheit</b>, <b>die Information</b></li>
+            <li>Banyak kata berakhiran <b>-e</b>: <b>die Lampe</b>, <b>die Tasche</b>, <b>die Woche</b> — pengecualian: <b>der Name</b>, <b>das Ende</b></li>
+            <li><b>Semua jamak</b> pakai die: <b>die Kinder</b>, <b>die Bücher</b>, <b>die Frauen</b></li>
+          </ul>
+          <p class="artikel-paket">die Milch · die Sprache · die Woche<small>Paket pink dari kartu Kosakata</small></p>
+        </div>
+        <div class="artikel-col das">
+          <h3>das</h3>
+          <p class="art-kind">netral · emas · dibaca “das”</p>
+          <ul>
+            <li>Akhiran <b>-chen / -lein</b> selalu das: <b>das Mädchen</b> (gadis), <b>das Brötchen</b> (roti kecil) — iya, gadis pun das, jangan kaget</li>
+            <li>Kata kerja yang jadi kata benda: <b>das Essen</b> (makanan), <b>das Lernen</b> (belajar)</li>
+            <li>Sering berakhiran <b>-o, -um, -ment</b>: <b>das Auto</b>, <b>das Foto</b>, <b>das Büro</b>, <b>das Dokument</b></li>
+            <li>Anak &amp; bayi: <b>das Kind</b>, <b>das Baby</b></li>
+          </ul>
+          <p class="artikel-paket">das Jahr · das Geld · das Wochenende<small>Paket emas dari kartu Kosakata</small></p>
+        </div>
+      </div>
+      <div class="artikel-steps">
+        <h3>Cara nebak cepat kalau ketemu kata baru</h3>
+        <ol>
+          <li><b>Jamak?</b> Langsung <b>die</b>. Beres.</li>
+          <li><b>Akhirannya jelas?</b> -ung/-heit/-keit/-in → <b>die</b>; -chen/-lein → <b>das</b>.</li>
+          <li><b>Orang?</b> Laki-laki → <b>der</b>, perempuan → <b>die</b> (kecuali das Mädchen).</li>
+          <li><b>Masih ragu?</b> Jangan tebak dari arti Indonesianya — cek kamus/kartunya, lalu hafalkan paketnya sekalian. Salah artikel tetap dipahami kok, jadi berani ngomong aja dulu, sayang.</li>
+        </ol>
+      </div>
+      <div class="artikel-change">
+        <h3>Artikelnya bisa berubah bentuk, lho</h3>
+        <p>Ini yang sering bikin bingung: kata yang sama artikelnya beda-beda tergantung posisi di kalimat. Yang berubah paling sering cuma kelompok <b>der</b>.</p>
+        <div class="change-rows">
+          <div class="change-row"><span class="change-label">Subjek (biasa)</span><span class="art-chip der">der</span><span class="art-chip die">die</span><span class="art-chip das">das</span><span class="art-chip die">die (jamak)</span><span class="change-ex">Der Kaffee ist heiß. Die Milch ist kalt.</span></div>
+          <div class="change-row"><span class="change-label">Objek (Akkusativ)</span><span class="art-chip der">den</span><span class="art-chip die">die</span><span class="art-chip das">das</span><span class="art-chip die">die (jamak)</span><span class="change-ex">Ich möchte <b>einen</b> Kaffee. Ich sehe <b>den</b> Mann. Cuma der yang berubah.</span></div>
+          <div class="change-row"><span class="change-label">Dativ (mit/zu/von/bei selalu; in/auf kalau lokasi “di mana?”)</span><span class="art-chip der">dem</span><span class="art-chip die">der</span><span class="art-chip das">dem</span><span class="art-chip die">den (jamak)</span><span class="change-ex">mit <b>dem</b> Bus · in <b>der</b> Küche (di dapur) · auf <b>dem</b> Tisch (di atas meja). Kalau arah “ke mana?”, in/auf pakai Akkusativ: in <b>die</b> Küche, auf <b>den</b> Tisch.</span></div>
+          <div class="change-row"><span class="change-label">ein / eine (sebuah)</span><span class="art-chip der">ein</span><span class="art-chip die">eine</span><span class="art-chip das">ein</span><span class="change-ex">ein Tisch (der) · eine Tür (die) · ein Buch (das). Pola yang sama untuk mein/meine dan kein/keine.</span></div>
+        </div>
+      </div>
+      <p class="artikel-tip"><b>Trik warnanya, Schatz:</b> bayangkan der itu biru, die itu pink, das itu emas. Di kartu Kosakata dan Kalimat, artikelnya sudah kuwarnai begitu — jadi mata kamu lama-lama hafal warnanya duluan, artikelnya nyusul sendiri. Pelan-pelan aja, aku temenin. 💙</p>
+    </div>
     <div class="toolbar">
       <p class="counter" id="counter" style="margin:0">Kartu 1 <span>dari –</span></p>
       <div class="tool-btns">
@@ -737,6 +852,7 @@
         <button type="button" data-filter="belum" aria-pressed="false">Belum hafal</button>
         <button type="button" data-filter="hafal" aria-pressed="false">Sudah hafal</button>
       </div>
+      <button class="chip-btn" id="btnArtikelGuide" type="button"><span class="artikel-dots" aria-hidden="true"><i class="d-der"></i><i class="d-die"></i><i class="d-das"></i></span>Bingung der · die · das?</button>
     </div>
     <div class="scene" id="scene">
       <div class="card" id="card" role="button" tabindex="0" aria-label="Kartu flashcard. Ketuk untuk membalik kartu.">
@@ -1200,7 +1316,7 @@
     {bab:6,de:"Ich kann Deutsch sprechen.",id:"Kata kerja modal: können/müssen/wollen",baca:"ikh kan doitsh shpre-khen",note:"Modal di posisi 2, kata kerja utama bentuk dasar di akhir.\nIch muss heute arbeiten. Ich will reisen."},
     {bab:6,de:"ich kann · ich muss · ich will · ich darf",id:"Konjugasi modal (ich = er)",baca:"ikh kan, ikh mus, ikh vil, ikh darf",note:"können: kann/kannst/kann\nmüssen: muss/musst/muss\nwollen: will/willst/will · dürfen: darf/darfst/darf\nmöchten: möchte/möchtest/möchte"},
     {bab:6,de:"Komm! · Kommt! · Kommen Sie!",id:"Perintah (Imperativ)",baca:"kom, komt, ko-men zi",note:"du: Komm! Geh! (tanpa -st)\nihr: Kommt! Geht!\nSie: Kommen Sie! Gehen Sie!"},
-    {bab:7,de:"der Tisch · die Tür · das Buch",id:"Artikel der/die/das — hafalkan bareng katanya",baca:"der tish, di tyr, das bukh",note:"Tidak ada aturan pasti. Selalu hafal: der Kaffee, die Milch, das Wasser.\nJamak selalu die: die Tische, die Bücher."},
+    {bab:7,de:"der Tisch · die Tür · das Buch",id:"Artikel der/die/das — hafalkan bareng katanya",baca:"der tish, di tyr, das bukh",note:"der = maskulin (biru) · die = feminin (pink) · das = netral (emas).\nPanduan lengkap kapan pakainya ada di atas kartu ini di tab Grammatik — ketuk tombol “Bingung der · die · das?”.\nJamak selalu die: die Tische, die Bücher."},
     {bab:7,de:"ein Tisch · eine Tür · ein Buch",id:"Artikel tak tentu ein/eine",baca:"ain tish, ai-ne tyr, ain bukh",note:"ein + der/das · eine + die\nDas ist ein Tisch. Das ist eine Tür."},
     {bab:7,de:"auf dem Tisch · in der Küche",id:"Lokasi: in/an/auf + Dativ",baca:"auf dem tish, in der ky-khe",note:"der→dem · die→der · das→dem\nin dem = im · an dem = am · zu dem = zum · zu der = zur\nDas Buch liegt auf dem Tisch."},
     {bab:7,de:"neben, vor, hinter, zwischen, unter, über",id:"Preposisi tempat lain",baca:"ne-ben, for, hin-ter, tsvi-shen, un-ter, y-ber",note:"neben dem Bad = di samping kamar mandi\nvor dem Haus = di depan rumah\nhinter der Schule = di belakang sekolah"},
@@ -1660,7 +1776,24 @@
       filename: "vn-" + slugify(c.de)
     }));
   }
+  /* Artikel diwarnai biar nempel: der biru, die pink, das emas */
+  function highlightArticles(el, text){
+    el.innerHTML = "";
+    var parts = String(text).split(/\b(der|die|das|Der|Die|Das)\b/);
+    parts.forEach(function(part){
+      var low = part.toLowerCase();
+      if(low === "der" || low === "die" || low === "das"){
+        var s = document.createElement("span");
+        s.className = "art-" + low;
+        s.textContent = part;
+        el.appendChild(s);
+      }else if(part){
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
   function renderDeck(){
+    $("artikelGuide").hidden = mode !== "grammatik";
     $("statKalimat").textContent = KALIMAT.length;
     $("statKosakata").textContent = KOSAKATA.length;
     $("statGrammatik").textContent = GRAMMATIK.length;
@@ -1694,7 +1827,7 @@
     $("progressBar").style.width = ((pos[mode]+1)/vis.length*100) + "%";
     $("frontTag").textContent = BAB[c.bab] || "";
     var ft = $("frontText");
-    ft.textContent = c.de;
+    highlightArticles(ft, c.de);
     ft.className = "de" + (mode==="kosakata" ? " word" : "");
     $("backArti").textContent = c.id;
     $("backBaca").textContent = c.baca;
@@ -1759,6 +1892,14 @@
   $("btnListen").addEventListener("click", function(){
     var vis = visibleIndices(); if(!vis.length) return;
     playVoice(cardAudioSrc(mode, vis[pos[mode]]), this);
+  });
+  $("btnArtikelGuide").addEventListener("click", function(){
+    if(mode !== "grammatik"){
+      document.querySelector('.tab[data-mode="grammatik"]').click();
+    }
+    var guide = $("artikelGuide");
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
   });
 
   /* ================= TABS ================= */
