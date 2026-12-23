@@ -798,6 +798,9 @@
   .verb-mini-row .mini-label{font-weight:800;min-width:128px}
   .verb-mini-row .mini-forms{color:var(--muted)}
   .verb-mini-row .mini-forms b{color:var(--ink)}
+  /* Panduan cara baca: kata contohnya pink senada, cara bacanya tetap
+     muted — biar langsung ketahuan mana kata Jermannya, mana bunyinya. */
+  #bacaGuide .verb-mini-row .mini-forms b{color:var(--love)}
   @media (max-width:480px){ .verb-mini-row .mini-label{min-width:0;flex-basis:100%} }
   /* ===== Panduan abjad (das Alphabet) ===== */
   .abjad-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
