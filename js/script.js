@@ -1461,8 +1461,19 @@
       before += part;
     });
   }
-  var guideOpen = { abjad:false, baca:false, verb:false, artikel:false };
+  /* Panduan dibuka per tab: Kalimat, Kosakata, dan Grammatik berbagi satu
+     panel kartu, tapi status terbukanya masing-masing sendiri. Membuka
+     panduan di Kosakata tidak membuatnya ikut terbuka di Grammatik (dan
+     sebaliknya); balik ke tab semula, panduan di tab itu tetap seperti
+     terakhir ditinggalkan. */
+  function closedGuides(){ return { abjad:false, baca:false, verb:false, artikel:false }; }
+  var guideOpenByMode = { kalimat:closedGuides(), kosakata:closedGuides(), grammatik:closedGuides() };
+  function guidesFor(m){
+    if(!guideOpenByMode[m]) guideOpenByMode[m] = closedGuides();
+    return guideOpenByMode[m];
+  }
   function syncGuides(){
+    var guideOpen = guidesFor(mode);
     $("abjadGuide").hidden = !guideOpen.abjad;
     $("bacaGuide").hidden = !guideOpen.baca;
     $("verbGuide").hidden = !guideOpen.verb;
@@ -1583,15 +1594,19 @@
     guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
   }
   function toggleGuide(key, id){
+    var guideOpen = guidesFor(mode);
     guideOpen[key] = !guideOpen[key];
     syncGuides();
     if(guideOpen[key]) scrollToGuide(id);
   }
   function openArtikelGuide(){
-    guideOpen.artikel = true;
     if(mode!=="kalimat" && mode!=="kosakata" && mode!=="grammatik"){
+      /* Dari kuis Artikel: panduannya dibuka di tab Grammatik saja,
+         status panduan tab lain tidak ikut berubah. */
+      guidesFor("grammatik").artikel = true;
       document.querySelector('.tab[data-mode="grammatik"]').click();
     } else {
+      guidesFor(mode).artikel = true;
       syncGuides();
     }
     scrollToGuide("artikelGuide");
