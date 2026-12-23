@@ -548,8 +548,8 @@
   .welcome h2 em{font-style:italic;color:var(--welcome-em)}
   .welcome-sub{font-size:clamp(17px,4.3vw,21px);font-weight:700;color:var(--welcome-sub);margin:10px 0 0}
   .welcome-note{color:var(--welcome-note);line-height:1.65;font-size:14.5px;margin:16px auto 24px;max-width:330px}
-  .welcome-btn{appearance:none;border:1px solid var(--welcome-btn-bg);cursor:pointer;font:inherit;font-weight:700;font-size:16px;
-    color:var(--welcome-btn-ink);background:var(--welcome-btn-bg);border-radius:16px;
+  .welcome-btn{appearance:none;border:1px solid #ffb3c6;cursor:pointer;font:inherit;font-weight:700;font-size:16px;
+    color:#0a1c44;background:linear-gradient(135deg,#ffd9e2,#ffb3c6);border-radius:16px;
     width:100%;max-width:340px;padding:15px 30px;box-shadow:var(--btn-pink-shadow)}
   .welcome-btn:focus-visible{outline:3px solid var(--welcome-focus);outline-offset:3px}
   .welcome-heart{position:absolute;color:#ff8fab;opacity:.85;animation:heartFloat 3.2s ease-in-out infinite;pointer-events:none}
