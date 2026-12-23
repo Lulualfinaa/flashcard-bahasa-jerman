@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="skeleton-screen" id="skeletonScreen" role="status" aria-label="Memuat kartu belajar">
@@ -50,7 +50,7 @@
   <div class="hero">
     <div class="hero-text">
       <h1>Tuntaskan A1, <em>yuk!</em></h1>
-      <p class="lede">Semua materi level A1 sudah lengkap di sini, dari perkenalan sampai arah jalan — plus simulasi ujian Goethe A1 (Start Deutsch 1) di tab terakhir. Baca keras-keras ya, biar mulutnya ikut hafal, bukan cuma mata.</p>
+      <p class="lede">Materi inti level A1 ada di sini, dari perkenalan sampai arah jalan — plus simulasi ujian Goethe A1 (Start Deutsch 1) di tab terakhir. Baca keras-keras ya, biar mulutnya ikut hafal, bukan cuma mata.</p>
     </div>
     <div class="cat-wrap">
       <button class="cat-btn" id="catBtn" type="button" aria-label="Kucing penyemangat. Ketuk untuk kata semangat.">
@@ -202,7 +202,7 @@
             <li>Hari, bulan, musim: <b>der Montag</b>, <b>der Januar</b>, <b>der Sommer</b></li>
             <li>Sering berakhiran <b>-er</b> (orang/alat): <b>der Lehrer</b>, <b>der Computer</b> — tapi hati-hati, <b>das Fenster</b> dan <b>die Mutter</b> pengecualian</li>
           </ul>
-          <p class="artikel-paket">der Kaffee · der Zucker · der Morgen<small>Paket biru dari kartu Kosakata bab 1</small></p>
+          <p class="artikel-paket">der Kaffee · der Zucker · der Morgen<small>Paket biru dari kartu Kosakata</small></p>
         </div>
         <div class="artikel-col die">
           <h3>die</h3>
@@ -246,10 +246,27 @@
           <div class="change-row"><span class="change-label">ein / eine (sebuah)</span><span class="art-chip der">ein</span><span class="art-chip die">eine</span><span class="art-chip das">ein</span><span class="change-ex">ein Tisch (der) · eine Tür (die) · ein Buch (das). Pola yang sama untuk mein/meine dan kein/keine.</span></div>
         </div>
       </div>
-      <p class="artikel-tip"><b>Trik warnanya, Schatz:</b> bayangkan der itu biru, die itu pink, das itu emas. Di kartu Kosakata dan Kalimat, artikelnya sudah kuwarnai begitu — jadi mata kamu lama-lama hafal warnanya duluan, artikelnya nyusul sendiri. Pelan-pelan aja, aku temenin. 💙</p>
+      <p class="artikel-tip"><b>Trik warnanya, Schatz:</b> bayangkan der itu biru, die itu pink, das itu emas. Di kartu Kosakata, artikel di depan kata bendanya sudah kuwarnai begitu — jadi mata kamu lama-lama hafal warnanya duluan, artikelnya nyusul sendiri. Pelan-pelan aja, aku temenin. 💙</p>
       <div class="sheet-actions artikel-guide-cta">
         <button class="nav-btn primary" id="btnArtikelQuizFromGuide" type="button">Latihan kuis der · die · das, yuk →</button>
       </div>
+    </div>
+    <div class="artikel-guide" id="bacaGuide" hidden aria-label="Panduan cara baca bahasa Jerman">
+      <h2>Panduan cara baca, <span style="color:var(--sky)">biar nggak nebak-nebak</span></h2>
+      <p class="sub">Cara baca di balik kartu itu pendekatan bunyi bahasa Indonesia, Schatz — patokan utamanya tetap tombol <b>Dengarkan</b>. Yang paling sering bikin ketuker ini dia:</p>
+      <div class="verb-mini">
+        <div class="verb-mini-row"><span class="mini-label">w = v, v = f</span><span class="mini-forms"><b>wohnen</b> vo-nen · <b>wie</b> vi · <b>von</b> fon · <b>viel</b> fil</span></div>
+        <div class="verb-mini-row"><span class="mini-label">z = ts, ß = s</span><span class="mini-forms"><b>Zucker</b> tsu-ker · <b>Zeit</b> tsait · <b>heißen</b> hai-sen · <b>groß</b> gros</span></div>
+        <div class="verb-mini-row"><span class="mini-label">sch = sh, ch = kh</span><span class="mini-forms"><b>Schule</b> shu-le · <b>Buch</b> bukh (kh kasar sesudah a/o/u) · <b>ich</b> ikh (kh lembut sesudah e/i)</span></div>
+        <div class="verb-mini-row"><span class="mini-label">ä = e</span><span class="mini-forms"><b>Käse</b> ke-ze · <b>Äpfel</b> ep-fel · <b>fährt</b> fert</span></div>
+        <div class="verb-mini-row"><span class="mini-label">ö ditulis “oe”</span><span class="mini-forms">Satu bunyi, bukan o+e: bunyi e dengan bibir monyong. <b>schön</b> shoen · <b>möchte</b> moekh-te · <b>hören</b> hoe-ren</span></div>
+        <div class="verb-mini-row"><span class="mini-label">ü ditulis “y”</span><span class="mini-forms">Bunyi i dengan bibir monyong seperti mau bilang u. <b>grün</b> gryn · <b>fünf</b> fynf · <b>Büro</b> by-ro</span></div>
+        <div class="verb-mini-row"><span class="mini-label">ei = ai, ie = i panjang</span><span class="mini-forms"><b>mein</b> main · <b>Zeit</b> tsait · <b>liebe</b> li-be · <b>viel</b> fil</span></div>
+        <div class="verb-mini-row"><span class="mini-label">eu / äu = oi</span><span class="mini-forms"><b>heute</b> hoi-te · <b>Deutsch</b> doitsh · <b>Freundin</b> froin-din</span></div>
+        <div class="verb-mini-row"><span class="mini-label">Akhir kata mengeras</span><span class="mini-forms">b/d/g di akhir bunyinya p/t/k: <b>halb</b> halp · <b>Abend</b> a-bent · <b>Tag</b> tak · <b>Zug</b> tsuk · <b>und</b> unt</span></div>
+        <div class="verb-mini-row"><span class="mini-label">-ig di akhir = ikh</span><span class="mini-forms"><b>lustig</b> lus-tikh · <b>zwanzig</b> tsvan-tsikh · <b>billig</b> bi-likh</span></div>
+      </div>
+      <p class="artikel-tip"><b>Ingat ya, sayang:</b> kalau cara bacanya terasa aneh di mulut, itu normal — bunyi ö dan ü memang nggak ada di bahasa Indonesia. Dengarkan audionya sekali, tirukan pelan-pelan, lalu rekam VN-mu di bawah kartu buat membandingkan. 💙</p>
     </div>
     <div class="toolbar">
       <p class="counter" id="counter" style="margin:0">Kartu 1 <span>dari –</span></p>
@@ -274,8 +291,9 @@
         <button type="button" data-filter="belum" aria-pressed="false">Belum hafal</button>
         <button type="button" data-filter="hafal" aria-pressed="false">Sudah hafal</button>
       </div>
-      <button class="chip-btn" id="btnVerbGuide" type="button">Akhiran kata kerja: ich -e · du -st …</button>
-      <button class="chip-btn" id="btnArtikelGuide" type="button"><span class="artikel-dots" aria-hidden="true"><i class="d-der"></i><i class="d-die"></i><i class="d-das"></i></span>Bingung der · die · das?</button>
+      <button class="chip-btn" id="btnBacaGuide" type="button" aria-expanded="false" aria-controls="bacaGuide">Panduan cara baca</button>
+      <button class="chip-btn" id="btnVerbGuide" type="button" aria-expanded="false" aria-controls="verbGuide">Akhiran kata kerja: ich -e · du -st …</button>
+      <button class="chip-btn" id="btnArtikelGuide" type="button" aria-expanded="false" aria-controls="artikelGuide"><span class="artikel-dots" aria-hidden="true"><i class="d-der"></i><i class="d-die"></i><i class="d-das"></i></span>Bingung der · die · das?</button>
     </div>
     <div class="scene" id="scene">
       <div class="card" id="card" role="button" tabindex="0" aria-label="Kartu flashcard. Ketuk untuk membalik kartu.">
@@ -406,7 +424,7 @@
     <div class="sheet sim-intro" id="simHome">
       <h2>Simulasi Goethe A1 — Start Deutsch 1</h2>
       <p>Formatnya meniru ujian aslinya: empat modul, total nilai 100, <b>lulus kalau 60 ke atas</b>. Kerjakan urut dari Hören sampai Sprechen seperti ujian beneran, atau latihan per modul dulu juga boleh. Timer jalan seperti di ruang ujian — tapi di sini nggak ada yang menghukum kalau waktunya lewat, jadi tetap tenang.</p>
-      <p>Hören dan Lesen dinilai otomatis. Schreiben dan Sprechen kamu nilai sendiri pakai daftar cek + contoh jawaban, persis kriteria penguji: isi lengkap, bisa dipahami, dan sopan.</p>
+      <p>Hören dan Lesen dinilai otomatis. Schreiben dan Sprechen kamu nilai sendiri pakai daftar cek + contoh jawaban, mengikuti kriteria umum penguji: isi lengkap, bisa dipahami, dan sopan.</p>
       <div class="module-grid" id="moduleGrid"></div>
       <div id="simResultBox"></div>
       <div class="sheet-actions">

@@ -22,7 +22,7 @@
     {bab:1,de:"Ich komme aus Indonesien.",id:"Saya berasal dari Indonesia.",baca:"ikh ko-me aus in-do-ne-zi-en"},
     {bab:1,de:"Ich wohne in Bandung.",id:"Saya tinggal di Bandung.",baca:"ikh vo-ne in Bandung"},
     {bab:1,de:"Ich bin sechsundzwanzig Jahre alt.",id:"Saya berumur 26 tahun.",baca:"ikh bin zeks-unt-tsvan-tsikh ya-re alt",note:"sechsundzwanzig = 26. Pelan-pelan aja: zeks-unt-tsvan-tsikh."},
-    {bab:1,de:"Ich habe Wirtschaft an der Universität studiert.",id:"Saya telah belajar Ekonomi di universitas.",baca:"ikh ha-be virt-shaft an der u-ni-ver-zi-tet shtu-dirt"},
+    {bab:1,de:"Ich habe Wirtschaft an der Universität studiert.",id:"Saya telah kuliah Ekonomi di universitas.",baca:"ikh ha-be virt-shaft an der u-ni-ver-zi-tet shtu-dirt"},
     {bab:1,de:"Ich liebe Kaffee mit Milch und Zucker.",id:"Saya suka sekali kopi dengan susu dan gula.",baca:"ikh li-be ka-fe mit milkh unt tsu-ker"},
     {bab:1,de:"Guten Morgen!",id:"Selamat pagi!",baca:"gu-ten mor-gen"},
     {bab:1,de:"Guten Tag!",id:"Selamat siang!",baca:"gu-ten tak"},
@@ -55,7 +55,7 @@
     {bab:4,de:"Ich stehe um sechs Uhr auf.",id:"Saya bangun jam enam.",baca:"ikh shte-e um zeks ur auf",note:"aufstehen = bangun. Kata auf pindah ke akhir kalimat."},
     {bab:4,de:"Dann frühstücke ich und trinke Kaffee.",id:"Lalu saya sarapan dan minum kopi.",baca:"dan fry-shty-ke ikh unt tring-ke ka-fe"},
     {bab:4,de:"Ich fahre mit dem Bus zur Arbeit.",id:"Saya naik bus ke tempat kerja.",baca:"ikh fa-re mit dem bus tsur ar-bait"},
-    {bab:4,de:"Am Abend koche ich und sehe fern.",id:"Pada sore/malam hari saya masak dan nonton TV.",baca:"am a-bent ko-khe ikh unt ze-e fern"},
+    {bab:4,de:"Am Abend koche ich und sehe fern.",id:"Malam hari saya masak dan nonton TV.",baca:"am a-bent ko-khe ikh unt ze-e fern"},
     {bab:4,de:"Ich gehe um elf Uhr ins Bett.",id:"Saya pergi tidur jam sebelas malam.",baca:"ikh ge-e um elf ur ins bet"},
     {bab:4,de:"Wann beginnt der Kurs? Um neun Uhr.",id:"Kapan kursusnya mulai? Jam sembilan.",baca:"van be-gint der kurs? um noin ur"},
     {bab:4,de:"Ich habe heute viel zu tun.",id:"Saya banyak urusan hari ini.",baca:"ikh ha-be hoi-te fil tsu tun"},
@@ -63,7 +63,7 @@
     /* Bab 5 */
     {bab:5,de:"Ich möchte einen Kaffee, bitte.",id:"Saya mau satu kopi, tolong.",baca:"ikh moekh-te ai-nen ka-fe, bi-te"},
     {bab:5,de:"Was möchten Sie trinken?",id:"Anda mau minum apa?",baca:"vas moekh-ten zi tring-ken"},
-    {bab:5,de:"Ich hätte gern ein Wasser ohne Kohlensäure.",id:"Saya mau segelas air mineral tanpa soda.",baca:"ikh he-te gern ain va-ser o-ne ko-len-zoi-re"},
+    {bab:5,de:"Ich hätte gern ein Wasser ohne Kohlensäure.",id:"Saya mau air putih tanpa soda.",baca:"ikh he-te gern ain va-ser o-ne ko-len-zoi-re"},
     {bab:5,de:"Die Rechnung, bitte. Zusammen oder getrennt?",id:"Bonnya, tolong. Bayar bersama atau terpisah?",baca:"di rekh-nung, bi-te. tsu-za-men o-der ge-trent"},
     {bab:5,de:"Ich kaufe Brot, Käse und Äpfel im Supermarkt.",id:"Saya beli roti, keju, dan apel di supermarket.",baca:"ikh kau-fe brot, ke-ze unt ep-fel im zu-per-markt"},
     {bab:5,de:"Wie viel kostet das Kilo Tomaten?",id:"Berapa harga sekilo tomat?",baca:"vi fil kos-tet das ki-lo to-ma-ten"},
@@ -72,7 +72,7 @@
     /* Bab 6 */
     {bab:6,de:"Was sind Sie von Beruf?",id:"Apa pekerjaan Anda?",baca:"vas zint zi fon be-ruf"},
     {bab:6,de:"Ich suche eine Arbeit im Büro.",id:"Saya mencari pekerjaan di kantor.",baca:"ikh zu-khe ai-ne ar-bait im by-ro"},
-    {bab:6,de:"Ich kann gut am Computer arbeiten.",id:"Saya mahir bekerja menggunakan komputer.",baca:"ikh kan gut am kom-pyu-ter ar-bai-ten"},
+    {bab:6,de:"Ich kann gut mit dem Computer arbeiten.",id:"Saya bisa bekerja dengan komputer dengan baik.",baca:"ikh kan gut mit dem kom-pyu-ter ar-bai-ten"},
     {bab:6,de:"Mein Chef ist freundlich. Die Kollegen sind nett.",id:"Atasan saya ramah. Rekan-rekan kerja baik.",baca:"main shef ist froint-likh. di ko-le-gen zint net"},
     {bab:6,de:"Ich muss heute bis achtzehn Uhr arbeiten.",id:"Saya harus bekerja hari ini sampai jam 18.00.",baca:"ikh mus hoi-te bis akht-tsen ur ar-bai-ten"},
     {bab:6,de:"Der Termin mit dem Kunden ist morgen.",id:"Pertemuan dengan klien besok.",baca:"der ter-min mit dem kun-den ist mor-gen"},
@@ -84,12 +84,12 @@
     {bab:7,de:"Auf dem Tisch liegt ein Buch.",id:"Di atas meja ada sebuah buku.",baca:"auf dem tish likt ain bukh"},
     {bab:7,de:"Die Stadt ist groß und laut.",id:"Kotanya besar dan ramai/berisik.",baca:"di shtat ist gros unt laut"},
     {bab:7,de:"Der Supermarkt ist in der Nähe.",id:"Supermarketnya dekat sini.",baca:"der zu-per-markt ist in der ne-e"},
-    {bab:7,de:"Ich wohne im dritten Stock.",id:"Saya tinggal di lantai 3 (sistem Jerman, setara lantai 4 di Indonesia).",baca:"ikh vo-ne im dri-ten shtok",note:"Di Jerman lantai dasar = Erdgeschoss, jadi lantai 3 mereka setara lantai 4 kita."},
+    {bab:7,de:"Ich wohne im dritten Stock.",id:"Saya tinggal di lantai tiga.",baca:"ikh vo-ne im dri-ten shtok",note:"Di Jerman lantai dasar = Erdgeschoss, jadi lantai 3 mereka setara lantai 4 kita."},
     {bab:7,de:"Gibt es hier eine Apotheke?",id:"Apakah di sini ada apotek?",baca:"gipt es hir ai-ne a-po-te-ke"},
     /* Bab 8 */
     {bab:8,de:"In meiner Freizeit höre ich Musik.",id:"Di waktu luang saya dengar musik.",baca:"in mai-ner frai-tsait hoe-re ikh mu-zik"},
     {bab:8,de:"Ich spiele gern Fußball, aber ich schwimme lieber.",id:"Saya suka main sepak bola, tapi lebih suka berenang.",baca:"ikh shpi-le gern fus-bal, a-ber ikh shvi-me li-ber"},
-    {bab:8,de:"Am liebsten reise ich mit Freunden.",id:"Yang paling saya sukai adalah bepergian dengan teman-teman.",baca:"am lip-sten rai-ze ikh mit froin-den"},
+    {bab:8,de:"Am liebsten reise ich mit Freunden.",id:"Paling suka saya bepergian dengan teman.",baca:"am lip-sten rai-ze ikh mit froin-den"},
     {bab:8,de:"Heute ist das Wetter schön und sonnig.",id:"Hari ini cuacanya bagus dan cerah.",baca:"hoi-te ist das ve-ter shoen unt zo-nikh"},
     {bab:8,de:"Es regnet. Ich brauche einen Regenschirm.",id:"Hujan. Saya butuh payung.",baca:"es reg-net. ikh brau-khe ai-nen re-gen-shirm"},
     {bab:8,de:"Im Winter ist es kalt, im Sommer warm.",id:"Di musim dingin dingin, di musim panas hangat.",baca:"im vin-ter ist es kalt, im zo-mer varm"},
@@ -97,9 +97,9 @@
     /* Bab 9 */
     {bab:9,de:"Mir geht es nicht gut. Ich habe Kopfschmerzen.",id:"Saya tidak enak badan. Kepala saya sakit.",baca:"mir get es nikht gut. ikh ha-be kopf-shmer-tsen"},
     {bab:9,de:"Ich muss zum Arzt gehen.",id:"Saya harus pergi ke dokter.",baca:"ikh mus tsum artst ge-en"},
-    {bab:9,de:"Haben Sie Fieber? Nehmen Sie diese Tabletten.",id:"Anda demam? Minum tablet-tablet ini.",baca:"ha-ben zi fi-ber? ne-men zi di-ze ta-ble-ten"},
+    {bab:9,de:"Haben Sie Fieber? Nehmen Sie diese Tabletten.",id:"Anda demam? Minum tablet ini.",baca:"ha-ben zi fi-ber? ne-men zi di-ze ta-ble-ten"},
     {bab:9,de:"Ich trage heute ein rotes Kleid.",id:"Hari ini saya pakai gaun merah.",baca:"ikh tra-ge hoi-te ain ro-tes klait"},
-    {bab:9,de:"Die Hose ist zu groß. Haben Sie die Hose auch kleiner?",id:"Celananya terlalu besar. Ada yang lebih kecil?",baca:"di ho-ze ist tsu gros. ha-ben zi di ho-ze aukh klai-ner"},
+    {bab:9,de:"Die Hose ist zu groß. Haben Sie sie kleiner?",id:"Celananya terlalu besar. Ada yang lebih kecil?",baca:"di ho-ze ist tsu gros. ha-ben zi zi klai-ner"},
     {bab:9,de:"Welche Farbe möchtest du? Blau oder grün?",id:"Warna apa yang kamu mau? Biru atau hijau?",baca:"vel-khe far-be moekh-test du? blau o-der gryn"},
     {bab:9,de:"Gute Besserung!",id:"Semoga cepat sembuh!",baca:"gu-te be-se-rung"},
     /* Bab 10 */
@@ -113,25 +113,28 @@
     {bab:10,de:"Gute Reise und viel Spaß!",id:"Selamat jalan dan bersenang-senanglah!",baca:"gu-te rai-ze unt fil shpas"}
   ];
 
-  /* ================= KOSAKATA ================= */
+  /* ================= KOSAKATA =================
+     Urutan array = nomor file audio (kosakata-001, -002, …), jangan diacak.
+     Bab tiap kartu mengikuti topik katanya (mis. der Zucker di bab 5
+     Makan & Belanja), bukan kalimat tempat kata itu pertama muncul. */
   var KOSAKATA = [
     /* Bab 1 */
     {bab:1,de:"ich",id:"saya",baca:"ikh",note:"Selalu huruf kecil, kecuali di awal kalimat."},
-    {bab:1,de:"heißen",id:"bernama",baca:"hai-sen",note:"ich heiße … · du heißt … · Sie heißen …\nß dibaca seperti s tajam, bukan b."},
+    {bab:1,de:"heißen",id:"bernama",baca:"hai-sen",note:"ich heiße … · du heißt … · Sie heißen …\nß bunyinya seperti “s” panjang."},
     {bab:1,de:"kommen aus",id:"berasal dari",baca:"ko-men aus",note:"ich komme aus … · du kommst aus …"},
     {bab:1,de:"wohnen",id:"tinggal",baca:"vo-nen",note:"ich wohne … · du wohnst …\nw dalam bahasa Jerman bunyinya seperti “v”."},
     {bab:1,de:"sein",id:"adalah / berada",baca:"zain",note:"ich bin · du bist · er/sie ist\nKata ini berubah total, hafalkan paketnya."},
-    {bab:1,de:"das Jahr, -e",id:"tahun",baca:"das yar",note:"Kata benda selalu huruf besar. -e = bentuk jamak Jahre."},
-    {bab:1,de:"alt",id:"berumur / tua",baca:"alt"},
-    {bab:1,de:"studieren",id:"kuliah / belajar di universitas",baca:"shtu-di-ren",note:"ich habe … studiert = saya telah kuliah …"},
-    {bab:1,de:"lieben",id:"suka sekali / cinta",baca:"li-ben",note:"ich liebe … · du liebst …"},
-    {bab:1,de:"der Kaffee",id:"kopi",baca:"der ka-fe"},
-    {bab:1,de:"die Milch",id:"susu",baca:"di milkh"},
-    {bab:1,de:"der Zucker",id:"gula",baca:"der tsu-ker",note:"Z bunyinya “ts”."},
+    {bab:2,de:"das Jahr, -e",id:"tahun",baca:"das yar",note:"Kata benda selalu huruf besar. -e = bentuk jamak Jahre."},
+    {bab:2,de:"alt",id:"berumur / tua",baca:"alt"},
+    {bab:6,de:"studieren",id:"kuliah / belajar di universitas",baca:"shtu-di-ren",note:"ich habe … studiert = saya telah kuliah …"},
+    {bab:8,de:"lieben",id:"suka sekali / cinta",baca:"li-ben",note:"ich liebe … · du liebst …"},
+    {bab:5,de:"der Kaffee",id:"kopi",baca:"der ka-fe"},
+    {bab:5,de:"die Milch",id:"susu",baca:"di milkh"},
+    {bab:5,de:"der Zucker",id:"gula",baca:"der tsu-ker",note:"Z bunyinya “ts”."},
     {bab:1,de:"und",id:"dan",baca:"unt",note:"d di akhir kata bunyinya jadi “t”."},
-    {bab:1,de:"der Morgen, -",id:"pagi",baca:"der mor-gen",note:"Jamaknya tetap die Morgen (tanpa akhiran)."},
-    {bab:1,de:"der Tag, -e",id:"siang / hari",baca:"der tak"},
-    {bab:1,de:"der Abend, -e",id:"sore / malam",baca:"der a-bent"},
+    {bab:2,de:"der Morgen, -",id:"pagi",baca:"der mor-gen",note:"Jamaknya tetap die Morgen (tanpa akhiran)."},
+    {bab:2,de:"der Tag, -e",id:"siang / hari",baca:"der tak"},
+    {bab:2,de:"der Abend, -e",id:"sore / malam",baca:"der a-bent"},
     {bab:1,de:"wie",id:"bagaimana / apa",baca:"vi"},
     {bab:1,de:"haben",id:"punya / memiliki",baca:"ha-ben",note:"ich habe · du hast · er/sie hat"},
     {bab:1,de:"gut",id:"baik / bagus",baca:"gut"},
@@ -145,13 +148,13 @@
     {bab:2,de:"zwanzig",id:"dua puluh (20)",baca:"tsvan-tsikh"},
     {bab:2,de:"hundert",id:"seratus (100)",baca:"hun-dert"},
     {bab:2,de:"tausend",id:"seribu (1.000)",baca:"tau-zent"},
-    {bab:2,de:"der Montag",id:"Senin",baca:"der mon-tak"},
-    {bab:2,de:"der Dienstag",id:"Selasa",baca:"der dins-tak"},
-    {bab:2,de:"der Mittwoch",id:"Rabu",baca:"der mit-vokh"},
-    {bab:2,de:"der Donnerstag",id:"Kamis",baca:"der do-ners-tak"},
-    {bab:2,de:"der Freitag",id:"Jumat",baca:"der frai-tak"},
-    {bab:2,de:"der Samstag",id:"Sabtu",baca:"der zams-tak"},
-    {bab:2,de:"der Sonntag",id:"Minggu",baca:"der zon-tak"},
+    {bab:2,de:"der Montag, -e",id:"Senin",baca:"der mon-tak"},
+    {bab:2,de:"der Dienstag, -e",id:"Selasa",baca:"der dins-tak"},
+    {bab:2,de:"der Mittwoch, -e",id:"Rabu",baca:"der mit-vokh"},
+    {bab:2,de:"der Donnerstag, -e",id:"Kamis",baca:"der do-ners-tak"},
+    {bab:2,de:"der Freitag, -e",id:"Jumat",baca:"der frai-tak"},
+    {bab:2,de:"der Samstag, -e",id:"Sabtu",baca:"der zams-tak"},
+    {bab:2,de:"der Sonntag, -e",id:"Minggu",baca:"der zon-tak"},
     {bab:2,de:"heute / morgen / gestern",id:"hari ini / besok / kemarin",baca:"hoi-te / mor-gen / ges-tern"},
     {bab:2,de:"die Woche, -n",id:"minggu (pekan)",baca:"di vo-khe"},
     {bab:2,de:"das Wochenende, -n",id:"akhir pekan",baca:"das vo-khen-en-de"},
@@ -159,13 +162,13 @@
     {bab:2,de:"der Geburtstag, -e",id:"ulang tahun",baca:"der ge-burts-tak"},
     {bab:2,de:"die Uhr, -en",id:"jam (alat / pukul)",baca:"di ur"},
     {bab:2,de:"halb",id:"setengah (menuju jam berikutnya)",baca:"halp",note:"halb neun = 08.30."},
-    {bab:2,de:"das Geld",id:"uang",baca:"das gelt"},
-    {bab:2,de:"kosten",id:"berharga / harganya",baca:"kos-ten"},
+    {bab:5,de:"das Geld",id:"uang",baca:"das gelt"},
+    {bab:5,de:"kosten",id:"berharga / harganya",baca:"kos-ten"},
     /* Bab 3 */
     {bab:3,de:"die Familie, -n",id:"keluarga",baca:"di fa-mi-li-e"},
     {bab:3,de:"die Mutter, Mütter",id:"ibu",baca:"di mu-ter"},
     {bab:3,de:"der Vater, Väter",id:"ayah",baca:"der fa-ter"},
-    {bab:3,de:"die Eltern",id:"orang tua",baca:"di el-tern",note:"Umumnya hanya jamak; satu orang tua = ein Elternteil."},
+    {bab:3,de:"die Eltern",id:"orang tua",baca:"di el-tern",note:"Hanya bentuk jamak, tidak ada bentuk tunggalnya."},
     {bab:3,de:"die Schwester, -n",id:"saudara perempuan",baca:"di shves-ter"},
     {bab:3,de:"der Bruder, Brüder",id:"saudara laki-laki",baca:"der bru-der"},
     {bab:3,de:"das Kind, -er",id:"anak",baca:"das kint"},
@@ -183,19 +186,19 @@
     {bab:4,de:"aufstehen",id:"bangun (dari tidur)",baca:"auf-shte-en",note:"Kata kerja pisah: ich stehe … auf."},
     {bab:4,de:"frühstücken",id:"sarapan",baca:"fry-shty-ken"},
     {bab:4,de:"das Frühstück, -e",id:"sarapan (makanannya)",baca:"das fry-shtyk"},
-    {bab:4,de:"fahren",id:"pergi naik kendaraan",baca:"fa-ren",note:"ich fahre, du fährst, er fährt."},
+    {bab:4,de:"fahren",id:"pergi naik kendaraan / mengemudi",baca:"fa-ren",note:"ich fahre, du fährst, er fährt."},
     {bab:4,de:"gehen",id:"pergi / berjalan kaki",baca:"ge-en"},
     {bab:4,de:"kochen",id:"memasak",baca:"ko-khen"},
-    {bab:4,de:"fernsehen",id:"menonton TV",baca:"fern-ze-en",note:"ich sehe fern."},
+    {bab:4,de:"fernsehen",id:"menonton TV",baca:"fern-ze-en",note:"ich sehe fern · du siehst fern · er sieht fern."},
     {bab:4,de:"schlafen",id:"tidur",baca:"shla-fen",note:"ich schlafe, du schläfst, er schläft."},
-    {bab:4,de:"das Bett, -en",id:"tempat tidur",baca:"das bet"},
-    {bab:4,de:"arbeiten",id:"bekerja",baca:"ar-bai-ten"},
+    {bab:7,de:"das Bett, -en",id:"tempat tidur",baca:"das bet"},
+    {bab:6,de:"arbeiten",id:"bekerja",baca:"ar-bai-ten"},
     {bab:4,de:"lernen",id:"belajar",baca:"ler-nen"},
     {bab:4,de:"beginnen",id:"mulai",baca:"be-gi-nen"},
     {bab:4,de:"fertig",id:"selesai / siap",baca:"fer-tikh"},
     {bab:4,de:"immer / oft / manchmal / nie",id:"selalu / sering / kadang / tidak pernah",baca:"i-mer / oft / mankh-mal / ni"},
     {bab:4,de:"zuerst / dann / danach",id:"pertama / lalu / setelah itu",baca:"tsu-erst / dan / da-nakh"},
-    {bab:4,de:"früh / spät",id:"pagi-pagi / lebih awal — larut (malam)",baca:"fry / shpet"},
+    {bab:4,de:"früh / spät",id:"awal (pagi-pagi) / larut (terlambat)",baca:"fry / shpet"},
     /* Bab 5 */
     {bab:5,de:"essen",id:"makan",baca:"e-sen",note:"ich esse, du isst, er isst."},
     {bab:5,de:"trinken",id:"minum",baca:"tring-ken"},
@@ -214,7 +217,7 @@
     {bab:5,de:"der Supermarkt, Supermärkte",id:"supermarket",baca:"der zu-per-markt"},
     {bab:5,de:"teuer / billig",id:"mahal / murah",baca:"toi-er / bi-likh"},
     {bab:5,de:"die Rechnung, -en",id:"bon / tagihan",baca:"di rekh-nung"},
-    {bab:5,de:"schmecken",id:"berasa / terasa rasanya",baca:"shme-ken",note:"Das schmeckt gut = ini enak."},
+    {bab:5,de:"schmecken",id:"terasa enak",baca:"shme-ken",note:"Das schmeckt gut = ini enak."},
     {bab:5,de:"hungrig / durstig",id:"lapar / haus",baca:"hung-rikh / durs-tikh"},
     {bab:5,de:"das Restaurant, -s",id:"restoran",baca:"das res-to-rang"},
     /* Bab 6 */
@@ -251,7 +254,7 @@
     {bab:7,de:"die Straße, -n",id:"jalan",baca:"di shtra-se"},
     {bab:7,de:"die Apotheke, -n",id:"apotek",baca:"di a-po-te-ke"},
     {bab:7,de:"das Geschäft, -e",id:"toko",baca:"das ge-sheft"},
-    {bab:7,de:"in der Nähe",id:"di dekat sini / tidak jauh",baca:"in der ne-e"},
+    {bab:7,de:"in der Nähe",id:"di dekat sini",baca:"in der ne-e"},
     {bab:7,de:"gemütlich",id:"nyaman / hangat suasananya",baca:"ge-myt-likh"},
     /* Bab 8 */
     {bab:8,de:"die Freizeit",id:"waktu luang",baca:"di frai-tsait"},
@@ -259,7 +262,7 @@
     {bab:8,de:"hören",id:"mendengar",baca:"hoe-ren"},
     {bab:8,de:"spielen",id:"bermain",baca:"shpi-len"},
     {bab:8,de:"schwimmen",id:"berenang",baca:"shvi-men"},
-    {bab:8,de:"reisen",id:"bepergian / jalan-jalan",baca:"rai-zen"},
+    {bab:8,de:"reisen",id:"bepergian / traveling",baca:"rai-zen"},
     {bab:8,de:"das Kino, -s",id:"bioskop",baca:"das ki-no"},
     {bab:8,de:"der Film, -e",id:"film",baca:"der film"},
     {bab:8,de:"das Wetter",id:"cuaca",baca:"das ve-ter"},
@@ -273,7 +276,7 @@
     /* Bab 9 */
     {bab:9,de:"der Arzt, Ärzte / die Ärztin, -nen",id:"dokter laki-laki / perempuan",baca:"der artst / di erts-tin"},
     {bab:9,de:"krank / gesund",id:"sakit / sehat",baca:"krank / ge-zunt"},
-    {bab:9,de:"die Kopfschmerzen",id:"sakit kepala",baca:"di kopf-shmer-tsen",note:"Selalu jamak: Ich habe Kopfschmerzen."},
+    {bab:9,de:"die Kopfschmerzen",id:"sakit kepala",baca:"di kopf-shmer-tsen",note:"Biasanya jamak: Ich habe Kopfschmerzen."},
     {bab:9,de:"das Fieber",id:"demam",baca:"das fi-ber"},
     {bab:9,de:"die Tablette, -n",id:"tablet / obat pil",baca:"di ta-ble-te"},
     {bab:9,de:"der Kopf, Köpfe",id:"kepala",baca:"der kopf"},
@@ -284,7 +287,7 @@
     {bab:9,de:"das Kleid, -er",id:"gaun",baca:"das klait"},
     {bab:9,de:"die Hose, -n",id:"celana",baca:"di ho-ze"},
     {bab:9,de:"das Hemd, -en",id:"kemeja",baca:"das hemt"},
-    {bab:9,de:"der Schuh, -e",id:"sepatu",baca:"der shu",note:"Biasanya disebut jamak: die Schuhe = sepatu-sepatu / sepasang sepatu."},
+    {bab:9,de:"der Schuh, -e",id:"sepatu",baca:"der shu",note:"Biasanya jamak: die Schuhe = sepatu (sepasang)."},
     {bab:9,de:"rot / blau / grün / gelb",id:"merah / biru / hijau / kuning",baca:"rot / blau / gryn / gelp"},
     {bab:9,de:"schwarz / weiß",id:"hitam / putih",baca:"shvarts / vais"},
     {bab:9,de:"die Farbe, -n",id:"warna",baca:"di far-be"},
@@ -301,9 +304,9 @@
     {bab:10,de:"links / rechts",id:"kiri / kanan",baca:"links / rekhts"},
     {bab:10,de:"geradeaus",id:"lurus terus",baca:"ge-ra-de-aus"},
     {bab:10,de:"wo / wohin / woher",id:"di mana / ke mana / dari mana",baca:"vo / vo-hin / vo-her"},
-    {bab:10,de:"die Schule, -n",id:"sekolah",baca:"di shu-le"},
+    {bab:6,de:"die Schule, -n",id:"sekolah",baca:"di shu-le"},
     {bab:10,de:"das Hotel, -s",id:"hotel",baca:"das ho-tel"},
-    {bab:10,de:"der Platz, Plätze",id:"tempat duduk / lapangan",baca:"der plats"},
+    {bab:10,de:"der Platz, Plätze",id:"tempat (duduk) / alun-alun",baca:"der plats"},
     {bab:10,de:"frei",id:"bebas / kosong / libur",baca:"frai"}
   ];
 
@@ -311,34 +314,34 @@
   var GRAMMATIK = [
     {bab:1,de:"ich bin · du bist · er/sie ist",id:"Kata kerja sein (adalah/berada)",baca:"ikh bin, du bist, er/zi ist",note:"wir sind · ihr seid · sie/Sie sind\nIch bin Sari. Du bist nett. Sie ist Lehrerin."},
     {bab:1,de:"ich habe · du hast · er/sie hat",id:"Kata kerja haben (punya)",baca:"ikh ha-be, du hast, er hat",note:"wir haben · ihr habt · sie/Sie haben\nIch habe Zeit. Hast du Kinder?"},
-    {bab:1,de:"lernen: ich lerne, du lernst, er lernt",id:"Kata kerja biasa (Präsens)",baca:"ler-nen: ikh ler-ne, du lernst, er lernt",note:"Pola akhiran: ich -e, du -st, er/sie -t, wir -en, ihr -t, sie/Sie -en\nPenjelasan lengkap + pengecualiannya ada di atas kartu ini di tab Grammatik — ketuk tombol “Akhiran kata kerja: ich -e · du -st …”."},
+    {bab:1,de:"lernen: ich lerne, du lernst, er lernt",id:"Kata kerja biasa (Präsens)",baca:"ler-nen: ikh ler-ne, du lernst, er lernt",note:"Pola akhiran: ich -e, du -st, er/sie -t, wir -en, ihr -t, sie/Sie -en\nPenjelasan lengkap + pengecualiannya: ketuk tombol “Akhiran kata kerja: ich -e · du -st …” di atas kartu."},
     {bab:1,de:"du = kamu · Sie = Anda",id:"Sapaan akrab vs sopan",baca:"du, zi",note:"du untuk teman/keluarga. Sie (selalu huruf besar) untuk orang asing, atasan, penguji.\nWie heißt du? / Wie heißen Sie?"},
     {bab:1,de:"Wer? Was? Wo? Woher? Wie?",id:"Kata tanya W-Fragen",baca:"ver, vas, vo, vo-her, vi",note:"Wer = siapa · Was = apa · Wo = di mana\nWoher = dari mana · Wohin = ke mana\nWie = bagaimana · Wann = kapan · Warum = kenapa\nKata kerja selalu posisi ke-2: Wo wohnst du?"},
     {bab:1,de:"Wohnst du in Bandung? — Ja / Nein",id:"Pertanyaan ya/tidak",baca:"vonst du in Bandung",note:"Kata kerja pindah ke depan.\nHast du Zeit? Sprichst du Deutsch?"},
-    {bab:2,de:"einundzwanzig = 21",id:"Angka 21–99 dibaca terbalik",baca:"ain-unt-tsvan-tsikh",note:"21 = ein-und-zwanzig (satu-dan-dua-puluh)\n35 = fünfunddreißig · 48 = achtundvierzig\nHati-hati saat dengar harga! Nomor telepon disebut angka per angka."},
+    {bab:2,de:"einundzwanzig = 21",id:"Angka 21–99 dibaca terbalik",baca:"ain-unt-tsvan-tsikh",note:"21 = ein-und-zwanzig (satu-dan-dua-puluh)\n35 = fünfunddreißig · 48 = achtundvierzig\nHati-hati dengar harga & nomor telepon!"},
     {bab:2,de:"am Montag · im Mai · um 9 Uhr",id:"am / im / um untuk waktu",baca:"am mon-tak, im mai, um noin ur",note:"am + hari/tanggal: am Freitag, am 3. Mai\nim + bulan/musim: im Dezember, im Winter\num + jam: um zehn Uhr"},
     {bab:2,de:"Es ist Viertel nach acht.",id:"Jam: nach / vor / Viertel / halb",baca:"es ist fir-tel nakh akht",note:"8.15 = Viertel nach acht\n8.45 = Viertel vor neun\n8.30 = halb neun (bukan halb acht!)\n8.10 = zehn nach acht · 8.50 = zehn vor neun"},
-    {bab:3,de:"mein Vater · meine Mutter",id:"Kata milik mein (saya)",baca:"main fa-ter, mai-ne mu-ter",note:"mein + der/das · meine + die/jamak\ndein/deine = milikmu · sein = milik dia (lk)\nihr = milik dia (pr) · unser = milik kami"},
-    {bab:3,de:"kein Geld · keine Zeit",id:"Menolak benda: kein/keine",baca:"kain gelt, kai-ne tsait",note:"kein + der/das · keine + die/jamak\nIch habe kein Auto. Ich habe keine Geschwister."},
-    {bab:3,de:"nicht gut · nicht heute",id:"Menolak selain benda: nicht",baca:"nikht gut, nikht hoi-te",note:"Das ist nicht gut. Ich komme nicht.\nBenda → kein. Sifat/kata kerja → nicht."},
+    {bab:3,de:"mein Vater · meine Mutter",id:"Kata milik mein (saya)",baca:"main fa-ter, mai-ne mu-ter",note:"mein + der/das · meine + die/jamak\ndein/deine = milikmu · sein = milik dia (lk)\nihr = milik dia (pr) · unser = milik kami/kita\nObjek laki-laki berubah: Ich sehe meinen Vater. (meine Mutter tetap)"},
+    {bab:3,de:"kein Geld · keine Zeit",id:"Menolak benda: kein/keine",baca:"kain gelt, kai-ne tsait",note:"kein + der/das · keine + die/jamak\nIch habe kein Auto. Ich habe keine Geschwister.\nObjek laki-laki berubah: Ich habe keinen Bruder."},
+    {bab:3,de:"nicht gut · nicht heute",id:"Menolak selain benda: nicht",baca:"nikht gut, nikht hoi-te",note:"Das ist nicht gut. Ich komme nicht.\nBenda dengan ein / tanpa artikel → kein.\nSelain itu → nicht: Ich sehe den Mann nicht."},
     {bab:4,de:"Ich stehe um 6 Uhr auf.",id:"Kata kerja pisah (trennbare Verben)",baca:"ikh shte-e um zeks ur auf",note:"aufstehen, einkaufen, fernsehen, ankommen, abfahren\nAwalan pindah ke akhir: Ich kaufe heute ein."},
     {bab:4,de:"Heute lerne ich Deutsch.",id:"Kata kerja selalu posisi ke-2",baca:"hoi-te ler-ne ikh doitsh",note:"Awali kalimat dengan apa pun, kata kerja tetap nomor 2.\nAm Abend koche ich. Dann trinke ich Kaffee."},
-    {bab:4,de:"fahren: du fährst · schlafen: du schläfst",id:"Kata kerja berubah vokal",baca:"fa-ren, du ferst · shla-fen, du shlefst",note:"a → ä: fahren, schlafen, tragen\n e → i/ie: sprechen→sprichst, essen→isst, lesen→liest\nHanya untuk du dan er/sie."},
+    {bab:4,de:"fahren: du fährst · schlafen: du schläfst",id:"Kata kerja berubah vokal",baca:"fa-ren, du ferst · shla-fen, du shlefst",note:"a → ä: fahren, schlafen, tragen\ne → i/ie: sprechen→sprichst, essen→isst, lesen→liest\nHanya untuk du dan er/sie/es. ihr tetap biasa: ihr fahrt, ihr sprecht."},
     {bab:5,de:"einen Kaffee · ein Wasser · eine Cola",id:"Akkusativ: objek kalimat",baca:"ai-nen ka-fe, ain va-ser, ai-ne ko-la",note:"Hanya der yang berubah: der→den, ein→einen\nIch möchte einen Kaffee. Ich kaufe den Apfel.\ndie/das/jamak tetap: eine Cola, ein Brot, die Äpfel."},
     {bab:5,de:"Ich möchte … / Ich hätte gern …",id:"Memesan dengan sopan",baca:"ikh moekh-te, ikh he-te gern",note:"möchte = mau (sopan). hätte gern = mau (lebih sopan lagi).\nIch möchte einen Tee, bitte."},
     {bab:5,de:"mit Milch · ohne Zucker",id:"mit / ohne",baca:"mit milkh, o-ne tsu-ker",note:"mit = dengan (+ Dativ: mit dem Bus)\nohne = tanpa (+ Akkusativ: ohne Zucker)"},
     {bab:6,de:"Ich kann Deutsch sprechen.",id:"Kata kerja modal: können/müssen/wollen",baca:"ikh kan doitsh shpre-khen",note:"Modal di posisi 2, kata kerja utama bentuk dasar di akhir.\nIch muss heute arbeiten. Ich will reisen."},
     {bab:6,de:"ich kann · ich muss · ich will · ich darf",id:"Konjugasi modal (ich = er)",baca:"ikh kan, ikh mus, ikh vil, ikh darf",note:"können: kann/kannst/kann\nmüssen: muss/musst/muss\nwollen: will/willst/will · dürfen: darf/darfst/darf\nmöchten: möchte/möchtest/möchte"},
-    {bab:6,de:"Komm! · Kommt! · Kommen Sie!",id:"Perintah (Imperativ)",baca:"kom, komt, ko-men zi",note:"du: Komm! Geh! (tanpa -st)\nihr: Kommt! Geht!\nSie: Kommen Sie! Gehen Sie!"},
-    {bab:7,de:"der Tisch · die Tür · das Buch",id:"Artikel der/die/das — hafalkan bareng katanya",baca:"der tish, di tyr, das bukh",note:"der = maskulin (biru) · die = feminin (pink) · das = netral (emas).\nPanduan lengkap kapan pakainya ada di atas kartu ini di tab Grammatik — ketuk tombol “Bingung der · die · das?”.\nJamak selalu die: die Tische, die Bücher."},
-    {bab:7,de:"ein Tisch · eine Tür · ein Buch",id:"Artikel tak tentu ein/eine",baca:"ain tish, ai-ne tyr, ain bukh",note:"ein + der/das · eine + die\nDas ist ein Tisch. Das ist eine Tür."},
-    {bab:7,de:"auf dem Tisch · in der Küche",id:"Lokasi: in/an/auf + Dativ",baca:"auf dem tish, in der ky-khe",note:"der→dem · die→der · das→dem\nin dem = im · an dem = am · zu dem = zum · zu der = zur\nDas Buch liegt auf dem Tisch."},
-    {bab:7,de:"neben, vor, hinter, zwischen, unter, über",id:"Preposisi tempat lain",baca:"ne-ben, for, hin-ter, tsvi-shen, un-ter, y-ber",note:"neben dem Bad = di samping kamar mandi\nvor dem Haus = di depan rumah\nhinter der Schule = di belakang sekolah"},
+    {bab:6,de:"Komm! · Kommt! · Kommen Sie!",id:"Perintah (Imperativ)",baca:"kom, komt, ko-men zi",note:"du: Komm! Geh! (tanpa -st)\nihr: Kommt! Geht!\nSie: Kommen Sie! Gehen Sie!\nKata yang e-nya berubah ikut berubah: Sprich! Lies! Iss!"},
+    {bab:1,de:"der Tisch · die Tür · das Buch",id:"Artikel der/die/das — hafalkan bareng katanya",baca:"der tish, di tyr, das bukh",note:"der = maskulin (biru) · die = feminin (pink) · das = netral (emas).\nPanduan lengkap kapan pakainya: ketuk tombol “Bingung der · die · das?” di atas kartu.\nJamak selalu die: die Tische, die Bücher."},
+    {bab:1,de:"ein Tisch · eine Tür · ein Buch",id:"Artikel tak tentu ein/eine",baca:"ain tish, ai-ne tyr, ain bukh",note:"ein + der/das · eine + die\nDas ist ein Tisch. Das ist eine Tür.\nObjek laki-laki berubah: Ich möchte einen Kaffee."},
+    {bab:7,de:"auf dem Tisch · in der Küche",id:"Lokasi: in/an/auf + Dativ",baca:"auf dem tish, in der ky-khe",note:"der→dem · die→der · das→dem\nin dem = im · an dem = am · zu dem = zum · zu der = zur\nDas Buch liegt auf dem Tisch.\nKalau arah (ke mana?) pakai Akkusativ: in die Küche, auf den Tisch."},
+    {bab:7,de:"neben, vor, hinter, zwischen, unter, über",id:"Preposisi tempat lain",baca:"ne-ben, for, hin-ter, tsvi-shen, un-ter, y-ber",note:"neben dem Bad = di samping kamar mandi\nvor dem Haus = di depan rumah\nhinter der Schule = di belakang sekolah\nContoh di atas lokasi (di mana?) → Dativ. Arah (ke mana?) → Akkusativ."},
     {bab:8,de:"gut → besser → am besten",id:"Perbandingan (Komparativ)",baca:"gut, be-ser, am bes-ten",note:"klein→kleiner · groß→größer · alt→älter\nviel→mehr→am meisten · gern→lieber→am liebsten\nBerlin ist größer als München."},
     {bab:8,de:"Ich finde die Musik wirklich interessant.",id:"Menyatakan pendapat",baca:"ikh fin-de di mu-zik virk-likh in-te-re-sant",note:"Ich finde … gut/langweilig/toll.\nIch mag Kaffee. Ich liebe Musik. (mögen: ich mag)"},
-    {bab:9,de:"Mir ist kalt. Ich habe Hunger.",id:"Perasaan badan",baca:"mir ist kalt, ikh ha-be hung-er",note:"Mir ist kalt/warm = saya kedinginan/merasa hangat (kepanasan = Mir ist heiß)\nIch habe Hunger/Durst = saya lapar/haus\nMir geht es gut/schlecht."},
-    {bab:9,de:"ein rotes Kleid · eine rote Hose",id:"Akhiran kata sifat setelah ein",baca:"ain ro-tes klait, ai-ne ro-te ho-ze",note:"das: ein rotes Kleid (-es)\ndie: eine rote Hose (-e)\nder (Akk): einen roten Mantel (-en)"},
-    {bab:10,de:"mit dem Bus · zum Bahnhof · von Berlin",id:"Dativ setelah mit/zu/von/bei",baca:"mit dem bus, tsum ban-hof, fon ber-lin",note:"mit dem Zug, mit der Bahn\nzum Bahnhof (zu+dem), zur Schule (zu+der)\nbei meiner Freundin = di tempat teman perempuan saya"},
+    {bab:9,de:"Mir ist kalt. Ich habe Hunger.",id:"Perasaan badan",baca:"mir ist kalt, ikh ha-be hung-er",note:"Mir ist kalt/warm = saya kedinginan/kepanasan\nIch habe Hunger/Durst = saya lapar/haus\nMir geht es gut/schlecht."},
+    {bab:9,de:"ein rotes Kleid · eine rote Hose",id:"Akhiran kata sifat setelah ein",baca:"ain ro-tes klait, ai-ne ro-te ho-ze",note:"das: ein rotes Kleid (-es)\ndie: eine rote Hose (-e)\nder subjek: ein roter Mantel (-er)\nder objek: einen roten Mantel (-en)"},
+    {bab:10,de:"mit dem Bus · zum Bahnhof · von Berlin",id:"Dativ setelah mit/zu/von/bei",baca:"mit dem bus, tsum ban-hof, fon ber-lin",note:"mit dem Zug, mit der Bahn\nzum Bahnhof (zu+dem), zur Schule (zu+der)\nbei meiner Freundin = di rumah temanku"},
     {bab:10,de:"Ich habe Deutsch gelernt.",id:"Masa lalu Perfekt (haben)",baca:"ikh ha-be doitsh ge-lernt",note:"haben + Partizip II di akhir.\ngelernt, gemacht, gekauft, gekocht, gehört, gearbeitet\nIch habe Kaffee getrunken. (trinken→getrunken)"},
     {bab:10,de:"Ich bin nach Berlin gefahren.",id:"Perfekt dengan sein (bergerak)",baca:"ikh bin nakh ber-lin ge-fa-ren",note:"Gerak/pindah tempat pakai sein:\ngefahren, gegangen, gekommen, geflogen\nIch bin um 8 Uhr aufgestanden."},
     {bab:10,de:"weil ich krank bin",id:"weil = karena (kata kerja ke akhir)",baca:"vail ikh krank bin",note:"Ich bleibe zu Hause, weil ich krank bin.\nDi anak kalimat weil, kata kerja pindah paling akhir."},
@@ -351,14 +354,14 @@
   var SIM_HOEREN = [
     {teil:"Teil 1 · Dialog pendek",audio:"Guten Tag, ich möchte einen Termin beim Arzt. Geht es am Donnerstag um zehn Uhr? Ja, Donnerstag um zehn ist gut. Bringen Sie bitte Ihre Versicherungskarte mit.",q:"Wann ist der Termin beim Arzt?",opts:["Am Mittwoch um zehn Uhr","Am Donnerstag um zehn Uhr","Am Donnerstag um zwölf Uhr"],a:1,ex:"Janji dokternya Kamis jam 10. Jangan lupa bawa kartu asuransi."},
     {teil:"Teil 1 · Dialog pendek",audio:"Entschuldigung, wie komme ich zum Bahnhof? Gehen Sie geradeaus und dann links. Der Bahnhof ist neben dem Hotel.",q:"Wo ist der Bahnhof?",opts:["Neben dem Hotel","Neben der Schule","Im Hotel"],a:0,ex:"Stasiunnya di samping hotel, jalan lurus lalu belok kiri."},
-    {teil:"Teil 1 · Dialog pendek",audio:"Was möchten Sie trinken? Einen Kaffee mit Milch, bitte. Und ein Wasser. Gerne. Möchten Sie auch etwas essen? Nein, danke.",q:"Was möchte der Gast trinken?",opts:["Nur einen Kaffee","Einen Tee und ein Wasser","Einen Kaffee mit Milch und ein Wasser"],a:2,ex:"Dia pesan kopi susu dan air mineral, tidak makan."},
+    {teil:"Teil 1 · Dialog pendek",audio:"Was möchten Sie trinken? Einen Kaffee mit Milch, bitte. Und ein Wasser. Gern. Möchten Sie auch etwas essen? Nein, danke.",q:"Was möchte die Person trinken?",opts:["Nur einen Kaffee","Einen Tee und ein Wasser","Einen Kaffee mit Milch und ein Wasser"],a:2,ex:"Dia pesan kopi susu dan air putih, tidak makan."},
     {teil:"Teil 1 · Dialog pendek",audio:"Hallo Anna, hast du am Samstag Zeit? Wir gehen ins Kino. Am Samstag arbeite ich. Aber am Sonntag habe ich frei. Gut, dann gehen wir am Sonntag.",q:"Wann gehen sie ins Kino?",opts:["Am Samstag","Am Sonntag","Am Freitag"],a:1,ex:"Sabtu Anna kerja, jadi bioskopnya Minggu."},
     {teil:"Teil 1 · Dialog pendek",audio:"Wie viel kostet die Hose? Sie kostet neunundvierzig Euro. Das ist teuer. Haben Sie eine billigere? Ja, diese hier kostet fünfunddreißig Euro.",q:"Wie viel kostet die billigere Hose?",opts:["49 Euro","45 Euro","35 Euro"],a:2,ex:"Celana yang lebih murah 35 euro. Ingat angka dibaca terbalik: fünfunddreißig."},
     {teil:"Teil 2 · Pengumuman",audio:"Achtung, eine Durchsage. Der Zug nach München fährt heute nicht um acht Uhr, sondern um acht Uhr zwanzig von Gleis fünf ab.",q:"Wann fährt der Zug nach München ab?",opts:["Um 8.00 Uhr","Um 8.20 Uhr","Um 5.00 Uhr"],a:1,ex:"Kereta ke München berangkat 08.20 dari peron 5."},
     {teil:"Teil 2 · Pengumuman",audio:"Liebe Kunden, unser Supermarkt ist heute bis zweiundzwanzig Uhr geöffnet. Morgen, am Sonntag, ist der Supermarkt geschlossen.",q:"Wann ist der Supermarkt geschlossen?",opts:["Heute Abend","Am Sonntag","Um 22 Uhr"],a:1,ex:"Hari ini buka sampai 22.00, Minggu tutup."},
     {teil:"Teil 2 · Pengumuman",audio:"Das Wetter morgen: Am Vormittag ist es sonnig und warm, zwanzig Grad. Am Nachmittag regnet es.",q:"Wie ist das Wetter am Nachmittag?",opts:["Sonnig und warm","Es regnet","Es schneit"],a:1,ex:"Pagi cerah 20 derajat, sore hujan."},
     {teil:"Teil 2 · Pengumuman",audio:"Der Deutschkurs beginnt am Montag um neun Uhr in Raum zwölf. Bitte bringen Sie ein Buch und einen Stift mit.",q:"Was müssen die Schüler mitbringen?",opts:["Ein Buch und einen Stift","Einen Kaffee","Eine Fahrkarte"],a:0,ex:"Bawa buku dan pulpen. Kursus Senin jam 9 ruang 12."},
-    {teil:"Teil 2 · Pengumuman",audio:"Achtung im Kaufhaus: Die Kinderkleidung finden Sie im zweiten Stock. Die Schuhe sind im ersten Stock.",q:"Wo ist die Kinderkleidung?",opts:["Im ersten Stock","Im zweiten Stock","Im Erdgeschoss"],a:1,ex:"Pakaian anak di lantai 2, sepatu di lantai 1."},
+    {teil:"Teil 2 · Pengumuman",audio:"Achtung im Kaufhaus: Die Kinderkleidung finden Sie im zweiten Stock. Die Schuhe sind im ersten Stock.",q:"Wo ist die Kinderkleidung?",opts:["Im ersten Stock","Im zweiten Stock","Im Erdgeschoss"],a:1,ex:"Pakaian anak di zweiten Stock (setara lantai 3 di Indonesia, karena lantai dasar mereka Erdgeschoss), sepatu di ersten Stock (lantai 2)."},
     {teil:"Teil 3 · Pesan telepon",audio:"Hallo, hier ist Frau Weber von der Sprachschule. Ihr Kurs am Dienstag fällt aus. Der nächste Kurs ist am Donnerstag um achtzehn Uhr. Auf Wiederhören.",q:"Wann ist der nächste Kurs?",opts:["Am Dienstag","Am Donnerstag um 18 Uhr","Am Donnerstag um 8 Uhr"],a:1,ex:"Kursus Selasa batal, berikutnya Kamis jam 18.00."},
     {teil:"Teil 3 · Pesan telepon",audio:"Guten Tag, hier ist die Praxis Doktor Klein. Ihr Termin am Freitag ist leider nicht möglich. Bitte rufen Sie uns an. Unsere Nummer ist null drei null, vier fünf sechs sieben acht.",q:"Was soll der Patient machen?",opts:["Am Freitag kommen","Die Praxis anrufen","Eine E-Mail schreiben"],a:1,ex:"Janji Jumat tidak bisa, pasien diminta menelepon."},
     {teil:"Teil 3 · Pesan telepon",audio:"Hi Sari, hier ist Sarah. Ich bin krank und kann heute nicht zur Arbeit kommen. Kannst du bitte meinen Termin um elf Uhr übernehmen? Danke dir!",q:"Warum ruft Sarah an?",opts:["Sie ist krank","Sie hat Urlaub","Sie ist im Kino"],a:0,ex:"Sarah sakit, minta Sari menggantikan janji jam 11."},
@@ -368,7 +371,7 @@
 
   var SIM_LESEN = [
     {teil:"Teil 1 · Pesan singkat",text:"Liebe Sari,\nich bin heute krank und bleibe zu Hause. Kannst du mir bitte die Hausaufgaben schicken?\nViele Grüße\nSarah",q:"Warum schreibt Sarah?",opts:["Sie ist krank","Sie macht Urlaub","Sie hat eine Frage zum Kurs"],a:0,ex:"Sarah sakit di rumah, minta dikirimi PR."},
-    {teil:"Teil 1 · Pesan singkat",text:"Hallo Herr Müller,\nder Termin morgen um 10 Uhr ist leider nicht möglich. Geht es auch um 12 Uhr?\nMit freundlichen Grüßen\nAnna Schmidt",q:"Was möchte Anna Schmidt?",opts:["Den Termin absagen","Den Termin auf 12 Uhr verschieben","Einen neuen Job"],a:1,ex:"Dia minta janji digeser ke jam 12."},
+    {teil:"Teil 1 · Pesan singkat",text:"Hallo Herr Müller,\nder Termin morgen um 10 Uhr ist leider nicht möglich. Geht es auch um 12 Uhr?\nMit freundlichen Grüßen\nAnna Schmidt",q:"Was möchte Anna Schmidt?",opts:["Den Termin absagen","Den Termin um 12 Uhr machen","Einen neuen Job"],a:1,ex:"Dia minta janji digeser ke jam 12."},
     {teil:"Teil 1 · Pesan singkat",text:"Liebe Freunde,\nam Samstag feiere ich meinen Geburtstag bei mir zu Hause. Die Party beginnt um 19 Uhr. Ihr seid herzlich eingeladen!\nEure Mia",q:"Wann beginnt die Party?",opts:["Am Samstag um 19 Uhr","Am Sonntag um 19 Uhr","Am Samstag um 9 Uhr"],a:0,ex:"Pesta ulang tahun Sabtu jam 19.00 di rumah Mia."},
     {teil:"Teil 1 · Pesan singkat",text:"Sehr geehrte Frau Wulandari,\nIhr Deutschkurs beginnt am 5. Januar um 9 Uhr in Raum 12.\nMit freundlichen Grüßen\nIhre Sprachschule",q:"Wo beginnt der Kurs?",opts:["In Raum 5","In Raum 12","Am 5. Januar zu Hause"],a:1,ex:"Kursus mulai 5 Januari jam 9 di ruang 12."},
     {teil:"Teil 1 · Pesan singkat",text:"Hi Ben,\nich habe heute keine Zeit. Wir treffen uns morgen um 16 Uhr vor dem Kino, okay?\nBis morgen!\nJonas",q:"Wo treffen sich Ben und Jonas?",opts:["Im Kino","Vor dem Kino","Bei Jonas zu Hause"],a:1,ex:"Ketemu besok jam 16.00 di depan bioskop."},
@@ -386,18 +389,18 @@
 
   var SIM_SCHREIBEN = {
     formTitle:"Teil 1 · Formulir pendaftaran kursus bahasa",
-    formIntro:"Di ujian asli, data yang harus disalin diberikan di soal. Salin data soal ini persis ke formulir pendaftaran Sprachschule Berlin: nama Sari Wulandari, lahir 18 Juni 2000 di Bandung, tinggal di Jalan Kenanga 5, 10115 Berlin, telepon 0172 3456789, email sari.wulandari@beispiel.de, profesi: Angestellte (karyawan), bahasa ibu Indonesisch, kursus A1 mulai Januari.",
+    formIntro:"Di ujian asli, data yang harus disalin diberikan di soal. Salin data soal ini persis ke formulir pendaftaran Sprachschule Berlin: nama Sari Wulandari, lahir 18 Juni 2000 di Bandung, tinggal di Jalan Kenanga 5, 10115 Berlin, telepon 0172 3456789, email sari.wulandari@beispiel.de, profesi: Angestellte (karyawan), bahasa ibu Indonesisch.",
     fields:[
-      {label:"Familienname",hint:"nama keluarga",expect:"wulandari"},
-      {label:"Vorname",hint:"nama depan",expect:"sari"},
-      {label:"Geburtsdatum",hint:"tanggal lahir",expect:"18.06.2000"},
-      {label:"Geburtsort",hint:"tempat lahir",expect:"bandung"},
-      {label:"Straße und Hausnummer",hint:"jalan & nomor rumah",expect:"kenanga 5"},
-      {label:"Postleitzahl und Stadt",hint:"kode pos & kota",expect:"10115 berlin"},
-      {label:"Telefon",hint:"nomor telepon",expect:"01723456789"},
-      {label:"E-Mail",hint:"email",expect:"sari.wulandari@beispiel.de"},
-      {label:"Beruf",hint:"profesi",expect:"angestellte"},
-      {label:"Muttersprache",hint:"bahasa ibu",expect:"indonesisch"}
+      {label:"Familienname",hint:"nama keluarga",answer:"Wulandari",exact:["wulandari"]},
+      {label:"Vorname",hint:"nama depan",answer:"Sari",exact:["sari"]},
+      {label:"Geburtsdatum",hint:"tanggal lahir",answer:"18. Juni 2000 (18.06.2000)",stripDots:true,exact:["18juni2000","18062000","1862000","20000618","2000618"]},
+      {label:"Geburtsort",hint:"tempat lahir",answer:"Bandung",exact:["bandung"]},
+      {label:"Straße und Hausnummer",hint:"jalan & nomor rumah",answer:"Jalan Kenanga 5",expect:[["kenanga","5"]]},
+      {label:"Postleitzahl und Stadt",hint:"kode pos & kota",answer:"10115 Berlin",expect:[["10115","berlin"]]},
+      {label:"Telefon",hint:"nomor telepon",answer:"0172 3456789",expect:[["01723456789"]]},
+      {label:"E-Mail",hint:"email",answer:"sari.wulandari@beispiel.de",exact:["sari.wulandari@beispiel.de"]},
+      {label:"Beruf",hint:"profesi",answer:"Angestellte",exact:["angestellte","angestelltekaryawan"]},
+      {label:"Muttersprache",hint:"bahasa ibu",answer:"Indonesisch",expect:[["indonesisch"]]}
     ],
     msgTitle:"Teil 2 · Tulis pesan singkat (±30 kata)",
     msgIntro:"Temanmu, Sarah, mengundangmu makan malam Sabtu ini. Tulis pesan untuk Sarah. Isi wajibnya tiga poin ini:",
@@ -414,15 +417,15 @@
 
   var SIM_SPRECHEN = {
     teil1:[
-      {prompt:"Stellen Sie sich vor: Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby.",id:"Perkenalkan dirimu: nama, umur, negara, tempat tinggal, bahasa, pekerjaan, hobi.",model:"Hallo, ich heiße Sari Wulandari. Ich bin sechsundzwanzig Jahre alt. Ich komme aus Indonesien und wohne in Bandung. Ich spreche Indonesisch und ein bisschen Deutsch. Ich habe Wirtschaft studiert und bin Angestellte. In meiner Freizeit höre ich gern Musik."},
-      {prompt:"Buchstabieren Sie Ihren Familiennamen.",id:"Eja nama keluargamu huruf per huruf.",model:"W-U-L-A-N-D-A-R-I. (dibaca: ve – u – el – a – en – de – a – er – i)"},
+      {prompt:"Stellen Sie sich vor: Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby.",id:"Perkenalkan dirimu: nama, umur, negara, tempat tinggal, bahasa, pekerjaan, hobi.",model:"Hallo, ich heiße Sari Wulandari. Ich bin sechsundzwanzig Jahre alt. Ich komme aus Indonesien und wohne in Bandung. Ich spreche Indonesisch und ein bisschen Deutsch. Ich habe Wirtschaft studiert. In meiner Freizeit höre ich gern Musik und trinke Kaffee."},
+      {prompt:"Buchstabieren Sie Ihren Familiennamen.",id:"Eja nama keluargamu huruf per huruf.",model:"W-U-L-A-N-D-A-R-I. (nama hurufnya dibaca: ve-u-el-a-en-de-a-er-i)"},
       {prompt:"Sagen Sie Ihre Telefonnummer.",id:"Sebutkan nomor teleponmu angka per angka.",model:"Null eins sieben zwei, drei vier fünf sechs sieben acht neun. (0172 3456789 — pakai nomor contoh ini, atau nomor aslimu sendiri)"}
     ],
     teil2:[
       {thema:"Essen und Trinken",word:"Frühstück",wordId:"sarapan",ask:"Was frühstücken Sie gern?",answer:"Ich frühstücke gern Brot mit Käse und trinke Kaffee mit Milch.",id:"Tanya soal sarapan, lalu jawab pertanyaan contohnya."},
       {thema:"Wohnen",word:"Wohnung",wordId:"apartemen / tempat tinggal",ask:"Wo wohnen Sie? Wie ist Ihre Wohnung?",answer:"Ich wohne in Bandung. Meine Wohnung ist klein, aber gemütlich.",id:"Tanya soal tempat tinggal, lalu jawab."},
       {thema:"Freizeit",word:"Wochenende",wordId:"akhir pekan",ask:"Was machen Sie am Wochenende?",answer:"Am Wochenende schlafe ich lange und treffe meine Freunde.",id:"Tanya kegiatan akhir pekan, lalu jawab."},
-      {thema:"Arbeit",word:"Beruf",wordId:"profesi",ask:"Was sind Sie von Beruf?",answer:"Ich bin Angestellte. Ich habe Wirtschaft studiert und arbeite im Büro.",id:"Tanya profesi, lalu jawab."},
+      {thema:"Arbeit",word:"Beruf",wordId:"profesi",ask:"Was sind Sie von Beruf?",answer:"Ich habe Wirtschaft studiert und suche eine Arbeit im Büro.",id:"Tanya profesi, lalu jawab."},
       {thema:"Reisen",word:"Urlaub",wordId:"liburan",ask:"Wohin fahren Sie im Urlaub?",answer:"Im Urlaub fahre ich gern ans Meer, zum Beispiel nach Bali.",id:"Tanya tujuan liburan, lalu jawab."},
       {thema:"Wetter",word:"Winter",wordId:"musim dingin",ask:"Wie ist das Wetter im Winter?",answer:"Im Winter ist es kalt und es schneit oft.",id:"Tanya cuaca musim dingin, lalu jawab."}
     ],
@@ -745,7 +748,11 @@
         catch(e){ recorder = new MediaRecorder(s); }
         recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
         recorder.onstop = finish;
-        recorder.onerror = function(){ setMsg("Rekaman berhenti karena error. Coba lagi ya.", true); stopTracks(); };
+        recorder.onerror = function(){
+          setMsg("Rekaman berhenti karena error. Coba lagi ya.", true);
+          stopTracks(); recorder = null;
+          recBtn.classList.remove("recording"); recLabel.textContent = "Rekam VN"; timerEl.hidden = true;
+        };
         recorder.start(250);
         result.hidden = true;
         recBtn.classList.add("recording");
@@ -850,13 +857,20 @@
       filename: "vn-" + slugify(c.de)
     }));
   }
-  /* Artikel diwarnai biar nempel: der biru, die pink, das emas */
+  /* Artikel diwarnai biar nempel: der biru, die pink, das emas.
+     Hanya artikel di posisi kamus (awal kartu/kalimat, sesudah "/" atau "·")
+     yang diwarnai. Bentuk Dativ seperti "an der Universität" dan
+     "in der Nähe" TIDAK diwarnai biru, karena kata bendanya die —
+     mewarnainya der bikin hafalan artikelnya salah. */
   function highlightArticles(el, text){
     el.innerHTML = "";
     var parts = String(text).split(/\b(der|die|das|Der|Die|Das)\b/);
+    var before = "";
     parts.forEach(function(part){
       var low = part.toLowerCase();
-      if(low === "der" || low === "die" || low === "das"){
+      var isArtikel = (low === "der" || low === "die" || low === "das");
+      var dictPos = before === "" || /(^|[.!?]\s|\/\s|·\s)$/.test(before);
+      if(isArtikel && dictPos){
         var s = document.createElement("span");
         s.className = "art-" + low;
         s.textContent = part;
@@ -864,12 +878,21 @@
       }else if(part){
         el.appendChild(document.createTextNode(part));
       }
+      before += part;
     });
+  }
+  var guideOpen = { baca:false, verb:false, artikel:false };
+  function syncGuides(){
+    $("bacaGuide").hidden = !guideOpen.baca;
+    $("verbGuide").hidden = !guideOpen.verb;
+    $("artikelGuide").hidden = !guideOpen.artikel;
+    $("btnBacaGuide").setAttribute("aria-expanded", guideOpen.baca ? "true" : "false");
+    $("btnVerbGuide").setAttribute("aria-expanded", guideOpen.verb ? "true" : "false");
+    $("btnArtikelGuide").setAttribute("aria-expanded", guideOpen.artikel ? "true" : "false");
   }
   function renderDeck(){
     lastDeckMode = mode;
-    $("verbGuide").hidden = mode !== "grammatik";
-    $("artikelGuide").hidden = mode !== "grammatik";
+    syncGuides();
     $("statKalimat").textContent = KALIMAT.length;
     $("statKosakata").textContent = KOSAKATA.length;
     $("statGrammatik").textContent = GRAMMATIK.length;
@@ -971,24 +994,28 @@
     var vis = visibleIndices(); if(!vis.length) return;
     playVoice(cardAudioSrc(mode, vis[pos[mode]]), this);
   });
+  function scrollToGuide(id){
+    var guide = $(id);
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+  }
+  function toggleGuide(key, id){
+    guideOpen[key] = !guideOpen[key];
+    syncGuides();
+    if(guideOpen[key]) scrollToGuide(id);
+  }
   function openArtikelGuide(){
-    if(mode !== "grammatik"){
+    guideOpen.artikel = true;
+    if(mode!=="kalimat" && mode!=="kosakata" && mode!=="grammatik"){
       document.querySelector('.tab[data-mode="grammatik"]').click();
+    } else {
+      syncGuides();
     }
-    var guide = $("artikelGuide");
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+    scrollToGuide("artikelGuide");
   }
-  $("btnArtikelGuide").addEventListener("click", openArtikelGuide);
-  function openVerbGuide(){
-    if(mode !== "grammatik"){
-      document.querySelector('.tab[data-mode="grammatik"]').click();
-    }
-    var guide = $("verbGuide");
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
-  }
-  $("btnVerbGuide").addEventListener("click", openVerbGuide);
+  $("btnBacaGuide").addEventListener("click", function(){ toggleGuide("baca", "bacaGuide"); });
+  $("btnArtikelGuide").addEventListener("click", function(){ toggleGuide("artikel", "artikelGuide"); });
+  $("btnVerbGuide").addEventListener("click", function(){ toggleGuide("verb", "verbGuide"); });
 
   /* ================= TABS ================= */
   document.querySelectorAll(".tab").forEach(function(tab){
@@ -1521,6 +1548,7 @@
     for(var i=0;i<MODULES.length;i++) if(MODULES[i].key===k) return MODULES[i];
     return null;
   }
+  function fmtScore(n){ return String(n).replace(".", ","); }
   function fmtTime(s){
     var m = Math.floor(s/60), r = s%60;
     return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;
@@ -1573,7 +1601,7 @@
       meta.appendChild(pill1); meta.appendChild(pill2);
       if(simScores[m.key] !== null){
         var pill3 = document.createElement("span"); pill3.className = "pill done";
-        pill3.textContent = "✓ Selesai · "+simScores[m.key]+" / 25 — ketuk untuk ulang";
+        pill3.textContent = "✓ Selesai · "+fmtScore(simScores[m.key])+" / 25 — ketuk untuk ulang";
         meta.appendChild(pill3);
       }
       card.appendChild(h); card.appendChild(p); card.appendChild(meta);
@@ -1594,14 +1622,14 @@
       var tr = document.createElement("tr");
       var td1 = document.createElement("td"); td1.textContent = m.name+" ("+m.idName+")";
       var td2 = document.createElement("td");
-      td2.textContent = simScores[m.key]===null ? "belum dikerjakan" : simScores[m.key]+" / 25";
+      td2.textContent = simScores[m.key]===null ? "belum dikerjakan" : fmtScore(simScores[m.key])+" / 25";
       if(simScores[m.key]!==null) total += simScores[m.key];
       tr.appendChild(td1); tr.appendChild(td2); table.appendChild(tr);
     });
     if(doneCount === 4){
       var trT = document.createElement("tr"); trT.className = "total";
       var tdT1 = document.createElement("td"); tdT1.textContent = "Total nilai";
-      var tdT2 = document.createElement("td"); tdT2.textContent = total+" / 100";
+      var tdT2 = document.createElement("td"); tdT2.textContent = fmtScore(Math.round(total*10)/10)+" / 100";
       trT.appendChild(tdT1); trT.appendChild(tdT2); table.appendChild(trT);
     }
     box.appendChild(table);
@@ -1613,8 +1641,8 @@
       b.textContent = pass ? "Bestanden! Kamu lulus simulasi A1 🎉" : "Belum lulus — tapi sudah dekat.";
       var p = document.createElement("p"); p.style.margin = "0";
       p.textContent = pass
-        ? "Nilai "+total+" dari 100, di atas batas lulus 60. Pertahankan dengan mengulang modul yang nilainya paling kecil, lalu coba simulasi lagi minggu depan biar makin mantap."
-        : "Nilai "+total+" dari 100, batas lulusnya 60. Lihat modul mana yang paling kecil, balik ke bab kartunya, lalu ulang modul itu saja dulu. Pelan-pelan, pasti bisa.";
+        ? "Nilai "+fmtScore(Math.round(total*10)/10)+" dari 100, di atas batas lulus 60. Pertahankan dengan mengulang modul yang nilainya paling kecil, lalu coba simulasi lagi minggu depan biar makin mantap."
+        : "Nilai "+fmtScore(Math.round(total*10)/10)+" dari 100, batas lulusnya 60. Lihat modul mana yang paling kecil, balik ke bab kartunya, lalu ulang modul itu saja dulu. Pelan-pelan, pasti bisa.";
       v.appendChild(b); v.appendChild(p);
       box.appendChild(v);
     } else {
@@ -1703,6 +1731,8 @@
       btn.textContent = plays===0 ? "▶ Putar audio" : "▶ Putar lagi ("+plays+"/2)";
       btn.disabled = plays >= 2;
       btn.addEventListener("click", function(){
+        var hn0 = String(step.idx + 1); if(hn0.length < 2) hn0 = "0" + hn0;
+        if(playingSrc === "assets/audio/hoeren-" + hn0 + ".mp3" && voicePlayer && !voicePlayer.paused) return;
         sim.plays[step.idx] = (sim.plays[step.idx]||0) + 1;
         var n = sim.plays[step.idx];
         btn.textContent = n >= 2 ? "Audio sudah diputar 2 kali" : "▶ Putar lagi ("+n+"/2)";
@@ -1784,7 +1814,9 @@
     function upd(){
       sim.msgValue = ta.value;
       var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
-      wc.textContent = n+" kata (target sekitar 30 kata)";
+      wc.textContent = n+" kata (target sekitar 30 kata)" +
+        (n < 15 ? " — tulis dulu minimal 15 kata, baru contoh jawabannya bisa dibuka." : "");
+      if(revealBtn) revealBtn.disabled = n < 15;
     }
     ta.addEventListener("input", upd);
     field.appendChild(lab); field.appendChild(ta);
@@ -1792,8 +1824,10 @@
     var revealBtn = document.createElement("button");
     revealBtn.type = "button"; revealBtn.className = "chip-btn";
     revealBtn.textContent = "Sudah menulis? Lihat contoh jawaban + nilai sendiri";
+    revealBtn.disabled = (ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0) < 15;
     var revealBox = document.createElement("div");
     revealBtn.addEventListener("click", function(){
+      if(revealBtn.disabled) return;
       revealBtn.hidden = true;
       var fb = document.createElement("div");
       fb.className = "feedback show info";
@@ -1906,6 +1940,17 @@
     setNext("Selesai — lihat nilai Sprechen →", true, advance);
   }
 
+  /* Formulir Schreiben dinilai dari data lengkapnya, bukan potongan:
+     tanggal lahir harus tanggal+bulan+tahun, kode pos harus ikut,
+     nomor telepon harus utuh, email harus persis. */
+  function fieldOk(f, value){
+    var compact = String(value || "").toLowerCase().replace(/[^a-z0-9@.]/g, "");
+    if(f.stripDots) compact = compact.replace(/\./g, "");
+    if(f.exact) return f.exact.indexOf(compact) !== -1;
+    return (f.expect || []).some(function(tokens){
+      return tokens.every(function(t){ return compact.indexOf(t) !== -1; });
+    });
+  }
   function finishModule(){
     stopTimer();
     stopSpeaking();
@@ -1922,7 +1967,7 @@
       score = Math.round(correct/qs.length*25*10)/10;
       detail = "Benar "+correct+" dari "+qs.length+" soal.";
       body.appendChild(labelEl(m.name+" selesai"));
-      var big = textEl(score+" / 25", "q-text");
+      var big = textEl(fmtScore(score)+" / 25", "q-text");
       body.appendChild(big);
       body.appendChild(textEl(detail+" Cek pembahasan tiap soal di bawah, terutama yang salah — di situ pelajarannya.", "sub"));
       qs.forEach(function(q,i){
@@ -1941,24 +1986,23 @@
     } else if(sim.key==="schreiben"){
       var formOk = 0;
       SIM_SCHREIBEN.fields.forEach(function(f,i){
-        var v = (sim.formValues[i]||"").toLowerCase().replace(/[\s.\/-]/g,"");
-        if(v.indexOf(f.expect.replace(/[\s.\/-]/g,"")) !== -1) formOk++;
+        if(fieldOk(f, sim.formValues[i])) formOk++;
       });
       var msgOk = countChecks("msg", SIM_SCHREIBEN.checks.length);
       score = Math.round((formOk/SIM_SCHREIBEN.fields.length*10 + msgOk/SIM_SCHREIBEN.checks.length*15)*10)/10;
       body.appendChild(labelEl("Schreiben selesai"));
-      body.appendChild(textEl(score+" / 25", "q-text"));
+      body.appendChild(textEl(fmtScore(score)+" / 25", "q-text"));
       body.appendChild(textEl("Formulir: "+formOk+" dari "+SIM_SCHREIBEN.fields.length+" kolom tepat (maks 10). Pesan: "+msgOk+" dari "+SIM_SCHREIBEN.checks.length+" kriteria terpenuhi (maks 15).", "sub"));
       SIM_SCHREIBEN.fields.forEach(function(f,i){
-        var v = (sim.formValues[i]||"").toLowerCase().replace(/[\s.\/-]/g,"");
-        var ok = v.indexOf(f.expect.replace(/[\s.\/-]/g,"")) !== -1;
+        var ok = fieldOk(f, sim.formValues[i]);
         var fb = document.createElement("div");
         fb.className = "feedback show " + (ok ? "ok" : "no");
         fb.style.marginTop = "10px";
         var b = document.createElement("b");
         b.textContent = (ok ? "✓ " : "✗ ")+f.label+" ("+f.hint+")";
         var p = document.createElement("p");
-        p.textContent = "Kamu menulis: “"+(sim.formValues[i]||"— kosong —")+"”";
+        p.textContent = "Kamu menulis: “"+(sim.formValues[i]||"— kosong —")+"”" +
+          (ok ? "" : "\nSeharusnya: "+f.answer);
         fb.appendChild(b); fb.appendChild(p);
         body.appendChild(fb);
       });
@@ -1966,7 +2010,7 @@
       var n = countChecks("speak", SIM_SPRECHEN.checks.length);
       score = Math.round(n/SIM_SPRECHEN.checks.length*25*10)/10;
       body.appendChild(labelEl("Sprechen selesai"));
-      body.appendChild(textEl(score+" / 25", "q-text"));
+      body.appendChild(textEl(fmtScore(score)+" / 25", "q-text"));
       body.appendChild(textEl(n+" dari "+SIM_SPRECHEN.checks.length+" kriteria terpenuhi. Di ujian asli kamu berpasangan dengan peserta lain dan dinilai dua penguji — kuncinya berani bicara walau sederhana.", "sub"));
     }
     simScores[sim.key] = score;
@@ -2064,7 +2108,7 @@
     document.addEventListener("keydown", onKey);
   })();
 
-  (function syncRestoredUI(){
+    (function syncRestoredUI(){
     var sel = $("babSelect");
     if(sel) sel.value = String(babFilter);
     document.querySelectorAll(".filter button").forEach(function(b){
