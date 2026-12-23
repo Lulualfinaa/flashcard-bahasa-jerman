@@ -8,7 +8,7 @@
     --card-front:linear-gradient(145deg,#0a1c44 0%,#122f6b 62%,#1d4a9e 100%);
     --card-front-ink:#eef4ff; --card-back:#fffaf0;
     --shadow:0 18px 40px rgba(120,85,30,.16); --radius:20px;
-    --headline-accent:#173a6e; --dot-current:#173a6e;
+    --headline-accent:#173a6e; --dot-current:#173a6e; --progress-end:#2563eb; --card-ring:rgba(110,168,255,.20); --mark-on-bg:#2563eb; --mark-on-ink:#ffffff; --sim-on-bg:#2563eb; --sim-on-ink:#ffffff;
     --romantic-bg:linear-gradient(135deg,#fff1f5 0%,#ffe0ea 48%,#e0ebff 100%);
     --romantic-border:#f0a6bc; --love:#b83a63; --romantic-shadow:0 14px 32px rgba(255,143,171,.28);
     --welcome-bg:radial-gradient(520px 340px at 50% 18%, rgba(255,179,198,.45), transparent 65%), linear-gradient(160deg, rgba(250,243,230,.94), rgba(243,230,207,.96));
@@ -21,13 +21,13 @@
   /* ===== Mode Dark (navy) ===== */
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#081226; --bg-glow:#1c3568; --surface:#0f1e3f; --surface-2:#1a2f5e; --ink:#eaf1ff; --muted:#a9bde0;
+    --bg:#081226; --bg-glow:#3d2148; --surface:#0f1e3f; --surface-2:#1a2f5e; --ink:#eaf1ff; --muted:#a9bde0;
     --line:#2a4070; --navy:#2b5fc7; --navy-ink:#ffffff; --sky:#6ea8ff; --sky-ink:#071633; --sky-soft:#1c3568;
     --red:#ff8a7a; --red-soft:#3d201c; --ok:#6fd598; --ok-soft:#17352e;
     --card-front:linear-gradient(145deg,#0d2456 0%,#173a7d 62%,#2155ad 100%);
     --card-front-ink:#eef4ff; --card-back:#12244d;
     --shadow:0 18px 40px rgba(0,0,0,.45); --radius:20px;
-    --headline-accent:#8db4ff; --dot-current:#8db4ff;
+    --headline-accent:#ffb3c6; --dot-current:#ffb3c6; --progress-end:#ff8fab; --card-ring:rgba(255,143,171,.28); --mark-on-bg:#ffb3c6; --mark-on-ink:#3d0f22; --sim-on-bg:#ffb3c6; --sim-on-ink:#3d0f22;
     --romantic-bg:linear-gradient(135deg,#3d2148 0%,#2c2456 48%,#17325f 100%);
     --romantic-border:rgba(255,143,171,.55); --love:#ffb3c6; --romantic-shadow:0 14px 32px rgba(255,143,171,.16);
     --welcome-bg:radial-gradient(520px 340px at 50% 18%, rgba(110,168,255,.45), transparent 65%), linear-gradient(160deg, rgba(8,18,38,.88), rgba(15,42,95,.92));
@@ -64,6 +64,7 @@
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--muted)}
   .stat b{color:var(--ink)}
   .stat .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sky);margin-right:7px;vertical-align:1px}
+  :root[data-theme="dark"] .stat:nth-child(even) .dot{background:#ff8fab}
   .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:22px 0 18px}
   .tab{
     border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
@@ -74,8 +75,8 @@
   .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
   .tab[aria-selected="true"] small{color:rgba(255,255,255,.82)}
   .tab.sim-tab{border-color:var(--sky);background:var(--sky-soft);color:var(--ink)}
-  .tab.sim-tab[aria-selected="true"]{background:var(--sky);border-color:var(--sky);color:var(--sky-ink)}
-  .tab.sim-tab[aria-selected="true"] small{color:var(--sky-ink);opacity:.78}
+  .tab.sim-tab[aria-selected="true"]{background:var(--sim-on-bg);border-color:var(--sim-on-bg);color:var(--sim-on-ink)}
+  .tab.sim-tab[aria-selected="true"] small{color:var(--sim-on-ink);opacity:.78}
   @media (max-width:640px){
     .tabs{grid-template-columns:repeat(3,1fr)}
     /* 7 tab di HP: Simulasi jadi baris penuh di bawah, kayak tombol ujian */
@@ -94,7 +95,7 @@
   .chip-btn svg{width:16px;height:16px;flex:none}
   .chip-btn:disabled{opacity:.45;cursor:default}
   .progress{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:16px}
-  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--sky));border-radius:99px;transition:width .35s ease}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--progress-end));border-radius:99px;transition:width .35s ease}
   .deck-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .bab-select{
     border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;
@@ -109,19 +110,22 @@
   .scene{perspective:1400px}
   .card{
     position:relative;width:100%;min-height:360px;cursor:pointer;
+    display:grid;
     transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1);
     -webkit-tap-highlight-color:transparent;
   }
   .card.flipped{transform:rotateY(180deg)}
+  /* Kedua sisi ditumpuk di sel grid yang sama: tinggi kartu mengikuti sisi
+     yang isinya paling panjang, jadi nggak ada scroll di dalam kartu. */
   .face{
-    position:absolute;inset:0;border-radius:var(--radius);padding:26px 24px;
+    grid-area:1 / 1;position:relative;border-radius:var(--radius);padding:26px 24px;
     display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    box-shadow:var(--shadow);overflow-x:hidden;overflow-y:auto;
+    box-shadow:var(--shadow);overflow:hidden;
   }
   .face.front{background:var(--card-front);color:var(--card-front-ink)}
   .face.front::after{
     content:"";position:absolute;right:-70px;bottom:-70px;width:210px;height:210px;border-radius:50%;
-    border:34px solid rgba(110,168,255,.20);pointer-events:none;
+    border:34px solid var(--card-ring);pointer-events:none;
   }
   .face.back{background:var(--card-back);border:1.5px solid var(--line);transform:rotateY(180deg)}
   .face-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
@@ -154,7 +158,7 @@
   .nav-btn.accent{background:var(--sky);border-color:var(--sky);color:var(--sky-ink)}
   .nav-btn:disabled{opacity:.42;cursor:default}
   .mark-btn{border:1.5px solid var(--sky);background:var(--sky-soft);color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:800;font-size:15px;white-space:nowrap}
-  .mark-btn[aria-pressed="true"]{background:var(--sky);color:var(--sky-ink)}
+  .mark-btn[aria-pressed="true"]{background:var(--mark-on-bg);color:var(--mark-on-ink);border-color:var(--mark-on-bg)}
   @media (max-width:480px){
     .controls{grid-template-columns:1fr 1fr}
     .mark-btn{grid-column:1 / -1;order:-1}
@@ -361,7 +365,6 @@
   .vn-baca-line{margin:10px 0 0;font-size:14.5px}
   .vn-baca-line b{background:var(--surface-2);border:1px dashed var(--line);border-radius:9px;padding:3px 9px;display:inline-block;margin-top:3px}
   .vn-corr-note{margin:13px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
-
 
   /* ===== Kucing penyemangat ===== */
   .hero{display:flex;gap:18px;align-items:flex-start}
@@ -737,6 +740,27 @@
   .verb-mini-row .mini-forms{color:var(--muted)}
   .verb-mini-row .mini-forms b{color:var(--ink)}
   @media (max-width:480px){ .verb-mini-row .mini-label{min-width:0;flex-basis:100%} }
+  /* ===== Panduan abjad (das Alphabet) ===== */
+  .abjad-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+  .abjad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (min-width:560px){ .abjad-grid{grid-template-columns:repeat(5,1fr)} }
+  .abjad-tile{
+    border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:16px;padding:14px 8px 12px;text-align:center;min-height:104px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .abjad-tile .huruf{font-size:30px;font-weight:700;line-height:1.15}
+  .abjad-tile .huruf small{font-size:19px;font-weight:600;color:var(--muted)}
+  .abjad-tile .nama{font-size:13.5px;font-weight:800;color:var(--sky);line-height:1.35}
+  .abjad-tile .contoh{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.35}
+  .abjad-tile.beda{border-color:var(--sky);background:var(--sky-soft)}
+  .abjad-tile.spesial{border-color:var(--romantic-border);background:var(--romantic-bg)}
+  .abjad-tile.spesial .nama{color:var(--love)}
+  .abjad-tile.playing{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+  .abjad-sub{margin:20px 0 10px;font-size:17px}
+  .abjad-note{color:var(--muted);line-height:1.65;margin:0 0 12px;font-size:14.5px}
+  .abjad-note b{color:var(--ink)}
   @media (prefers-reduced-motion:reduce){
     .skeleton-screen{display:none}
     .face,.face.back{transition:none}
