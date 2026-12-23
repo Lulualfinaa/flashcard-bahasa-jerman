@@ -543,8 +543,9 @@
     }
   }
   function restoreSpeakBtn(){
-    if(speakingBtn && speakingBtn._origHTML !== undefined){
-      speakingBtn.innerHTML = speakingBtn._origHTML;
+    if(speakingBtn){
+      if(speakingBtn._origHTML !== undefined) speakingBtn.innerHTML = speakingBtn._origHTML;
+      speakingBtn.classList.remove("playing");
     }
     speakingBtn = null;
   }
@@ -573,9 +574,13 @@
       if(playingSrc === src){ playingSrc = null; restoreSpeakBtn(); }
     };
     if(btn){
-      if(btn._origHTML === undefined) btn._origHTML = btn.innerHTML;
       speakingBtn = btn;
-      btn.textContent = "\u25a0 Berhenti";
+      /* Kotak huruf abjad labelnya jangan diganti, cukup ditandai lagi bunyi. */
+      if(btn.getAttribute("data-keep-label")) btn.classList.add("playing");
+      else {
+        if(btn._origHTML === undefined) btn._origHTML = btn.innerHTML;
+        btn.textContent = "\u25a0 Berhenti";
+      }
     }
     playingSrc = src;
     if(voicePlayer.getAttribute("src") !== src) voicePlayer.src = src;
@@ -1341,11 +1346,13 @@
       before += part;
     });
   }
-  var guideOpen = { baca:false, verb:false, artikel:false };
+  var guideOpen = { abjad:false, baca:false, verb:false, artikel:false };
   function syncGuides(){
+    $("abjadGuide").hidden = !guideOpen.abjad;
     $("bacaGuide").hidden = !guideOpen.baca;
     $("verbGuide").hidden = !guideOpen.verb;
     $("artikelGuide").hidden = !guideOpen.artikel;
+    $("btnAbjadGuide").setAttribute("aria-expanded", guideOpen.abjad ? "true" : "false");
     $("btnBacaGuide").setAttribute("aria-expanded", guideOpen.baca ? "true" : "false");
     $("btnVerbGuide").setAttribute("aria-expanded", guideOpen.verb ? "true" : "false");
     $("btnArtikelGuide").setAttribute("aria-expanded", guideOpen.artikel ? "true" : "false");
@@ -1473,7 +1480,16 @@
     }
     scrollToGuide("artikelGuide");
   }
+  $("btnAbjadGuide").addEventListener("click", function(){ toggleGuide("abjad", "abjadGuide"); });
   $("btnBacaGuide").addEventListener("click", function(){ toggleGuide("baca", "bacaGuide"); });
+  document.querySelectorAll(".abjad-tile").forEach(function(tile){
+    tile.addEventListener("click", function(){
+      playVoice("assets/audio/abjad-" + tile.getAttribute("data-abjad") + ".mp3", tile);
+    });
+  });
+  $("btnAbjadAll").addEventListener("click", function(){
+    playVoice("assets/audio/abjad-semua.mp3", this);
+  });
   $("btnArtikelGuide").addEventListener("click", function(){ toggleGuide("artikel", "artikelGuide"); });
   $("btnVerbGuide").addEventListener("click", function(){ toggleGuide("verb", "verbGuide"); });
 
