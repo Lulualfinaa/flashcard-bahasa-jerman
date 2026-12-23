@@ -564,14 +564,15 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
   .topbar .flag{margin-bottom:0}
   .theme-toggle{
-    display:inline-flex;gap:2px;padding:4px;border-radius:16px;
+    display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;border-radius:16px;
     background:var(--btn-track);
   }
   .theme-toggle button{
     appearance:none;border:0;background:transparent;color:var(--muted);
-    border-radius:12px;padding:7px 14px;min-height:38px;
+    border-radius:12px;padding:0 14px;width:96px;height:38px;min-height:38px;
     font-size:13.5px;font-weight:600;line-height:1;
-    display:inline-flex;align-items:center;gap:7px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    box-sizing:border-box;flex:none;transform:none;
   }
   .theme-toggle button svg{width:16px;height:16px;flex:none}
   .theme-toggle button[aria-pressed="true"]{background:var(--btn-active-bg);color:var(--btn-active-ink);box-shadow:var(--btn-active-shadow)}
@@ -632,7 +633,9 @@
   .chip-btn[aria-pressed="true"]:active,.guide-btns .chip-btn:active{
     transform:translateY(2px);box-shadow:var(--btn-pink-shadow-press);
   }
-  .filter button:active,.theme-toggle button:active{transform:translateY(1px)}
+  .filter button:active{transform:translateY(1px)}
+  /* Light/Dark diam total: ukurannya tetap, nggak membesar pas diklik */
+  .theme-toggle button:active{transform:none}
   /* Tab mode diam total: nggak turun pas dipencet, nggak membesar */
   .tab:active{transform:none}
   .rec-btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(201,42,42,.35)}
