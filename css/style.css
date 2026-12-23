@@ -191,8 +191,8 @@
   .feedback.info{background:var(--sky-soft)}
   /* Feedback romantis saat jawaban benar (Kuis & Tulis, gaya yang sama) */
   .feedback.romantic,.option.correct.romantic{
-    background:var(--romantic-bg);
-    border:1.5px solid var(--romantic-border);
+    background:var(--ok-soft);
+    border:1.5px solid var(--ok);
   }
   .feedback.romantic{
     position:relative;overflow:hidden;border-radius:18px;padding:18px 20px;
@@ -200,15 +200,15 @@
     animation:loveIn .45s cubic-bezier(.2,.9,.3,1.15) both;
   }
   @keyframes loveIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-  .option.correct.romantic{box-shadow:0 10px 24px rgba(255,143,171,.30)}
-  .option.correct.romantic .letter{background:#ff8fab;color:#3d0f22}
-  /* Salah pun romantis: pink lembut putus-putus, bukan merah keras */
-  .feedback.romantic-no{border-style:dashed}
-  .option.wrong.romantic-wrong{background:var(--romantic-bg);border-color:#ff8fab;border-style:dashed;opacity:.92}
-  .option.wrong.romantic-wrong .letter{background:#c94f78;color:#fff}
+  .option.correct.romantic{box-shadow:0 10px 24px rgba(23,114,69,.25)}
+  .option.correct.romantic .letter{background:var(--ok);color:#fff}
+  /* Salah tetap romantis kata-katanya, tapi warnanya merah jelas beda dari hijau jawaban benar */
+  .feedback.romantic-no{background:var(--red-soft);border-color:var(--red);border-style:dashed}
+  .option.wrong.romantic-wrong{background:var(--red-soft);border-color:var(--red);border-style:dashed;opacity:.95}
+  .option.wrong.romantic-wrong .letter{background:var(--red);color:#fff}
   .feedback.romantic b{
     font-family:"Poppins",system-ui,sans-serif;font-style:italic;font-weight:600;
-    font-size:21px;line-height:1.3;color:var(--love);margin-bottom:6px;
+    font-size:21px;line-height:1.3;color:var(--ok);margin-bottom:6px;
   }
   .feedback.romantic b,.feedback.romantic .love-body,.feedback.romantic .love-note,.feedback.romantic .love-solution{position:relative;z-index:1}
   .feedback .love-note{
@@ -216,7 +216,8 @@
     font-size:15.5px;line-height:1.55;color:var(--muted);
   }
   .feedback .love-solution{display:block;margin-top:10px;line-height:1.55}
-  .feedback .solution-label{font-weight:800;color:var(--love)}
+  .feedback .solution-label{font-weight:800;color:var(--ok)}
+  .feedback.romantic-no b,.feedback.romantic-no .solution-label{color:var(--red)}
   .love-hearts{position:absolute;inset:0;pointer-events:none;z-index:0}
   .love-hearts span{
     position:absolute;bottom:-16px;color:#ff8fab;opacity:0;
@@ -679,8 +680,8 @@
   .option.artikel-option.das{border-color:var(--art-das);background:var(--art-das-bg)}
   .option.artikel-option.das .art-word{color:var(--art-das)}
   /* Benar/salah tetap romantis persis kayak Kuis & Tulis */
-  .option.artikel-option.correct.romantic{background:var(--romantic-bg);border-color:var(--romantic-border)}
-  .option.artikel-option.wrong.romantic-wrong{background:var(--romantic-bg);border-color:#ff8fab;border-style:dashed}
+  .option.artikel-option.correct.romantic{background:var(--ok-soft);border-color:var(--ok)}
+  .option.artikel-option.wrong.romantic-wrong{background:var(--red-soft);border-color:var(--red);border-style:dashed}
   /* ===== Panduan akhiran kata kerja (konjugasi Präsens) ===== */
   .verb-chant{
     display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 18px;
