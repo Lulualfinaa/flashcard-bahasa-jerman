@@ -93,6 +93,13 @@
     display:inline-flex;align-items:center;gap:7px;
   }
   .chip-btn:active{transform:translateY(1px)}
+  /* Tombol panduan yang lagi kebuka: pink senada sambutan pembuka,
+     biar langsung ketahuan mana yang aktif (statusnya per tab). */
+  #btnAbjadGuide[aria-expanded="true"],#btnBacaGuide[aria-expanded="true"],
+  #btnVerbGuide[aria-expanded="true"],#btnArtikelGuide[aria-expanded="true"]{
+    background:linear-gradient(135deg,#ffd9e2,#ffb3c6);border-color:#ff8fab;color:#0a1c44;
+    box-shadow:0 6px 18px rgba(255,143,171,.35);
+  }
   .chip-btn svg{width:16px;height:16px;flex:none}
   .chip-btn:disabled{opacity:.45;cursor:default}
   .progress{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:16px}
