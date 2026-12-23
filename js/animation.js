@@ -201,7 +201,7 @@
   /* ===== Button animation: ripple dari titik pencetan ===== */
   document.addEventListener("pointerdown", function(e){
     var btn = e.target && e.target.closest ? e.target.closest("button") : null;
-    if(!btn || btn.disabled || btn.classList.contains("cat-btn") || btn.classList.contains("dot-btn")) return;
+    if(!btn || btn.disabled || btn.classList.contains("cat-btn") || btn.classList.contains("dot-btn") || btn.closest(".theme-toggle")) return;
     var r = btn.getBoundingClientRect();
     var size = Math.max(r.width, r.height) * 2.2;
     var rip = document.createElement("span");
