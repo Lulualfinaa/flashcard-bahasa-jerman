@@ -831,3 +831,100 @@
     .option:active,.filter button:active,.theme-toggle button:active,.rec-btn:active,
     .check-item:active,.welcome-btn:active,.dot-btn:active{transform:none}
   }
+
+  /* ===== Model tombol simple berbayang =====
+     Terinspirasi segmented control + tombol rounded sederhana:
+     permukaan polos, garis tipis, bayangan bawah lembut yang
+     terasa "terangkat", lalu turun sedikit saat dipencet. */
+  :root, :root[data-theme="light"]{
+    --segment-bg:#efe3cb; --segment-active:#fffaf0;
+    --btn-edge:#d8c49c; --btn-shadow:0 3px 0 var(--btn-edge),0 8px 18px rgba(120,85,30,.12);
+    --btn-shadow-hover:0 4px 0 var(--btn-edge),0 12px 24px rgba(120,85,30,.16);
+    --btn-shadow-active:0 1px 0 var(--btn-edge),0 4px 10px rgba(120,85,30,.12);
+  }
+  :root[data-theme="dark"]{
+    --segment-bg:#0b1a38; --segment-active:#24467f;
+    --btn-edge:#050d20; --btn-shadow:0 3px 0 var(--btn-edge),0 8px 18px rgba(0,0,0,.32);
+    --btn-shadow-hover:0 4px 0 var(--btn-edge),0 12px 24px rgba(0,0,0,.40);
+    --btn-shadow-active:0 1px 0 var(--btn-edge),0 4px 10px rgba(0,0,0,.30);
+  }
+
+  /* Tab utama: satu wadah segmented, yang aktif terangkat berbayang. */
+  .tabs{
+    background:var(--segment-bg);border:1px solid var(--line);
+    border-radius:20px;padding:6px;gap:6px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.06);
+  }
+  .tab{
+    border:1px solid transparent;background:transparent;color:var(--muted);
+    border-radius:15px;box-shadow:none;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--segment-active);border-color:transparent;color:var(--ink);
+    box-shadow:var(--btn-shadow);
+  }
+  .tab[aria-selected="true"] small{color:var(--muted)}
+  .tab.sim-tab{border-color:transparent;background:transparent;color:var(--muted)}
+  .tab.sim-tab[aria-selected="true"]{
+    background:var(--sim-on-bg);border-color:transparent;color:var(--sim-on-ink);
+    box-shadow:0 3px 0 rgba(120,45,80,.35),0 8px 18px rgba(255,143,171,.28);
+  }
+  .tab.sim-tab[aria-selected="true"] small{color:var(--sim-on-ink)}
+
+  /* Filter hafal + Light/Dark memakai segmented yang sama. */
+  .filter,.theme-toggle{
+    background:var(--segment-bg);border:1px solid var(--line);
+    border-radius:16px;padding:4px;gap:4px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.06);
+  }
+  .filter button,.theme-toggle button{
+    border:1px solid transparent;border-radius:12px;box-shadow:none;
+  }
+  .filter button[aria-pressed="true"],.theme-toggle button[aria-pressed="true"]{
+    background:var(--segment-active);border-color:transparent;color:var(--ink);
+    box-shadow:var(--btn-shadow);
+  }
+
+  /* Tombol aksi biasa: rounded rectangle simple, bukan pill ramai. */
+  .chip-btn,.bab-select,.nav-btn,.mark-btn,.option,.module-card,
+  .check-item,.rec-btn,.abjad-tile{
+    border-width:1px;border-radius:16px;box-shadow:var(--btn-shadow);
+  }
+  .chip-btn{padding:9px 15px}
+  .bab-select{padding:9px 15px}
+  .rec-btn{border-radius:16px}
+  .dot-btn{border-width:1px;box-shadow:0 2px 0 var(--btn-edge),0 5px 12px rgba(0,0,0,.14)}
+  .dot-btn.current{box-shadow:inset 0 0 0 1.5px var(--dot-current),0 2px 0 var(--btn-edge)}
+  .welcome-btn{
+    border-radius:16px;
+    box-shadow:0 4px 0 rgba(183,77,116,.45),0 12px 28px rgba(255,143,171,.35);
+  }
+
+  @media (hover:hover) and (pointer:fine){
+    .chip-btn:hover,.nav-btn:hover,.mark-btn:hover,.module-card:hover,
+    .option:not(:disabled):hover,.check-item:hover,.rec-btn:hover,.abjad-tile:hover{
+      transform:translateY(-1px);box-shadow:var(--btn-shadow-hover);
+    }
+    .tab:hover,.filter button:hover,.theme-toggle button:hover{transform:none}
+  }
+  .chip-btn:active,.nav-btn:active,.mark-btn:active,.module-card:active,
+  .option:not(:disabled):active,.check-item:active,.rec-btn:active,.abjad-tile:active{
+    transform:translateY(2px) scale(.99);box-shadow:var(--btn-shadow-active);
+  }
+  .tab:active,.filter button:active,.theme-toggle button:active{
+    transform:translateY(1px) scale(.99);
+  }
+  .welcome-btn:active{
+    transform:translateY(2px) scale(.99);
+    box-shadow:0 1px 0 rgba(183,77,116,.45),0 6px 16px rgba(255,143,171,.30);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .chip-btn:hover,.nav-btn:hover,.mark-btn:hover,.module-card:hover,.option:hover,
+    .check-item:hover,.rec-btn:hover,.abjad-tile:hover,.tab:hover,
+    .filter button:hover,.theme-toggle button:hover,
+    .chip-btn:active,.nav-btn:active,.mark-btn:active,.module-card:active,
+    .option:active,.check-item:active,.rec-btn:active,.abjad-tile:active,
+    .tab:active,.filter button:active,.theme-toggle button:active,.welcome-btn:active{
+      transform:none;
+    }
+  }
