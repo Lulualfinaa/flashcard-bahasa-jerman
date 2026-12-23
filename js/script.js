@@ -1,0 +1,2052 @@
+/* Flashcard Bahasa Jerman A1 — logika aplikasi: data 300 kartu, kuis, tulis, artikel, simulasi Goethe, progres localStorage. */
+(function(){
+  "use strict";
+
+  var BAB = {
+    1:"Bab 1 · Perkenalan & Sapaan",
+    2:"Bab 2 · Angka, Waktu & Tanggal",
+    3:"Bab 3 · Keluarga & Orang",
+    4:"Bab 4 · Keseharian & Jam",
+    5:"Bab 5 · Makan, Minum & Belanja",
+    6:"Bab 6 · Kerja & Profesi",
+    7:"Bab 7 · Rumah & Kota",
+    8:"Bab 8 · Hobi & Cuaca",
+    9:"Bab 9 · Kesehatan & Pakaian",
+    10:"Bab 10 · Perjalanan & Arah"
+  };
+
+  /* ================= KALIMAT ================= */
+  var KALIMAT = [
+    /* Bab 1 */
+    {bab:1,de:"Hallo! Ich heiße Sari.",id:"Halo! Nama saya Sari.",baca:"ha-lo ikh hai-se Sari"},
+    {bab:1,de:"Ich komme aus Indonesien.",id:"Saya berasal dari Indonesia.",baca:"ikh ko-me aus in-do-ne-zi-en"},
+    {bab:1,de:"Ich wohne in Bandung.",id:"Saya tinggal di Bandung.",baca:"ikh vo-ne in Bandung"},
+    {bab:1,de:"Ich bin sechsundzwanzig Jahre alt.",id:"Saya berumur 26 tahun.",baca:"ikh bin zeks-unt-tsvan-tsikh ya-re alt",note:"sechsundzwanzig = 26. Pelan-pelan aja: zeks-unt-tsvan-tsikh."},
+    {bab:1,de:"Ich habe Wirtschaft an der Universität studiert.",id:"Saya kuliah Ekonomi di universitas.",baca:"ikh ha-be virt-shaft an der u-ni-ver-zi-tet shtu-dirt"},
+    {bab:1,de:"Ich liebe Kaffee mit Milch und Zucker.",id:"Saya suka sekali kopi dengan susu dan gula.",baca:"ikh li-be ka-fe mit milkh unt tsu-ker"},
+    {bab:1,de:"Guten Morgen!",id:"Selamat pagi!",baca:"gu-ten mor-gen"},
+    {bab:1,de:"Guten Tag!",id:"Selamat siang!",baca:"gu-ten tak"},
+    {bab:1,de:"Guten Abend!",id:"Selamat sore/malam!",baca:"gu-ten a-bent"},
+    {bab:1,de:"Wie geht es dir?",id:"Apa kabar?",baca:"vi get es dir",note:"dir dibaca pendek “dir” — bukan “dear”, bukan “dia”."},
+    {bab:1,de:"Mir geht es gut, danke.",id:"Kabarku baik, terima kasih.",baca:"mir get es gut, dang-ke"},
+    {bab:1,de:"Und dir?",id:"Dan kamu?",baca:"unt dir"},
+    {bab:1,de:"Wie heißt du? Woher kommst du?",id:"Siapa namamu? Kamu berasal dari mana?",baca:"vi haist du? vo-her komst du?"},
+    {bab:1,de:"Ich spreche Indonesisch und ein bisschen Deutsch.",id:"Saya bicara bahasa Indonesia dan sedikit bahasa Jerman.",baca:"ikh shpre-khe in-do-ne-zish unt ain bis-khen doitsh"},
+    {bab:1,de:"Freut mich! Auf Wiedersehen!",id:"Senang bertemu! Sampai jumpa!",baca:"froit mikh! auf vi-der-ze-en"},
+    {bab:1,de:"Entschuldigung, wie bitte?",id:"Permisi / maaf, apa? (minta diulang)",baca:"ent-shul-di-gung, vi bi-te"},
+    /* Bab 2 */
+    {bab:2,de:"eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn",id:"satu, dua, tiga, empat, lima, enam, tujuh, delapan, sembilan, sepuluh",baca:"ains, tsvai, drai, fir, fuenf, zeks, zi-ben, akht, noin, tsen"},
+    {bab:2,de:"elf, zwölf, dreizehn, zwanzig, dreißig, hundert",id:"sebelas, dua belas, tiga belas, dua puluh, tiga puluh, seratus",baca:"elf, tsvoelf, drai-tsen, tsvan-tsikh, drai-sikh, hun-dert"},
+    {bab:2,de:"Heute ist Montag. Morgen ist Dienstag.",id:"Hari ini Senin. Besok Selasa.",baca:"hoi-te ist mon-tak. mor-gen ist dins-tak"},
+    {bab:2,de:"Am Wochenende habe ich frei.",id:"Di akhir pekan saya libur.",baca:"am vo-khen-en-de ha-be ikh frai"},
+    {bab:2,de:"Mein Geburtstag ist im Juni.",id:"Ulang tahun saya di bulan Juni.",baca:"main ge-burts-tak ist im yu-ni"},
+    {bab:2,de:"Der Termin ist am dritten Mai um zehn Uhr.",id:"Janji temu/jadwalnya tanggal 3 Mei jam 10.",baca:"der ter-min ist am dri-ten mai um tsen ur"},
+    {bab:2,de:"Wie viel Uhr ist es? Es ist halb neun.",id:"Jam berapa? Jam setengah sembilan (08.30).",baca:"vi fil ur ist es? es ist halp noin",note:"Hati-hati: halb neun = 08.30, bukan 09.30. “Setengah menuju sembilan”."},
+    {bab:2,de:"Das kostet fünfzehn Euro fünfzig.",id:"Harganya 15 euro 50 sen.",baca:"das kos-tet fuenf-tsen oi-ro fuenf-tsikh"},
+    /* Bab 3 */
+    {bab:3,de:"Das ist meine Mutter. Sie heißt Sinta.",id:"Ini ibu saya. Namanya Sinta.",baca:"das ist mai-ne mu-ter. zi haist Sinta"},
+    {bab:3,de:"Mein Vater arbeitet in einem Büro.",id:"Ayah saya bekerja di kantor.",baca:"main fa-ter ar-bai-tet in ai-nem by-ro"},
+    {bab:3,de:"Ich habe eine Schwester. Sie ist jünger als ich.",id:"Saya punya satu saudara perempuan. Dia lebih muda dari saya.",baca:"ikh ha-be ai-ne shves-ter. zi ist yung-er als ikh"},
+    {bab:3,de:"Meine Freundin ist sehr nett und lustig.",id:"Teman perempuan saya sangat baik dan lucu.",baca:"mai-ne froin-din ist zer net unt lus-tikh"},
+    {bab:3,de:"Hast du Kinder? Nein, ich habe keine Kinder.",id:"Kamu punya anak? Tidak, saya tidak punya anak.",baca:"hast du kin-der? nain, ikh ha-be kai-ne kin-der"},
+    {bab:3,de:"Er ist groß und sie ist klein.",id:"Dia (laki-laki) tinggi dan dia (perempuan) kecil/pendek.",baca:"er ist gros unt zi ist klain"},
+    {bab:3,de:"Wir sind eine kleine Familie.",id:"Kami keluarga kecil.",baca:"vir zint ai-ne klai-ne fa-mi-li-e"},
+    /* Bab 4 */
+    {bab:4,de:"Ich stehe um sechs Uhr auf.",id:"Saya bangun jam enam.",baca:"ikh shte-e um zeks ur auf",note:"aufstehen = bangun. Kata auf pindah ke akhir kalimat."},
+    {bab:4,de:"Dann frühstücke ich und trinke Kaffee.",id:"Lalu saya sarapan dan minum kopi.",baca:"dan fry-shty-ke ikh unt tring-ke ka-fe"},
+    {bab:4,de:"Ich fahre mit dem Bus zur Arbeit.",id:"Saya naik bus ke tempat kerja.",baca:"ikh fa-re mit dem bus tsur ar-bait"},
+    {bab:4,de:"Am Abend koche ich und sehe fern.",id:"Malam hari saya masak dan nonton TV.",baca:"am a-bent ko-khe ikh unt ze-e fern"},
+    {bab:4,de:"Ich gehe um elf Uhr ins Bett.",id:"Saya pergi tidur jam sebelas malam.",baca:"ikh ge-e um elf ur ins bet"},
+    {bab:4,de:"Wann beginnt der Kurs? Um neun Uhr.",id:"Kapan kursusnya mulai? Jam sembilan.",baca:"van be-gint der kurs? um noin ur"},
+    {bab:4,de:"Ich habe heute viel zu tun.",id:"Saya banyak urusan hari ini.",baca:"ikh ha-be hoi-te fil tsu tun"},
+    {bab:4,de:"Am Sonntag schlafe ich lange.",id:"Hari Minggu saya tidur lama (bangun siang).",baca:"am zon-tak shla-fe ikh lang-e"},
+    /* Bab 5 */
+    {bab:5,de:"Ich möchte einen Kaffee, bitte.",id:"Saya mau satu kopi, tolong.",baca:"ikh moekh-te ai-nen ka-fe, bi-te"},
+    {bab:5,de:"Was möchten Sie trinken?",id:"Anda mau minum apa?",baca:"vas moekh-ten zi tring-ken"},
+    {bab:5,de:"Ich hätte gern ein Wasser ohne Kohlensäure.",id:"Saya mau air putih tanpa soda.",baca:"ikh he-te gern ain va-ser o-ne ko-len-zoi-re"},
+    {bab:5,de:"Die Rechnung, bitte. Zusammen oder getrennt?",id:"Bonnya, tolong. Bayar bersama atau terpisah?",baca:"di rekh-nung, bi-te. tsu-za-men o-der ge-trent"},
+    {bab:5,de:"Ich kaufe Brot, Käse und Äpfel im Supermarkt.",id:"Saya beli roti, keju, dan apel di supermarket.",baca:"ikh kau-fe brot, ke-ze unt ep-fel im zu-per-markt"},
+    {bab:5,de:"Wie viel kostet das Kilo Tomaten?",id:"Berapa harga sekilo tomat?",baca:"vi fil kos-tet das ki-lo to-ma-ten"},
+    {bab:5,de:"Das ist zu teuer. Haben Sie etwas Billigeres?",id:"Itu terlalu mahal. Ada yang lebih murah?",baca:"das ist tsu toi-er. ha-ben zi et-vas bi-li-ge-res"},
+    {bab:5,de:"Guten Appetit! Das schmeckt sehr gut.",id:"Selamat makan! Ini enak sekali.",baca:"gu-ten a-pe-tit! das shmekt zer gut"},
+    /* Bab 6 */
+    {bab:6,de:"Was sind Sie von Beruf?",id:"Apa pekerjaan Anda?",baca:"vas zint zi fon be-ruf"},
+    {bab:6,de:"Ich suche eine Arbeit im Büro.",id:"Saya mencari pekerjaan di kantor.",baca:"ikh zu-khe ai-ne ar-bait im by-ro"},
+    {bab:6,de:"Ich kann gut mit dem Computer arbeiten.",id:"Saya bisa bekerja dengan komputer dengan baik.",baca:"ikh kan gut mit dem kom-pyu-ter ar-bai-ten"},
+    {bab:6,de:"Mein Chef ist freundlich. Die Kollegen sind nett.",id:"Atasan saya ramah. Rekan-rekan kerja baik.",baca:"main shef ist froint-likh. di ko-le-gen zint net"},
+    {bab:6,de:"Ich muss heute bis achtzehn Uhr arbeiten.",id:"Saya harus bekerja hari ini sampai jam 18.00.",baca:"ikh mus hoi-te bis akht-tsen ur ar-bai-ten"},
+    {bab:6,de:"Der Termin mit dem Kunden ist morgen.",id:"Pertemuan dengan klien besok.",baca:"der ter-min mit dem kun-den ist mor-gen"},
+    {bab:6,de:"Ich schreibe eine E-Mail an meine Kollegin.",id:"Saya menulis email ke rekan kerja perempuan saya.",baca:"ikh shrai-be ai-ne i-meil an mai-ne ko-le-gin"},
+    {bab:6,de:"Ich lerne Deutsch für meine Zukunft.",id:"Saya belajar bahasa Jerman untuk masa depan saya.",baca:"ikh ler-ne doitsh fyr mai-ne tsu-kunft"},
+    /* Bab 7 */
+    {bab:7,de:"Meine Wohnung ist klein, aber gemütlich.",id:"Apartemen saya kecil, tapi nyaman.",baca:"mai-ne vo-nung ist klain, a-ber ge-myt-likh"},
+    {bab:7,de:"Die Küche ist neben dem Bad.",id:"Dapurnya di samping kamar mandi.",baca:"di ky-khe ist ne-ben dem bat"},
+    {bab:7,de:"Auf dem Tisch liegt ein Buch.",id:"Di atas meja ada sebuah buku.",baca:"auf dem tish likt ain bukh"},
+    {bab:7,de:"Die Stadt ist groß und laut.",id:"Kotanya besar dan ramai/berisik.",baca:"di shtat ist gros unt laut"},
+    {bab:7,de:"Der Supermarkt ist in der Nähe.",id:"Supermarketnya dekat sini.",baca:"der zu-per-markt ist in der ne-e"},
+    {bab:7,de:"Ich wohne im dritten Stock.",id:"Saya tinggal di lantai tiga.",baca:"ikh vo-ne im dri-ten shtok",note:"Di Jerman lantai dasar = Erdgeschoss, jadi lantai 3 mereka setara lantai 4 kita."},
+    {bab:7,de:"Gibt es hier eine Apotheke?",id:"Apakah di sini ada apotek?",baca:"gipt es hir ai-ne a-po-te-ke"},
+    /* Bab 8 */
+    {bab:8,de:"In meiner Freizeit höre ich Musik.",id:"Di waktu luang saya dengar musik.",baca:"in mai-ner frai-tsait hoe-re ikh mu-zik"},
+    {bab:8,de:"Ich spiele gern Fußball, aber ich schwimme lieber.",id:"Saya suka main sepak bola, tapi lebih suka berenang.",baca:"ikh shpi-le gern fus-bal, a-ber ikh shvi-me li-ber"},
+    {bab:8,de:"Am liebsten reise ich mit Freunden.",id:"Paling suka saya bepergian dengan teman.",baca:"am lip-sten rai-ze ikh mit froin-den"},
+    {bab:8,de:"Heute ist das Wetter schön und sonnig.",id:"Hari ini cuacanya bagus dan cerah.",baca:"hoi-te ist das ve-ter shoen unt zo-nikh"},
+    {bab:8,de:"Es regnet. Ich brauche einen Regenschirm.",id:"Hujan. Saya butuh payung.",baca:"es reg-net. ikh brau-khe ai-nen re-gen-shirm"},
+    {bab:8,de:"Im Winter ist es kalt, im Sommer warm.",id:"Di musim dingin dingin, di musim panas hangat.",baca:"im vin-ter ist es kalt, im zo-mer varm"},
+    {bab:8,de:"Hast du am Samstag Zeit? Gehen wir ins Kino?",id:"Kamu ada waktu Sabtu? Kita ke bioskop yuk?",baca:"hast du am zams-tak tsait? ge-en vir ins ki-no"},
+    /* Bab 9 */
+    {bab:9,de:"Mir geht es nicht gut. Ich habe Kopfschmerzen.",id:"Saya tidak enak badan. Kepala saya sakit.",baca:"mir get es nikht gut. ikh ha-be kopf-shmer-tsen"},
+    {bab:9,de:"Ich muss zum Arzt gehen.",id:"Saya harus pergi ke dokter.",baca:"ikh mus tsum artst ge-en"},
+    {bab:9,de:"Haben Sie Fieber? Nehmen Sie diese Tabletten.",id:"Anda demam? Minum tablet ini.",baca:"ha-ben zi fi-ber? ne-men zi di-ze ta-ble-ten"},
+    {bab:9,de:"Ich trage heute ein rotes Kleid.",id:"Hari ini saya pakai gaun merah.",baca:"ikh tra-ge hoi-te ain ro-tes klait"},
+    {bab:9,de:"Die Hose ist zu groß. Haben Sie sie kleiner?",id:"Celananya terlalu besar. Ada yang lebih kecil?",baca:"di ho-ze ist tsu gros. ha-ben zi zi klai-ner"},
+    {bab:9,de:"Welche Farbe möchtest du? Blau oder grün?",id:"Warna apa yang kamu mau? Biru atau hijau?",baca:"vel-khe far-be moekh-test du? blau o-der gryn"},
+    {bab:9,de:"Gute Besserung!",id:"Semoga cepat sembuh!",baca:"gu-te be-se-rung"},
+    /* Bab 10 */
+    {bab:10,de:"Entschuldigung, wo ist der Bahnhof?",id:"Permisi, di mana stasiun kereta?",baca:"ent-shul-di-gung, vo ist der ban-hof"},
+    {bab:10,de:"Gehen Sie geradeaus und dann links.",id:"Jalan lurus lalu belok kiri.",baca:"ge-en zi ge-ra-de-aus unt dan links"},
+    {bab:10,de:"Der Zug nach Berlin fährt um acht Uhr ab.",id:"Kereta ke Berlin berangkat jam delapan.",baca:"der tsuk nakh ber-lin fert um akht ur ap"},
+    {bab:10,de:"Ich brauche eine Fahrkarte nach München.",id:"Saya butuh tiket ke München.",baca:"ikh brau-khe ai-ne far-kar-te nakh myn-khen"},
+    {bab:10,de:"Ist der Platz noch frei?",id:"Tempat duduk ini masih kosong?",baca:"ist der plats nokh frai"},
+    {bab:10,de:"Ich fahre mit dem Fahrrad zur Schule.",id:"Saya naik sepeda ke sekolah.",baca:"ikh fa-re mit dem far-rat tsur shu-le"},
+    {bab:10,de:"Vorsicht! Das Auto kommt.",id:"Hati-hati! Ada mobil datang.",baca:"for-zikht! das au-to komt"},
+    {bab:10,de:"Gute Reise und viel Spaß!",id:"Selamat jalan dan bersenang-senanglah!",baca:"gu-te rai-ze unt fil shpas"}
+  ];
+
+  /* ================= KOSAKATA ================= */
+  var KOSAKATA = [
+    /* Bab 1 */
+    {bab:1,de:"ich",id:"saya",baca:"ikh",note:"Selalu huruf kecil, kecuali di awal kalimat."},
+    {bab:1,de:"heißen",id:"bernama",baca:"hai-sen",note:"ich heiße … · du heißt … · Sie heißen …\nß bunyinya seperti “s” panjang."},
+    {bab:1,de:"kommen aus",id:"berasal dari",baca:"ko-men aus",note:"ich komme aus … · du kommst aus …"},
+    {bab:1,de:"wohnen",id:"tinggal",baca:"vo-nen",note:"ich wohne … · du wohnst …\nw dalam bahasa Jerman bunyinya seperti “v”."},
+    {bab:1,de:"sein",id:"adalah / berada",baca:"zain",note:"ich bin · du bist · er/sie ist\nKata ini berubah total, hafalkan paketnya."},
+    {bab:1,de:"das Jahr, -e",id:"tahun",baca:"das yar",note:"Kata benda selalu huruf besar. -e = bentuk jamak Jahre."},
+    {bab:1,de:"alt",id:"berumur / tua",baca:"alt"},
+    {bab:1,de:"studieren",id:"kuliah / belajar di universitas",baca:"shtu-di-ren",note:"ich habe … studiert = saya telah kuliah …"},
+    {bab:1,de:"lieben",id:"suka sekali / cinta",baca:"li-ben",note:"ich liebe … · du liebst …"},
+    {bab:1,de:"der Kaffee",id:"kopi",baca:"der ka-fe"},
+    {bab:1,de:"die Milch",id:"susu",baca:"di milkh"},
+    {bab:1,de:"der Zucker",id:"gula",baca:"der tsu-ker",note:"Z bunyinya “ts”."},
+    {bab:1,de:"und",id:"dan",baca:"unt",note:"d di akhir kata bunyinya jadi “t”."},
+    {bab:1,de:"der Morgen, -",id:"pagi",baca:"der mor-gen",note:"Jamaknya tetap die Morgen (tanpa akhiran)."},
+    {bab:1,de:"der Tag, -e",id:"siang / hari",baca:"der tak"},
+    {bab:1,de:"der Abend, -e",id:"sore / malam",baca:"der a-bent"},
+    {bab:1,de:"wie",id:"bagaimana / apa",baca:"vi"},
+    {bab:1,de:"haben",id:"punya / memiliki",baca:"ha-ben",note:"ich habe · du hast · er/sie hat"},
+    {bab:1,de:"gut",id:"baik / bagus",baca:"gut"},
+    {bab:1,de:"danke",id:"terima kasih",baca:"dang-ke"},
+    {bab:1,de:"bitte",id:"tolong / silakan",baca:"bi-te",note:"Bitte schön = sama-sama / silakan."},
+    {bab:1,de:"ja / nein",id:"ya / tidak",baca:"ya / nain"},
+    {bab:1,de:"sprechen",id:"berbicara",baca:"shpre-khen",note:"ich spreche, du sprichst, er spricht."},
+    {bab:1,de:"die Sprache, -n",id:"bahasa",baca:"di shpra-khe"},
+    /* Bab 2 */
+    {bab:2,de:"null",id:"nol",baca:"nul"},
+    {bab:2,de:"zwanzig",id:"dua puluh (20)",baca:"tsvan-tsikh"},
+    {bab:2,de:"hundert",id:"seratus (100)",baca:"hun-dert"},
+    {bab:2,de:"tausend",id:"seribu (1.000)",baca:"tau-zent"},
+    {bab:2,de:"der Montag",id:"Senin",baca:"der mon-tak"},
+    {bab:2,de:"der Dienstag",id:"Selasa",baca:"der dins-tak"},
+    {bab:2,de:"der Mittwoch",id:"Rabu",baca:"der mit-vokh"},
+    {bab:2,de:"der Donnerstag",id:"Kamis",baca:"der do-ners-tak"},
+    {bab:2,de:"der Freitag",id:"Jumat",baca:"der frai-tak"},
+    {bab:2,de:"der Samstag",id:"Sabtu",baca:"der zams-tak"},
+    {bab:2,de:"der Sonntag",id:"Minggu",baca:"der zon-tak"},
+    {bab:2,de:"heute / morgen / gestern",id:"hari ini / besok / kemarin",baca:"hoi-te / mor-gen / ges-tern"},
+    {bab:2,de:"die Woche, -n",id:"minggu (pekan)",baca:"di vo-khe"},
+    {bab:2,de:"das Wochenende, -n",id:"akhir pekan",baca:"das vo-khen-en-de"},
+    {bab:2,de:"der Monat, -e",id:"bulan",baca:"der mo-nat"},
+    {bab:2,de:"der Geburtstag, -e",id:"ulang tahun",baca:"der ge-burts-tak"},
+    {bab:2,de:"die Uhr, -en",id:"jam (alat / pukul)",baca:"di ur"},
+    {bab:2,de:"halb",id:"setengah (menuju jam berikutnya)",baca:"halp",note:"halb neun = 08.30."},
+    {bab:2,de:"das Geld",id:"uang",baca:"das gelt"},
+    {bab:2,de:"kosten",id:"berharga / harganya",baca:"kos-ten"},
+    /* Bab 3 */
+    {bab:3,de:"die Familie, -n",id:"keluarga",baca:"di fa-mi-li-e"},
+    {bab:3,de:"die Mutter, Mütter",id:"ibu",baca:"di mu-ter"},
+    {bab:3,de:"der Vater, Väter",id:"ayah",baca:"der fa-ter"},
+    {bab:3,de:"die Eltern",id:"orang tua",baca:"di el-tern",note:"Hanya bentuk jamak, tidak ada bentuk tunggalnya."},
+    {bab:3,de:"die Schwester, -n",id:"saudara perempuan",baca:"di shves-ter"},
+    {bab:3,de:"der Bruder, Brüder",id:"saudara laki-laki",baca:"der bru-der"},
+    {bab:3,de:"das Kind, -er",id:"anak",baca:"das kint"},
+    {bab:3,de:"der Freund, -e",id:"teman laki-laki / pacar",baca:"der froint"},
+    {bab:3,de:"die Freundin, -nen",id:"teman perempuan / pacar",baca:"di froin-din"},
+    {bab:3,de:"der Mann, Männer",id:"laki-laki / suami",baca:"der man"},
+    {bab:3,de:"die Frau, -en",id:"perempuan / istri / Nyonya",baca:"di frau"},
+    {bab:3,de:"nett",id:"baik / ramah",baca:"net"},
+    {bab:3,de:"lustig",id:"lucu / menyenangkan",baca:"lus-tikh"},
+    {bab:3,de:"groß / klein",id:"besar-tinggi / kecil-pendek",baca:"gros / klain"},
+    {bab:3,de:"jung / alt",id:"muda / tua",baca:"yung / alt"},
+    {bab:3,de:"verheiratet",id:"sudah menikah",baca:"fer-hai-ra-tet"},
+    {bab:3,de:"ledig",id:"belum menikah / lajang",baca:"le-dikh"},
+    /* Bab 4 */
+    {bab:4,de:"aufstehen",id:"bangun (dari tidur)",baca:"auf-shte-en",note:"Kata kerja pisah: ich stehe … auf."},
+    {bab:4,de:"frühstücken",id:"sarapan",baca:"fry-shty-ken"},
+    {bab:4,de:"das Frühstück, -e",id:"sarapan (makanannya)",baca:"das fry-shtyk"},
+    {bab:4,de:"fahren",id:"pergi naik kendaraan",baca:"fa-ren",note:"ich fahre, du fährst, er fährt."},
+    {bab:4,de:"gehen",id:"pergi jalan kaki",baca:"ge-en"},
+    {bab:4,de:"kochen",id:"memasak",baca:"ko-khen"},
+    {bab:4,de:"fernsehen",id:"menonton TV",baca:"fern-ze-en",note:"ich sehe fern."},
+    {bab:4,de:"schlafen",id:"tidur",baca:"shla-fen",note:"ich schlafe, du schläfst, er schläft."},
+    {bab:4,de:"das Bett, -en",id:"tempat tidur",baca:"das bet"},
+    {bab:4,de:"arbeiten",id:"bekerja",baca:"ar-bai-ten"},
+    {bab:4,de:"lernen",id:"belajar",baca:"ler-nen"},
+    {bab:4,de:"beginnen",id:"mulai",baca:"be-gi-nen"},
+    {bab:4,de:"fertig",id:"selesai / siap",baca:"fer-tikh"},
+    {bab:4,de:"immer / oft / manchmal / nie",id:"selalu / sering / kadang / tidak pernah",baca:"i-mer / oft / mankh-mal / ni"},
+    {bab:4,de:"zuerst / dann / danach",id:"pertama / lalu / setelah itu",baca:"tsu-erst / dan / da-nakh"},
+    {bab:4,de:"früh / spät",id:"awal-pagi / terlambat-malam",baca:"fry / shpet"},
+    /* Bab 5 */
+    {bab:5,de:"essen",id:"makan",baca:"e-sen",note:"ich esse, du isst, er isst."},
+    {bab:5,de:"trinken",id:"minum",baca:"tring-ken"},
+    {bab:5,de:"das Wasser",id:"air",baca:"das va-ser"},
+    {bab:5,de:"der Tee",id:"teh",baca:"der te"},
+    {bab:5,de:"das Brot, -e",id:"roti",baca:"das brot"},
+    {bab:5,de:"der Käse",id:"keju",baca:"der ke-ze"},
+    {bab:5,de:"das Ei, -er",id:"telur",baca:"das ai"},
+    {bab:5,de:"der Apfel, Äpfel",id:"apel",baca:"der ap-fel"},
+    {bab:5,de:"die Tomate, -n",id:"tomat",baca:"di to-ma-te"},
+    {bab:5,de:"das Fleisch",id:"daging",baca:"das flaish"},
+    {bab:5,de:"der Fisch, -e",id:"ikan",baca:"der fish"},
+    {bab:5,de:"das Gemüse",id:"sayuran",baca:"das ge-my-ze"},
+    {bab:5,de:"das Obst",id:"buah-buahan",baca:"das opst"},
+    {bab:5,de:"kaufen",id:"membeli",baca:"kau-fen"},
+    {bab:5,de:"der Supermarkt, Supermärkte",id:"supermarket",baca:"der zu-per-markt"},
+    {bab:5,de:"teuer / billig",id:"mahal / murah",baca:"toi-er / bi-likh"},
+    {bab:5,de:"die Rechnung, -en",id:"bon / tagihan",baca:"di rekh-nung"},
+    {bab:5,de:"schmecken",id:"terasa enak",baca:"shme-ken",note:"Das schmeckt gut = ini enak."},
+    {bab:5,de:"hungrig / durstig",id:"lapar / haus",baca:"hung-rikh / durs-tikh"},
+    {bab:5,de:"das Restaurant, -s",id:"restoran",baca:"das res-to-rang"},
+    /* Bab 6 */
+    {bab:6,de:"die Arbeit, -en",id:"pekerjaan",baca:"di ar-bait"},
+    {bab:6,de:"der Beruf, -e",id:"profesi",baca:"der be-ruf"},
+    {bab:6,de:"das Büro, -s",id:"kantor",baca:"das by-ro"},
+    {bab:6,de:"der Chef, -s",id:"atasan (laki-laki)",baca:"der shef"},
+    {bab:6,de:"der Kollege, -n",id:"rekan kerja laki-laki",baca:"der ko-le-ge"},
+    {bab:6,de:"die Kollegin, -nen",id:"rekan kerja perempuan",baca:"di ko-le-gin"},
+    {bab:6,de:"der Kunde, -n",id:"pelanggan / klien",baca:"der kun-de"},
+    {bab:6,de:"der Termin, -e",id:"janji temu / jadwal",baca:"der ter-min"},
+    {bab:6,de:"die E-Mail, -s",id:"email",baca:"di i-meil"},
+    {bab:6,de:"schreiben",id:"menulis",baca:"shrai-ben"},
+    {bab:6,de:"lesen",id:"membaca",baca:"le-zen",note:"ich lese, du liest, er liest."},
+    {bab:6,de:"können",id:"bisa / mampu",baca:"koe-nen",note:"ich kann, du kannst, er kann."},
+    {bab:6,de:"müssen",id:"harus",baca:"my-sen",note:"ich muss, du musst, er muss."},
+    {bab:6,de:"wollen",id:"ingin / mau",baca:"vo-len",note:"ich will, du willst, er will."},
+    {bab:6,de:"dürfen",id:"boleh (izin)",baca:"dyr-fen",note:"ich darf, du darfst, er darf."},
+    {bab:6,de:"suchen",id:"mencari",baca:"zu-khen"},
+    {bab:6,de:"der Lehrer, - / die Lehrerin, -nen",id:"guru laki-laki / perempuan",baca:"der le-rer / di le-re-rin"},
+    {bab:6,de:"der Student, -en / die Studentin, -nen",id:"mahasiswa / mahasiswi",baca:"der shtu-dent / di shtu-den-tin"},
+    /* Bab 7 */
+    {bab:7,de:"die Wohnung, -en",id:"apartemen / tempat tinggal",baca:"di vo-nung"},
+    {bab:7,de:"das Haus, Häuser",id:"rumah",baca:"das haus"},
+    {bab:7,de:"das Zimmer, -",id:"kamar / ruangan",baca:"das tsi-mer"},
+    {bab:7,de:"die Küche, -n",id:"dapur",baca:"di ky-khe"},
+    {bab:7,de:"das Bad, Bäder",id:"kamar mandi",baca:"das bat"},
+    {bab:7,de:"der Tisch, -e",id:"meja",baca:"der tish"},
+    {bab:7,de:"der Stuhl, Stühle",id:"kursi",baca:"der shtul"},
+    {bab:7,de:"das Buch, Bücher",id:"buku",baca:"das bukh"},
+    {bab:7,de:"die Tür, -en",id:"pintu",baca:"di tyr"},
+    {bab:7,de:"das Fenster, -",id:"jendela",baca:"das fens-ter"},
+    {bab:7,de:"die Stadt, Städte",id:"kota",baca:"di shtat"},
+    {bab:7,de:"die Straße, -n",id:"jalan",baca:"di shtra-se"},
+    {bab:7,de:"die Apotheke, -n",id:"apotek",baca:"di a-po-te-ke"},
+    {bab:7,de:"das Geschäft, -e",id:"toko",baca:"das ge-sheft"},
+    {bab:7,de:"in der Nähe",id:"di dekat sini",baca:"in der ne-e"},
+    {bab:7,de:"gemütlich",id:"nyaman / hangat suasananya",baca:"ge-myt-likh"},
+    /* Bab 8 */
+    {bab:8,de:"die Freizeit",id:"waktu luang",baca:"di frai-tsait"},
+    {bab:8,de:"die Musik",id:"musik",baca:"di mu-zik"},
+    {bab:8,de:"hören",id:"mendengar",baca:"hoe-ren"},
+    {bab:8,de:"spielen",id:"bermain",baca:"shpi-len"},
+    {bab:8,de:"schwimmen",id:"berenang",baca:"shvi-men"},
+    {bab:8,de:"reisen",id:"bepergian / traveling",baca:"rai-zen"},
+    {bab:8,de:"das Kino, -s",id:"bioskop",baca:"das ki-no"},
+    {bab:8,de:"der Film, -e",id:"film",baca:"der film"},
+    {bab:8,de:"das Wetter",id:"cuaca",baca:"das ve-ter"},
+    {bab:8,de:"sonnig / bewölkt",id:"cerah / berawan",baca:"zo-nikh / be-voelkt"},
+    {bab:8,de:"regnen",id:"hujan (kata kerja)",baca:"reg-nen",note:"Es regnet = hujan turun."},
+    {bab:8,de:"der Schnee",id:"salju",baca:"der shne"},
+    {bab:8,de:"kalt / warm / heiß",id:"dingin / hangat / panas",baca:"kalt / varm / hais"},
+    {bab:8,de:"der Sommer, -",id:"musim panas",baca:"der zo-mer"},
+    {bab:8,de:"der Winter, -",id:"musim dingin",baca:"der vin-ter"},
+    {bab:8,de:"gern / lieber / am liebsten",id:"suka / lebih suka / paling suka",baca:"gern / li-ber / am lip-sten"},
+    /* Bab 9 */
+    {bab:9,de:"der Arzt, Ärzte / die Ärztin, -nen",id:"dokter laki-laki / perempuan",baca:"der artst / di erts-tin"},
+    {bab:9,de:"krank / gesund",id:"sakit / sehat",baca:"krank / ge-zunt"},
+    {bab:9,de:"die Kopfschmerzen",id:"sakit kepala",baca:"di kopf-shmer-tsen",note:"Selalu jamak: Ich habe Kopfschmerzen."},
+    {bab:9,de:"das Fieber",id:"demam",baca:"das fi-ber"},
+    {bab:9,de:"die Tablette, -n",id:"tablet / obat pil",baca:"di ta-ble-te"},
+    {bab:9,de:"der Kopf, Köpfe",id:"kepala",baca:"der kopf"},
+    {bab:9,de:"der Bauch, Bäuche",id:"perut",baca:"der baukh"},
+    {bab:9,de:"die Hand, Hände",id:"tangan",baca:"di hant"},
+    {bab:9,de:"das Bein, -e",id:"kaki (tungkai)",baca:"das bain"},
+    {bab:9,de:"tragen",id:"memakai / membawa",baca:"tra-gen",note:"ich trage, du trägst, er trägt."},
+    {bab:9,de:"das Kleid, -er",id:"gaun",baca:"das klait"},
+    {bab:9,de:"die Hose, -n",id:"celana",baca:"di ho-ze"},
+    {bab:9,de:"das Hemd, -en",id:"kemeja",baca:"das hemt"},
+    {bab:9,de:"der Schuh, -e",id:"sepatu",baca:"der shu",note:"Biasanya jamak: die Schuhe = sepatu (sepasang)."},
+    {bab:9,de:"rot / blau / grün / gelb",id:"merah / biru / hijau / kuning",baca:"rot / blau / gryn / gelp"},
+    {bab:9,de:"schwarz / weiß",id:"hitam / putih",baca:"shvarts / vais"},
+    {bab:9,de:"die Farbe, -n",id:"warna",baca:"di far-be"},
+    /* Bab 10 */
+    {bab:10,de:"der Bahnhof, Bahnhöfe",id:"stasiun kereta",baca:"der ban-hof"},
+    {bab:10,de:"der Zug, Züge",id:"kereta api",baca:"der tsuk"},
+    {bab:10,de:"der Bus, -se",id:"bus",baca:"der bus"},
+    {bab:10,de:"das Auto, -s",id:"mobil",baca:"das au-to"},
+    {bab:10,de:"das Fahrrad, Fahrräder",id:"sepeda",baca:"das far-rat"},
+    {bab:10,de:"der Flughafen, Flughäfen",id:"bandara",baca:"der fluk-ha-fen"},
+    {bab:10,de:"die Fahrkarte, -n",id:"tiket perjalanan",baca:"di far-kar-te"},
+    {bab:10,de:"abfahren",id:"berangkat",baca:"ap-fa-ren",note:"Der Zug fährt … ab."},
+    {bab:10,de:"ankommen",id:"tiba / sampai",baca:"an-ko-men",note:"Ich komme … an."},
+    {bab:10,de:"links / rechts",id:"kiri / kanan",baca:"links / rekhts"},
+    {bab:10,de:"geradeaus",id:"lurus terus",baca:"ge-ra-de-aus"},
+    {bab:10,de:"wo / wohin / woher",id:"di mana / ke mana / dari mana",baca:"vo / vo-hin / vo-her"},
+    {bab:10,de:"die Schule, -n",id:"sekolah",baca:"di shu-le"},
+    {bab:10,de:"das Hotel, -s",id:"hotel",baca:"das ho-tel"},
+    {bab:10,de:"der Platz, Plätze",id:"tempat duduk / lapangan",baca:"der plats"},
+    {bab:10,de:"frei",id:"bebas / kosong / libur",baca:"frai"}
+  ];
+
+  /* ================= GRAMMATIK ================= */
+  var GRAMMATIK = [
+    {bab:1,de:"ich bin · du bist · er/sie ist",id:"Kata kerja sein (adalah/berada)",baca:"ikh bin, du bist, er/zi ist",note:"wir sind · ihr seid · sie/Sie sind\nIch bin Sari. Du bist nett. Sie ist Lehrerin."},
+    {bab:1,de:"ich habe · du hast · er/sie hat",id:"Kata kerja haben (punya)",baca:"ikh ha-be, du hast, er hat",note:"wir haben · ihr habt · sie/Sie haben\nIch habe Zeit. Hast du Kinder?"},
+    {bab:1,de:"lernen: ich lerne, du lernst, er lernt",id:"Kata kerja biasa (Präsens)",baca:"ler-nen: ikh ler-ne, du lernst, er lernt",note:"Pola akhiran: -e, -st, -t, -en, -t, -en\nwir lernen · ihr lernt · sie lernen"},
+    {bab:1,de:"du = kamu · Sie = Anda",id:"Sapaan akrab vs sopan",baca:"du, zi",note:"du untuk teman/keluarga. Sie (selalu huruf besar) untuk orang asing, atasan, penguji.\nWie heißt du? / Wie heißen Sie?"},
+    {bab:1,de:"Wer? Was? Wo? Woher? Wie?",id:"Kata tanya W-Fragen",baca:"ver, vas, vo, vo-her, vi",note:"Wer = siapa · Was = apa · Wo = di mana\nWoher = dari mana · Wohin = ke mana\nWie = bagaimana · Wann = kapan · Warum = kenapa\nKata kerja selalu posisi ke-2: Wo wohnst du?"},
+    {bab:1,de:"Wohnst du in Bandung? — Ja / Nein",id:"Pertanyaan ya/tidak",baca:"vonst du in Bandung",note:"Kata kerja pindah ke depan.\nHast du Zeit? Sprichst du Deutsch?"},
+    {bab:2,de:"einundzwanzig = 21",id:"Angka 21–99 dibaca terbalik",baca:"ain-unt-tsvan-tsikh",note:"21 = ein-und-zwanzig (satu-dan-dua-puluh)\n35 = fünfunddreißig · 48 = achtundvierzig\nHati-hati dengar harga & nomor telepon!"},
+    {bab:2,de:"am Montag · im Mai · um 9 Uhr",id:"am / im / um untuk waktu",baca:"am mon-tak, im mai, um noin ur",note:"am + hari/tanggal: am Freitag, am 3. Mai\nim + bulan/musim: im Dezember, im Winter\num + jam: um zehn Uhr"},
+    {bab:2,de:"Es ist Viertel nach acht.",id:"Jam: nach / vor / Viertel / halb",baca:"es ist fir-tel nakh akht",note:"8.15 = Viertel nach acht\n8.45 = Viertel vor neun\n8.30 = halb neun (bukan halb acht!)\n8.10 = zehn nach acht · 8.50 = zehn vor neun"},
+    {bab:3,de:"mein Vater · meine Mutter",id:"Kata milik mein (saya)",baca:"main fa-ter, mai-ne mu-ter",note:"mein + der/das · meine + die/jamak\ndein/deine = milikmu · sein = milik dia (lk)\nihr = milik dia (pr) · unser = milik kami"},
+    {bab:3,de:"kein Geld · keine Zeit",id:"Menolak benda: kein/keine",baca:"kain gelt, kai-ne tsait",note:"kein + der/das · keine + die/jamak\nIch habe kein Auto. Ich habe keine Geschwister."},
+    {bab:3,de:"nicht gut · nicht heute",id:"Menolak selain benda: nicht",baca:"nikht gut, nikht hoi-te",note:"Das ist nicht gut. Ich komme nicht.\nBenda → kein. Sifat/kata kerja → nicht."},
+    {bab:4,de:"Ich stehe um 6 Uhr auf.",id:"Kata kerja pisah (trennbare Verben)",baca:"ikh shte-e um zeks ur auf",note:"aufstehen, einkaufen, fernsehen, ankommen, abfahren\nAwalan pindah ke akhir: Ich kaufe heute ein."},
+    {bab:4,de:"Heute lerne ich Deutsch.",id:"Kata kerja selalu posisi ke-2",baca:"hoi-te ler-ne ikh doitsh",note:"Awali kalimat dengan apa pun, kata kerja tetap nomor 2.\nAm Abend koche ich. Dann trinke ich Kaffee."},
+    {bab:4,de:"fahren: du fährst · schlafen: du schläfst",id:"Kata kerja berubah vokal",baca:"fa-ren, du ferst · shla-fen, du shlefst",note:"a → ä: fahren, schlafen, tragen\n e → i/ie: sprechen→sprichst, essen→isst, lesen→liest\nHanya untuk du dan er/sie."},
+    {bab:5,de:"einen Kaffee · ein Wasser · eine Cola",id:"Akkusativ: objek kalimat",baca:"ai-nen ka-fe, ain va-ser, ai-ne ko-la",note:"Hanya der yang berubah: der→den, ein→einen\nIch möchte einen Kaffee. Ich kaufe den Apfel.\ndie/das/jamak tetap: eine Cola, ein Brot, die Äpfel."},
+    {bab:5,de:"Ich möchte … / Ich hätte gern …",id:"Memesan dengan sopan",baca:"ikh moekh-te, ikh he-te gern",note:"möchte = mau (sopan). hätte gern = mau (lebih sopan lagi).\nIch möchte einen Tee, bitte."},
+    {bab:5,de:"mit Milch · ohne Zucker",id:"mit / ohne",baca:"mit milkh, o-ne tsu-ker",note:"mit = dengan (+ Dativ: mit dem Bus)\nohne = tanpa (+ Akkusativ: ohne Zucker)"},
+    {bab:6,de:"Ich kann Deutsch sprechen.",id:"Kata kerja modal: können/müssen/wollen",baca:"ikh kan doitsh shpre-khen",note:"Modal di posisi 2, kata kerja utama bentuk dasar di akhir.\nIch muss heute arbeiten. Ich will reisen."},
+    {bab:6,de:"ich kann · ich muss · ich will · ich darf",id:"Konjugasi modal (ich = er)",baca:"ikh kan, ikh mus, ikh vil, ikh darf",note:"können: kann/kannst/kann\nmüssen: muss/musst/muss\nwollen: will/willst/will · dürfen: darf/darfst/darf\nmöchten: möchte/möchtest/möchte"},
+    {bab:6,de:"Komm! · Kommt! · Kommen Sie!",id:"Perintah (Imperativ)",baca:"kom, komt, ko-men zi",note:"du: Komm! Geh! (tanpa -st)\nihr: Kommt! Geht!\nSie: Kommen Sie! Gehen Sie!"},
+    {bab:7,de:"der Tisch · die Tür · das Buch",id:"Artikel der/die/das — hafalkan bareng katanya",baca:"der tish, di tyr, das bukh",note:"der = maskulin (biru) · die = feminin (pink) · das = netral (emas).\nPanduan lengkap kapan pakainya ada di atas kartu ini di tab Grammatik — ketuk tombol “Bingung der · die · das?”.\nJamak selalu die: die Tische, die Bücher."},
+    {bab:7,de:"ein Tisch · eine Tür · ein Buch",id:"Artikel tak tentu ein/eine",baca:"ain tish, ai-ne tyr, ain bukh",note:"ein + der/das · eine + die\nDas ist ein Tisch. Das ist eine Tür."},
+    {bab:7,de:"auf dem Tisch · in der Küche",id:"Lokasi: in/an/auf + Dativ",baca:"auf dem tish, in der ky-khe",note:"der→dem · die→der · das→dem\nin dem = im · an dem = am · zu dem = zum · zu der = zur\nDas Buch liegt auf dem Tisch."},
+    {bab:7,de:"neben, vor, hinter, zwischen, unter, über",id:"Preposisi tempat lain",baca:"ne-ben, for, hin-ter, tsvi-shen, un-ter, y-ber",note:"neben dem Bad = di samping kamar mandi\nvor dem Haus = di depan rumah\nhinter der Schule = di belakang sekolah"},
+    {bab:8,de:"gut → besser → am besten",id:"Perbandingan (Komparativ)",baca:"gut, be-ser, am bes-ten",note:"klein→kleiner · groß→größer · alt→älter\nviel→mehr→am meisten · gern→lieber→am liebsten\nBerlin ist größer als München."},
+    {bab:8,de:"Ich finde Musik interessant.",id:"Menyatakan pendapat",baca:"ikh fin-de mu-zik in-te-re-sant",note:"Ich finde … gut/langweilig/toll.\nIch mag Kaffee. Ich liebe Musik. (mögen: ich mag)"},
+    {bab:9,de:"Mir ist kalt. Ich habe Hunger.",id:"Perasaan badan",baca:"mir ist kalt, ikh ha-be hung-er",note:"Mir ist kalt/warm = saya kedinginan/kepanasan\nIch habe Hunger/Durst = saya lapar/haus\nMir geht es gut/schlecht."},
+    {bab:9,de:"ein rotes Kleid · eine rote Hose",id:"Akhiran kata sifat setelah ein",baca:"ain ro-tes klait, ai-ne ro-te ho-ze",note:"das: ein rotes Kleid (-es)\ndie: eine rote Hose (-e)\nder (Akk): einen roten Mantel (-en)"},
+    {bab:10,de:"mit dem Bus · zum Bahnhof · von Berlin",id:"Dativ setelah mit/zu/von/bei",baca:"mit dem bus, tsum ban-hof, fon ber-lin",note:"mit dem Zug, mit der Bahn\nzum Bahnhof (zu+dem), zur Schule (zu+der)\nbei meiner Freundin = di rumah temanku"},
+    {bab:10,de:"Ich habe Deutsch gelernt.",id:"Masa lalu Perfekt (haben)",baca:"ikh ha-be doitsh ge-lernt",note:"haben + Partizip II di akhir.\ngelernt, gemacht, gekauft, gekocht, gehört, gearbeitet\nIch habe Kaffee getrunken. (trinken→getrunken)"},
+    {bab:10,de:"Ich bin nach Berlin gefahren.",id:"Perfekt dengan sein (bergerak)",baca:"ikh bin nakh ber-lin ge-fa-ren",note:"Gerak/pindah tempat pakai sein:\ngefahren, gegangen, gekommen, geflogen\nIch bin um 8 Uhr aufgestanden."},
+    {bab:10,de:"weil ich krank bin",id:"weil = karena (kata kerja ke akhir)",baca:"vail ikh krank bin",note:"Ich bleibe zu Hause, weil ich krank bin.\nDi anak kalimat weil, kata kerja pindah paling akhir."},
+    {bab:10,de:"und · aber · oder · denn",id:"Kata sambung dasar",baca:"unt, a-ber, o-der, den",note:"und = dan · aber = tetapi · oder = atau · denn = karena\nUrutan kata tidak berubah: Ich lerne Deutsch, denn ich will reisen."},
+    {bab:1,de:"Entschuldigung! · Tut mir leid.",id:"Frasa sopan wajib A1",baca:"ent-shul-di-gung, tut mir lait",note:"Entschuldigung = permisi/maaf\nTut mir leid = maaf ya\nKein Problem! = tidak masalah\nVielen Dank! = terima kasih banyak"},
+    {bab:6,de:"Sehr geehrte Damen und Herren,",id:"Sapaan surat/email resmi",baca:"zer ge-er-te da-men unt he-ren",note:"Pembuka resmi: Sehr geehrte Frau … / Sehr geehrter Herr …\nPenutup: Mit freundlichen Grüßen\nUntuk teman: Liebe … / Lieber … + Viele Grüße"}
+  ];
+
+  /* ================= SIMULASI: DATA ================= */
+  var SIM_HOEREN = [
+    {teil:"Teil 1 · Dialog pendek",audio:"Guten Tag, ich möchte einen Termin beim Arzt. Geht es am Donnerstag um zehn Uhr? Ja, Donnerstag um zehn ist gut. Bringen Sie bitte Ihre Versicherungskarte mit.",q:"Wann ist der Termin beim Arzt?",opts:["Am Mittwoch um zehn Uhr","Am Donnerstag um zehn Uhr","Am Donnerstag um zwölf Uhr"],a:1,ex:"Janji dokternya Kamis jam 10. Jangan lupa bawa kartu asuransi."},
+    {teil:"Teil 1 · Dialog pendek",audio:"Entschuldigung, wie komme ich zum Bahnhof? Gehen Sie geradeaus und dann links. Der Bahnhof ist neben dem Hotel.",q:"Wo ist der Bahnhof?",opts:["Neben dem Hotel","Neben der Schule","Im Hotel"],a:0,ex:"Stasiunnya di samping hotel, jalan lurus lalu belok kiri."},
+    {teil:"Teil 1 · Dialog pendek",audio:"Was möchten Sie trinken? Einen Kaffee mit Milch, bitte. Und ein Wasser. Gern. Möchten Sie auch etwas essen? Nein, danke.",q:"Was möchte die Frau trinken?",opts:["Nur einen Kaffee","Einen Tee und ein Wasser","Einen Kaffee mit Milch und ein Wasser"],a:2,ex:"Dia pesan kopi susu dan air putih, tidak makan."},
+    {teil:"Teil 1 · Dialog pendek",audio:"Hallo Anna, hast du am Samstag Zeit? Wir gehen ins Kino. Am Samstag arbeite ich. Aber am Sonntag habe ich frei. Gut, dann gehen wir am Sonntag.",q:"Wann gehen sie ins Kino?",opts:["Am Samstag","Am Sonntag","Am Freitag"],a:1,ex:"Sabtu Anna kerja, jadi bioskopnya Minggu."},
+    {teil:"Teil 1 · Dialog pendek",audio:"Wie viel kostet die Hose? Sie kostet neunundvierzig Euro. Das ist teuer. Haben Sie eine billigere? Ja, diese hier kostet fünfunddreißig Euro.",q:"Wie viel kostet die billigere Hose?",opts:["49 Euro","45 Euro","35 Euro"],a:2,ex:"Celana yang lebih murah 35 euro. Ingat angka dibaca terbalik: fünfunddreißig."},
+    {teil:"Teil 2 · Pengumuman",audio:"Achtung, eine Durchsage. Der Zug nach München fährt heute nicht um acht Uhr, sondern um acht Uhr zwanzig von Gleis fünf ab.",q:"Wann fährt der Zug nach München ab?",opts:["Um 8.00 Uhr","Um 8.20 Uhr","Um 5.00 Uhr"],a:1,ex:"Kereta ke München berangkat 08.20 dari peron 5."},
+    {teil:"Teil 2 · Pengumuman",audio:"Liebe Kunden, unser Supermarkt ist heute bis zweiundzwanzig Uhr geöffnet. Morgen, am Sonntag, ist der Supermarkt geschlossen.",q:"Wann ist der Supermarkt geschlossen?",opts:["Heute Abend","Am Sonntag","Um 22 Uhr"],a:1,ex:"Hari ini buka sampai 22.00, Minggu tutup."},
+    {teil:"Teil 2 · Pengumuman",audio:"Das Wetter morgen: Am Vormittag ist es sonnig und warm, zwanzig Grad. Am Nachmittag regnet es.",q:"Wie ist das Wetter am Nachmittag?",opts:["Sonnig und warm","Es regnet","Es schneit"],a:1,ex:"Pagi cerah 20 derajat, sore hujan."},
+    {teil:"Teil 2 · Pengumuman",audio:"Der Deutschkurs beginnt am Montag um neun Uhr in Raum zwölf. Bitte bringen Sie ein Buch und einen Stift mit.",q:"Was müssen die Schüler mitbringen?",opts:["Ein Buch und einen Stift","Einen Kaffee","Eine Fahrkarte"],a:0,ex:"Bawa buku dan pulpen. Kursus Senin jam 9 ruang 12."},
+    {teil:"Teil 2 · Pengumuman",audio:"Achtung im Kaufhaus: Die Kinderkleidung finden Sie im zweiten Stock. Die Schuhe sind im ersten Stock.",q:"Wo ist die Kinderkleidung?",opts:["Im ersten Stock","Im zweiten Stock","Im Erdgeschoss"],a:1,ex:"Pakaian anak di lantai 2, sepatu di lantai 1."},
+    {teil:"Teil 3 · Pesan telepon",audio:"Hallo, hier ist Frau Weber von der Sprachschule. Ihr Kurs am Dienstag fällt aus. Der nächste Kurs ist am Donnerstag um achtzehn Uhr. Auf Wiederhören.",q:"Wann ist der nächste Kurs?",opts:["Am Dienstag","Am Donnerstag um 18 Uhr","Am Donnerstag um 8 Uhr"],a:1,ex:"Kursus Selasa batal, berikutnya Kamis jam 18.00."},
+    {teil:"Teil 3 · Pesan telepon",audio:"Guten Tag, hier ist die Praxis Doktor Klein. Ihr Termin am Freitag ist leider nicht möglich. Bitte rufen Sie uns an. Unsere Nummer ist null drei null, vier fünf sechs sieben acht.",q:"Was soll der Patient machen?",opts:["Am Freitag kommen","Die Praxis anrufen","Eine E-Mail schreiben"],a:1,ex:"Janji Jumat tidak bisa, pasien diminta menelepon."},
+    {teil:"Teil 3 · Pesan telepon",audio:"Hi Sari, hier ist Sarah. Ich bin krank und kann heute nicht zur Arbeit kommen. Kannst du bitte meinen Termin um elf Uhr übernehmen? Danke dir!",q:"Warum ruft Sarah an?",opts:["Sie ist krank","Sie hat Urlaub","Sie ist im Kino"],a:0,ex:"Sarah sakit, minta Sari menggantikan janji jam 11."},
+    {teil:"Teil 3 · Pesan telepon",audio:"Hallo Mama, hier ist Tom. Der Zug hat Verspätung. Ich komme erst um neunzehn Uhr an, nicht um achtzehn Uhr. Bis später!",q:"Wann kommt Tom an?",opts:["Um 18 Uhr","Um 19 Uhr","Um 9 Uhr"],a:1,ex:"Kereta terlambat, Tom tiba jam 19.00."},
+    {teil:"Teil 3 · Pesan telepon",audio:"Guten Tag, hier ist das Hotel Sonne. Ihr Zimmer ist ab vierzehn Uhr frei. Das Frühstück gibt es von sieben bis zehn Uhr. Wir freuen uns auf Sie.",q:"Ab wann ist das Zimmer frei?",opts:["Ab 7 Uhr","Ab 10 Uhr","Ab 14 Uhr"],a:2,ex:"Kamar siap mulai jam 14.00, sarapan 07.00–10.00."}
+  ];
+
+  var SIM_LESEN = [
+    {teil:"Teil 1 · Pesan singkat",text:"Liebe Sari,\nich bin heute krank und bleibe zu Hause. Kannst du mir bitte die Hausaufgaben schicken?\nViele Grüße\nSarah",q:"Warum schreibt Sarah?",opts:["Sie ist krank","Sie macht Urlaub","Sie hat eine Frage zum Kurs"],a:0,ex:"Sarah sakit di rumah, minta dikirimi PR."},
+    {teil:"Teil 1 · Pesan singkat",text:"Hallo Herr Müller,\nder Termin morgen um 10 Uhr ist leider nicht möglich. Geht es auch um 12 Uhr?\nMit freundlichen Grüßen\nAnna Schmidt",q:"Was möchte Anna Schmidt?",opts:["Den Termin absagen","Den Termin um 12 Uhr machen","Einen neuen Job"],a:1,ex:"Dia minta janji digeser ke jam 12."},
+    {teil:"Teil 1 · Pesan singkat",text:"Liebe Freunde,\nam Samstag feiere ich meinen Geburtstag bei mir zu Hause. Die Party beginnt um 19 Uhr. Ihr seid herzlich eingeladen!\nEure Mia",q:"Wann beginnt die Party?",opts:["Am Samstag um 19 Uhr","Am Sonntag um 19 Uhr","Am Samstag um 9 Uhr"],a:0,ex:"Pesta ulang tahun Sabtu jam 19.00 di rumah Mia."},
+    {teil:"Teil 1 · Pesan singkat",text:"Sehr geehrte Frau Wulandari,\nIhr Deutschkurs beginnt am 5. Januar um 9 Uhr in Raum 12.\nMit freundlichen Grüßen\nIhre Sprachschule",q:"Wo beginnt der Kurs?",opts:["In Raum 5","In Raum 12","Am 5. Januar zu Hause"],a:1,ex:"Kursus mulai 5 Januari jam 9 di ruang 12."},
+    {teil:"Teil 1 · Pesan singkat",text:"Hi Ben,\nich habe heute keine Zeit. Wir treffen uns morgen um 16 Uhr vor dem Kino, okay?\nBis morgen!\nJonas",q:"Wo treffen sich Ben und Jonas?",opts:["Im Kino","Vor dem Kino","Bei Jonas zu Hause"],a:1,ex:"Ketemu besok jam 16.00 di depan bioskop."},
+    {teil:"Teil 2 · Iklan",text:"Wohnung zu vermieten\n2 Zimmer, Küche und Bad, 55 m²\nruhig, in der Nähe vom Bahnhof\n450 Euro im Monat\nTel. 030 / 123456",q:"Wie viele Zimmer hat die Wohnung?",opts:["2 Zimmer","5 Zimmer","55 Zimmer"],a:0,ex:"Apartemen 2 kamar, 55 m², 450 euro/bulan, dekat stasiun."},
+    {teil:"Teil 2 · Iklan",text:"Fahrrad zu verkaufen\nfast neu, Farbe: blau\nnur 80 Euro\nBitte anrufen: 0171 / 998877",q:"Wie viel kostet das Fahrrad?",opts:["18 Euro","80 Euro","88 Euro"],a:1,ex:"Sepeda hampir baru warna biru, 80 euro."},
+    {teil:"Teil 2 · Iklan",text:"Deutsch lernen leicht gemacht!\nKurse für Anfänger (A1) am Abend\nMontag und Mittwoch, 18–20 Uhr\nErste Stunde kostenlos!",q:"Wann sind die Kurse?",opts:["Am Vormittag","Montag und Mittwoch am Abend","Am Wochenende"],a:1,ex:"Kursus A1 Senin & Rabu malam 18.00–20.00, jam pertama gratis."},
+    {teil:"Teil 2 · Iklan",text:"Restaurant Sonne\nHeute: Fisch mit Reis nur 9,50 Euro\nGeöffnet von 11 bis 22 Uhr\nSonntag geschlossen",q:"Wann ist das Restaurant geschlossen?",opts:["Um 22 Uhr","Am Sonntag","Um 11 Uhr"],a:1,ex:"Buka 11.00–22.00, Minggu tutup."},
+    {teil:"Teil 2 · Iklan",text:"Verkäuferin gesucht!\nFür unser Geschäft in der Stadtmitte\nArbeitszeit: Montag bis Freitag\nBitte E-Mail an: job@geschaeft.de",q:"Was sucht das Geschäft?",opts:["Eine Verkäuferin","Einen Koch","Eine Lehrerin"],a:0,ex:"Dicari pramuniaga perempuan, kerja Senin–Jumat."},
+    {teil:"Teil 3 · Papan tanda",text:"RAUCHEN VERBOTEN",q:"Was bedeutet das Schild?",opts:["Hier darf man rauchen","Hier darf man nicht rauchen","Hier kann man Zigaretten kaufen"],a:1,ex:"Rauchen verboten = dilarang merokok."},
+    {teil:"Teil 3 · Papan tanda",text:"AUSGANG →\nBitte hier hinausgehen",q:"Was zeigt das Schild?",opts:["Den Eingang","Den Ausgang","Die Toilette"],a:1,ex:"Ausgang = pintu keluar."},
+    {teil:"Teil 3 · Papan tanda",text:"ARZTPRAXIS\nSprechzeiten:\nMo–Fr 8–12 Uhr und 15–18 Uhr",q:"Wann kann man zum Arzt gehen?",opts:["Am Sonntag","Montag bis Freitag am Vormittag und Nachmittag","Nur um 12 Uhr"],a:1,ex:"Praktik dokter Senin–Jumat 08.00–12.00 dan 15.00–18.00."},
+    {teil:"Teil 3 · Papan tanda",text:"PARKEN NUR FÜR KUNDEN",q:"Wer darf hier parken?",opts:["Alle Leute","Nur Kunden","Niemand"],a:1,ex:"Parkir hanya untuk pelanggan."},
+    {teil:"Teil 3 · Papan tanda",text:"BIBLIOTHEK\nBitte leise sein!\nHandys ausschalten",q:"Was muss man in der Bibliothek machen?",opts:["Laut sprechen","Leise sein und das Handy ausschalten","Musik hören"],a:1,ex:"Di perpustakaan harus tenang, HP dimatikan."}
+  ];
+
+  var SIM_SCHREIBEN = {
+    formTitle:"Teil 1 · Formulir pendaftaran kursus bahasa",
+    formIntro:"Di ujian asli, data yang harus disalin diberikan di soal. Salin data soal ini persis ke formulir pendaftaran Sprachschule Berlin: nama Sari Wulandari, lahir 18 Juni 2000 di Bandung, tinggal di Jalan Kenanga 5, 10115 Berlin, telepon 0172 3456789, email sari.wulandari@beispiel.de, profesi: Angestellte (karyawan), bahasa ibu Indonesisch, kursus A1 mulai Januari.",
+    fields:[
+      {label:"Familienname",hint:"nama keluarga",expect:"wulandari"},
+      {label:"Vorname",hint:"nama depan",expect:"sari"},
+      {label:"Geburtsdatum",hint:"tanggal lahir",expect:"18"},
+      {label:"Geburtsort",hint:"tempat lahir",expect:"bandung"},
+      {label:"Straße und Hausnummer",hint:"jalan & nomor rumah",expect:"kenanga"},
+      {label:"Postleitzahl und Stadt",hint:"kode pos & kota",expect:"berlin"},
+      {label:"Telefon",hint:"nomor telepon",expect:"0172"},
+      {label:"E-Mail",hint:"email",expect:"@"},
+      {label:"Beruf",hint:"profesi",expect:"angestellte"},
+      {label:"Muttersprache",hint:"bahasa ibu",expect:"indonesisch"}
+    ],
+    msgTitle:"Teil 2 · Tulis pesan singkat (±30 kata)",
+    msgIntro:"Temanmu, Sarah, mengundangmu makan malam Sabtu ini. Tulis pesan untuk Sarah. Isi wajibnya tiga poin ini:",
+    points:["Ucapkan terima kasih atas undangannya","Bilang kamu bisa datang jam 19.00","Tanya: kamu perlu bawa apa? (misalnya kue atau minuman)"],
+    model:"Liebe Sarah,\nvielen Dank für deine Einladung! Ich komme gern am Samstag um 19 Uhr zu dir. Soll ich etwas mitbringen? Vielleicht einen Kuchen oder Getränke? Schreib mir bitte kurz.\nBis Samstag!\nViele Grüße\nSari",
+    checks:[
+      "Ada sapaan pembuka (Liebe Sarah,)",
+      "Tiga poin wajib semua tertulis (terima kasih, bisa jam 19.00, tanya bawa apa)",
+      "Ada penutup + nama (Viele Grüße, Sari)",
+      "Panjangnya sekitar 30 kata (25–40 masih aman)",
+      "Kalimatnya bisa dipahami walau ada salah kecil"
+    ]
+  };
+
+  var SIM_SPRECHEN = {
+    teil1:[
+      {prompt:"Stellen Sie sich vor: Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby.",id:"Perkenalkan dirimu: nama, umur, negara, tempat tinggal, bahasa, pekerjaan, hobi.",model:"Hallo, ich heiße Sari Wulandari. Ich bin sechsundzwanzig Jahre alt. Ich komme aus Indonesien und wohne in Bandung. Ich spreche Indonesisch und ein bisschen Deutsch. Ich habe Wirtschaft studiert. In meiner Freizeit höre ich gern Musik und trinke Kaffee."},
+      {prompt:"Buchstabieren Sie Ihren Familiennamen.",id:"Eja nama keluargamu huruf per huruf.",model:"W-U-L-A-N-D-A-R-I. (W dibaca ve, huruf lainnya dibaca seperti bunyi hurufnya)"},
+      {prompt:"Sagen Sie Ihre Telefonnummer.",id:"Sebutkan nomor teleponmu angka per angka.",model:"Null eins sieben zwei, drei vier fünf sechs sieben acht neun. (0172 3456789 — pakai nomor contoh ini, atau nomor aslimu sendiri)"}
+    ],
+    teil2:[
+      {thema:"Essen und Trinken",word:"Frühstück",wordId:"sarapan",ask:"Was frühstücken Sie gern?",answer:"Ich frühstücke gern Brot mit Käse und trinke Kaffee mit Milch.",id:"Tanya soal sarapan, lalu jawab pertanyaan contohnya."},
+      {thema:"Wohnen",word:"Wohnung",wordId:"apartemen / tempat tinggal",ask:"Wo wohnen Sie? Wie ist Ihre Wohnung?",answer:"Ich wohne in Bandung. Meine Wohnung ist klein, aber gemütlich.",id:"Tanya soal tempat tinggal, lalu jawab."},
+      {thema:"Freizeit",word:"Wochenende",wordId:"akhir pekan",ask:"Was machen Sie am Wochenende?",answer:"Am Wochenende schlafe ich lange und treffe meine Freunde.",id:"Tanya kegiatan akhir pekan, lalu jawab."},
+      {thema:"Arbeit",word:"Beruf",wordId:"profesi",ask:"Was sind Sie von Beruf?",answer:"Ich habe Wirtschaft studiert und suche eine Arbeit im Büro.",id:"Tanya profesi, lalu jawab."},
+      {thema:"Reisen",word:"Urlaub",wordId:"liburan",ask:"Wohin fahren Sie im Urlaub?",answer:"Im Urlaub fahre ich gern ans Meer, zum Beispiel nach Bali.",id:"Tanya tujuan liburan, lalu jawab."},
+      {thema:"Wetter",word:"Winter",wordId:"musim dingin",ask:"Wie ist das Wetter im Winter?",answer:"Im Winter ist es kalt und es schneit oft.",id:"Tanya cuaca musim dingin, lalu jawab."}
+    ],
+    teil3:[
+      {situation:"Kamu di kelas, tidak bawa pulpen. Minta tolong ke temanmu.",model:"Entschuldigung, hast du einen Stift für mich? Ich habe meinen Stift vergessen.",react:"Ja, gern. Hier, bitte. — Vielen Dank!"},
+      {situation:"Kamu di restoran, mau minta bon ke pelayan.",model:"Entschuldigung, die Rechnung, bitte. Wir möchten zahlen.",react:"Zusammen oder getrennt? — Zusammen, bitte."},
+      {situation:"Kamu tidak paham kata guru. Minta diulang pelan-pelan.",model:"Entschuldigung, ich verstehe das nicht. Können Sie das bitte langsam wiederholen?",react:"Natürlich, gern. — Vielen Dank!"},
+      {situation:"Kamu mau pinjam buku temanmu untuk akhir pekan.",model:"Kannst du mir bitte dein Buch leihen? Ich brauche es am Wochenende.",react:"Ja, klar. Hier ist es. — Danke schön!"},
+      {situation:"Kamu di stasiun, tanya jam berangkat kereta ke Berlin.",model:"Entschuldigung, wann fährt der Zug nach Berlin ab?",react:"Um acht Uhr zwanzig, Gleis fünf. — Vielen Dank!"},
+      {situation:"Jendelanya terbuka dan kamu kedinginan. Minta tolong ditutup.",model:"Mir ist kalt. Kannst du bitte das Fenster schließen?",react:"Ja, natürlich. — Danke dir!"}
+    ],
+    checks:[
+      "Teil 1: perkenalan lengkap dan lancar tanpa membaca",
+      "Teil 2: bisa bikin pertanyaan dari kartu kata dan menjawab pertanyaan pasangan",
+      "Teil 3: permintaan sopan (bitte/Entschuldigung) dan bisa merespons jawaban",
+      "Pengucapan bisa dipahami, walau pelan",
+      "Berani bicara terus, tidak diam lama"
+    ]
+  };
+
+  /* ================= STATE ================= */
+  var DECKS = { kalimat:KALIMAT, kosakata:KOSAKATA, grammatik:GRAMMATIK };
+  var TOTAL = KALIMAT.length + KOSAKATA.length + GRAMMATIK.length;
+  var mode = "kalimat";
+  var filter = "semua";
+  var babFilter = 0;
+  var order = {}, pos = {}, hafal = {};
+  Object.keys(DECKS).forEach(function(k){
+    order[k] = DECKS[k].map(function(_,i){return i;});
+    pos[k] = 0; hafal[k] = {};
+  });
+
+  /* ===== Progres tersimpan permanen di HP/browser ini (localStorage) =====
+     Tanda hafal, posisi kartu, saringan, skor terbaik, dan nilai simulasi
+     tetap ada walau tab ditutup dan dibuka lagi berhari-hari kemudian.
+     Datanya hanya di perangkat masing-masing, tidak terkirim ke mana pun. */
+  var STORE_KEY = "flashcard-bahasa-jerman-progress-v1";
+  var bestScores = { kuis:null, tulis:null, artikel:null };
+  var lastDeckMode = "kalimat";
+  function saveProgress(){
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        hafal: hafal, pos: pos, order: order,
+        mode: lastDeckMode, filter: filter, babFilter: babFilter,
+        bestScores: bestScores,
+        simScores: (typeof simScores !== "undefined" && simScores) ? simScores : null
+      }));
+    } catch(e){}
+  }
+  function recordBest(key, score){
+    if(bestScores[key] === null || score > bestScores[key]) bestScores[key] = score;
+    saveProgress();
+    return bestScores[key];
+  }
+  (function restoreProgress(){
+    var saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null"); } catch(e){}
+    if(!saved || typeof saved !== "object") return;
+    Object.keys(DECKS).forEach(function(k){
+      if(saved.hafal && saved.hafal[k]){
+        Object.keys(saved.hafal[k]).forEach(function(idx){
+          var i = parseInt(idx, 10);
+          if(i >= 0 && i < DECKS[k].length) hafal[k][i] = true;
+        });
+      }
+      if(saved.order && Array.isArray(saved.order[k]) && saved.order[k].length === DECKS[k].length){
+        var seen = {}, ok = true;
+        saved.order[k].forEach(function(i){
+          if(typeof i !== "number" || i < 0 || i >= DECKS[k].length || seen[i]) ok = false;
+          seen[i] = true;
+        });
+        if(ok) order[k] = saved.order[k].slice();
+      }
+      if(saved.pos && typeof saved.pos[k] === "number" && saved.pos[k] >= 0) pos[k] = Math.floor(saved.pos[k]);
+    });
+    if(saved.mode && DECKS[saved.mode]){ mode = saved.mode; lastDeckMode = saved.mode; }
+    if(["semua","belum","hafal"].indexOf(saved.filter) >= 0) filter = saved.filter;
+    if(typeof saved.babFilter === "number" && saved.babFilter >= 0 && saved.babFilter <= 10) babFilter = Math.floor(saved.babFilter);
+    if(saved.bestScores){
+      ["kuis","tulis","artikel"].forEach(function(k){
+        if(typeof saved.bestScores[k] === "number") bestScores[k] = saved.bestScores[k];
+      });
+    }
+    window.__savedSimScores = saved.simScores || null;
+  })();
+
+  function $(id){ return document.getElementById(id); }
+  function shuffleArr(a){
+    var b = a.slice();
+    for(var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; }
+    return b;
+  }
+  /* ===== Suara contoh (Dengarkan) =====
+     Setiap kartu & audio simulasi punya file rekaman suara Jerman asli
+     di assets/audio/, diputar lewat elemen <audio>. Cara lama memakai
+     speechSynthesis bawaan HP, yang sering diam saja di browser dalam
+     WhatsApp dan di HP yang tidak punya suara bahasa Jerman — itu sebabnya
+     tombol Dengarkan dulu tidak bunyi. Rekaman ini bunyi di mana saja. */
+  var voicePlayer = $("voicePlayer");
+  var speakingBtn = null;
+  var playingSrc = null;
+
+  function cardAudioSrc(deckMode, idx){
+    var n = String(idx + 1);
+    while(n.length < 3) n = "0" + n;
+    return "assets/audio/" + deckMode + "-" + n + ".mp3";
+  }
+  function showAudioStatus(msg, kind){
+    var ids = ["audioStatus","simAudioStatus"];
+    for(var i=0;i<ids.length;i++){
+      var el = $(ids[i]);
+      if(!el) continue;
+      if(msg){ el.textContent = msg; el.className = "audio-status show " + (kind || "warn"); }
+      else { el.textContent = ""; el.className = "audio-status"; }
+    }
+  }
+  function restoreSpeakBtn(){
+    if(speakingBtn && speakingBtn._origHTML !== undefined){
+      speakingBtn.innerHTML = speakingBtn._origHTML;
+    }
+    speakingBtn = null;
+  }
+  function stopSpeaking(){
+    if(voicePlayer) voicePlayer.pause();
+    playingSrc = null;
+    restoreSpeakBtn();
+  }
+  function playVoice(src, btn, onFail){
+    /* Ketuk lagi tombol yang sama selagi bunyi = berhenti. */
+    if(btn && speakingBtn === btn && playingSrc === src && voicePlayer && !voicePlayer.paused){
+      stopSpeaking(); return true;
+    }
+    showAudioStatus("");
+    restoreSpeakBtn();
+    var failed = false;
+    function fail(){
+      if(failed) return;
+      failed = true;
+      if(playingSrc === src){ playingSrc = null; restoreSpeakBtn(); }
+      showAudioStatus("Audionya gagal dimuat. Cek koneksi internetmu, lalu ketuk Dengarkan sekali lagi ya. Sementara itu panduan \u201cCara baca\u201d di balik kartu tetap bisa dipakai.", "err");
+      if(onFail) onFail();
+    }
+    voicePlayer.onerror = fail;
+    voicePlayer.onended = function(){
+      if(playingSrc === src){ playingSrc = null; restoreSpeakBtn(); }
+    };
+    if(btn){
+      if(btn._origHTML === undefined) btn._origHTML = btn.innerHTML;
+      speakingBtn = btn;
+      btn.textContent = "\u25a0 Berhenti";
+    }
+    playingSrc = src;
+    if(voicePlayer.getAttribute("src") !== src) voicePlayer.src = src;
+    else { try { voicePlayer.currentTime = 0; } catch(e){} }
+    var p;
+    try { p = voicePlayer.play(); } catch(e){ fail(); return false; }
+    if(p && p.catch) p.catch(function(err){
+      if(err && err.name === "AbortError") return;
+      fail();
+    });
+    return true;
+  }
+
+  /* ===== Perekam VN (latihan bicara) ===== */
+  function cleanSpeakText(text){
+    var t = String(text || "");
+    t = t.replace(/\([^)]*\)/g, " ");
+    t = t.replace(/,\s*-[a-z\u00e4\u00f6\u00fc\u00df]*(?=[\s\u00b7\/]|$)/gi, " ");
+    t = t.replace(/\u2026/g, ", ");
+    t = t.replace(/[\u00b7\/\u2192]/g, ", ");
+    t = t.replace(/\s*=\s*/g, ", ");
+    t = t.replace(/\s+/g, " ").replace(/\s+([,.!?])/g, "$1").trim();
+    return t;
+  }
+  var liveRecorders = [];
+  function slugify(t){
+    return cleanSpeakText(t).toLowerCase()
+      .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
+      .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48) || "latihan";
+  }
+  function createRecorder(opts){
+    opts = opts || {};
+    var root = document.createElement("div");
+    root.className = "vn-recorder";
+    var row = document.createElement("div"); row.className = "vn-row";
+    var recBtn = document.createElement("button");
+    recBtn.type = "button"; recBtn.className = "rec-btn";
+    var dot = document.createElement("span"); dot.className = "rec-dot";
+    var recLabel = document.createElement("span"); recLabel.textContent = "Rekam VN";
+    recBtn.appendChild(dot); recBtn.appendChild(recLabel);
+    var timerEl = document.createElement("span"); timerEl.className = "vn-timer"; timerEl.hidden = true;
+    var level = document.createElement("div"); level.className = "vn-level"; level.hidden = true;
+    var levelBar = document.createElement("i"); level.appendChild(levelBar);
+    row.appendChild(recBtn); row.appendChild(timerEl); row.appendChild(level);
+    var msg = document.createElement("p"); msg.className = "vn-msg"; msg.setAttribute("aria-live","polite");
+    var result = document.createElement("div"); result.className = "vn-result"; result.hidden = true;
+    var player = document.createElement("audio"); player.controls = true; player.preload = "metadata";
+    player.setAttribute("aria-label","Putar ulang VN kamu");
+    var actions = document.createElement("div"); actions.className = "vn-actions";
+    result.appendChild(player); result.appendChild(actions);
+    root.appendChild(row); root.appendChild(msg); root.appendChild(result);
+
+    var supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var stream = null, recorder = null, chunks = [], blob = null, url = null;
+    var startedAt = 0, tickId = null, rafId = null, audioCtx = null, destroyed = false;
+
+    function setMsg(text, isErr){
+      msg.textContent = text || "";
+      msg.className = "vn-msg" + (isErr ? " err" : "");
+    }
+    if(!supported){
+      recBtn.disabled = true;
+      setMsg("Perekam VN tidak tersedia di browser ini. Buka flashcard ini di Chrome / Safari untuk merekam suaramu, atau kirim VN langsung lewat chat seperti biasa.", true);
+    } else {
+      setMsg("Ketuk Rekam VN, ucapkan bahasa Jermannya keras-keras, lalu ketuk Selesai. Maksimal 2 menit.");
+    }
+    function fmt(s){ var m = Math.floor(s/60), r = s%60; return m + ":" + (r<10?"0":"") + r; }
+    function stopTracks(){
+      if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+      if(tickId){ clearInterval(tickId); tickId = null; }
+      if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+      if(audioCtx){ try { audioCtx.close(); } catch(e){} audioCtx = null; }
+      level.hidden = true; levelBar.style.width = "0";
+    }
+    function pickMime(){
+      var types = ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/ogg"];
+      for(var i=0;i<types.length;i++){
+        if(window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) return types[i];
+      }
+      return "";
+    }
+    function extFor(mime){
+      if(mime.indexOf("mp4") > -1) return ".m4a";
+      if(mime.indexOf("ogg") > -1) return ".ogg";
+      return ".webm";
+    }
+    function buildActions(){
+      actions.innerHTML = "";
+      if(opts.exampleSrc){
+        var ex = document.createElement("button");
+        ex.type = "button"; ex.className = "chip-btn"; ex.textContent = "▶ Dengarkan contohnya";
+        ex.addEventListener("click", function(){ player.pause(); playVoice(opts.exampleSrc, ex); });
+        actions.appendChild(ex);
+      }
+      var again = document.createElement("button");
+      again.type = "button"; again.className = "chip-btn"; again.textContent = "Rekam ulang";
+      again.addEventListener("click", function(){
+        player.pause(); result.hidden = true; setMsg("Siap. Ketuk Rekam VN untuk coba lagi.");
+        recBtn.focus();
+      });
+      actions.appendChild(again);
+      var dl = document.createElement("a");
+      dl.className = "chip-btn"; dl.textContent = "Unduh VN";
+      dl.href = url; dl.download = (opts.filename || "vn-latihan") + extFor(blob ? blob.type : "");
+      actions.appendChild(dl);
+      try {
+        var file = new File([blob], dl.download, {type: blob.type || "audio/webm"});
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+          var sh = document.createElement("button");
+          sh.type = "button"; sh.className = "chip-btn"; sh.textContent = "Bagikan VN";
+          sh.addEventListener("click", function(){
+            navigator.share({files:[file], title:"VN latihan bahasa Jerman"}).catch(function(){});
+          });
+          actions.appendChild(sh);
+        }
+      } catch(e){}
+    }
+    function finish(){
+      stopTracks();
+      recBtn.classList.remove("recording");
+      recLabel.textContent = "Rekam VN";
+      timerEl.hidden = true;
+      recorder = null;
+      if(destroyed) return;
+      if(!chunks.length){ setMsg("Rekamannya kosong. Coba lagi ya.", true); return; }
+      blob = new Blob(chunks, {type: chunks[0].type || "audio/webm"});
+      if(url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(blob);
+      player.src = url;
+      result.hidden = false;
+      buildActions();
+      setMsg("VN kamu jadi. Putar ulang dan bandingkan dengan contohnya, atau unduh / bagikan ke teman atau guru biar dikoreksi.");
+    }
+    function startLevelMeter(){
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        audioCtx = new AC();
+        if(audioCtx.resume) audioCtx.resume();
+        var src = audioCtx.createMediaStreamSource(stream);
+        var analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        var data = new Uint8Array(analyser.frequencyBinCount);
+        level.hidden = false;
+        (function draw(){
+          if(!stream) return;
+          analyser.getByteTimeDomainData(data);
+          var peak = 0;
+          for(var i=0;i<data.length;i++){ var v = Math.abs(data[i]-128)/128; if(v>peak) peak = v; }
+          levelBar.style.width = Math.min(100, Math.round(peak*160)) + "%";
+          rafId = requestAnimationFrame(draw);
+        })();
+      } catch(e){ level.hidden = true; }
+    }
+    function start(){
+      stopSpeaking();
+      player.pause();
+      setMsg("Minta izin mikrofon…");
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+        if(destroyed){ s.getTracks().forEach(function(t){ t.stop(); }); return; }
+        stream = s; chunks = [];
+        var mime = pickMime();
+        try { recorder = mime ? new MediaRecorder(s, {mimeType:mime}) : new MediaRecorder(s); }
+        catch(e){ recorder = new MediaRecorder(s); }
+        recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+        recorder.onstop = finish;
+        recorder.onerror = function(){ setMsg("Rekaman berhenti karena error. Coba lagi ya.", true); stopTracks(); };
+        recorder.start(250);
+        result.hidden = true;
+        recBtn.classList.add("recording");
+        recLabel.textContent = "Selesai";
+        timerEl.hidden = false; timerEl.textContent = "0:00";
+        startedAt = Date.now();
+        setMsg("Merekam… ucapkan sekarang. Ketuk Selesai kalau sudah.");
+        tickId = setInterval(function(){
+          var sec = Math.floor((Date.now()-startedAt)/1000);
+          timerEl.textContent = fmt(sec);
+          if(sec >= 120) stop();
+        }, 250);
+        startLevelMeter();
+      }).catch(function(err){
+        var name = err && err.name;
+        if(name === "NotAllowedError" || name === "SecurityError"){
+          setMsg("Izin mikrofon ditolak, jadi VN belum bisa direkam. Izinkan mikrofon untuk halaman ini di pengaturan browser, lalu coba lagi. Kalau dibuka di dalam WhatsApp dan tetap ditolak, buka flashcard ini di Chrome / Safari.", true);
+        } else if(name === "NotFoundError"){
+          setMsg("Mikrofon tidak ditemukan di perangkat ini.", true);
+        } else {
+          setMsg("Mikrofon tidak bisa dibuka (" + (name || "error") + "). Coba lagi, atau buka flashcard ini di Chrome / Safari.", true);
+        }
+      });
+    }
+    function stop(){
+      if(recorder && recorder.state !== "inactive"){ try { recorder.stop(); } catch(e){ finish(); } }
+    }
+    recBtn.addEventListener("click", function(){
+      if(recorder && recorder.state === "recording") stop(); else start();
+    });
+    root._stopRecording = stop;
+    root._destroy = function(){
+      destroyed = true;
+      if(recorder && recorder.state !== "inactive"){ try { recorder.stop(); } catch(e){} }
+      stopTracks();
+      player.pause();
+      if(url){ URL.revokeObjectURL(url); url = null; }
+      var i = liveRecorders.indexOf(root);
+      if(i > -1) liveRecorders.splice(i,1);
+    };
+    liveRecorders.push(root);
+    return root;
+  }
+  function stopAllRecordings(){
+    liveRecorders.slice().forEach(function(r){ if(r._stopRecording) r._stopRecording(); });
+  }
+  function destroyRecordersIn(el){
+    if(!el) return;
+    Array.prototype.forEach.call(el.querySelectorAll(".vn-recorder"), function(r){
+      if(r._destroy) r._destroy();
+    });
+  }
+  function visibleIndices(){
+    return order[mode].filter(function(idx){
+      var c = DECKS[mode][idx];
+      if(babFilter && c.bab !== babFilter) return false;
+      if(filter==="hafal") return !!hafal[mode][idx];
+      if(filter==="belum") return !hafal[mode][idx];
+      return true;
+    });
+  }
+  function hafalCount(){
+    var n = 0;
+    Object.keys(hafal).forEach(function(k){ n += Object.keys(hafal[k]).length; });
+    return n;
+  }
+
+  /* bab select */
+  (function buildBab(){
+    var sel = $("babSelect");
+    var all = document.createElement("option");
+    all.value = "0"; all.textContent = "Semua bab (A1 lengkap)";
+    sel.appendChild(all);
+    Object.keys(BAB).forEach(function(k){
+      var o = document.createElement("option");
+      o.value = k; o.textContent = BAB[k];
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function(){
+      babFilter = parseInt(sel.value, 10) || 0;
+      pos[mode] = 0; renderDeck();
+    });
+  })();
+
+  /* ================= DECK ================= */
+  var cardEl = $("card"), flipped = false;
+  var deckRecKey = null;
+  function clearDeckRecorder(){
+    destroyRecordersIn($("deckRecorder"));
+    $("deckRecorder").innerHTML = "";
+    deckRecKey = null;
+  }
+  function ensureDeckRecorder(c, idx){
+    var key = mode + ":" + idx;
+    if(deckRecKey === key) return; /* kartu sama: jangan buang VN yang sudah direkam */
+    stopSpeaking();
+    clearDeckRecorder();
+    deckRecKey = key;
+    $("deckRecorder").appendChild(createRecorder({
+      exampleSrc: cardAudioSrc(mode, idx),
+      filename: "vn-" + slugify(c.de)
+    }));
+  }
+  /* Artikel diwarnai biar nempel: der biru, die pink, das emas */
+  function highlightArticles(el, text){
+    el.innerHTML = "";
+    var parts = String(text).split(/\b(der|die|das|Der|Die|Das)\b/);
+    parts.forEach(function(part){
+      var low = part.toLowerCase();
+      if(low === "der" || low === "die" || low === "das"){
+        var s = document.createElement("span");
+        s.className = "art-" + low;
+        s.textContent = part;
+        el.appendChild(s);
+      }else if(part){
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+  function renderDeck(){
+    lastDeckMode = mode;
+    $("artikelGuide").hidden = mode !== "grammatik";
+    $("statKalimat").textContent = KALIMAT.length;
+    $("statKosakata").textContent = KOSAKATA.length;
+    $("statGrammatik").textContent = GRAMMATIK.length;
+    $("statHafal").textContent = hafalCount() + " dari " + TOTAL;
+    var vis = visibleIndices();
+    var deck = DECKS[mode];
+    if(pos[mode] >= vis.length) pos[mode] = Math.max(0, vis.length-1);
+    if(pos[mode] < 0) pos[mode] = 0;
+    var has = vis.length > 0;
+    $("scene").hidden = !has;
+    $("deckControls").hidden = !has;
+    $("deckEmpty").hidden = has;
+    $("dots").hidden = !has;
+    $("btnListen").disabled = !has;
+    $("vnBox").hidden = !has;
+    if(!has){
+      clearDeckRecorder();
+      $("counter").innerHTML = "Kartu 0 <span>dari 0</span>";
+      $("progressBar").style.width = "0%";
+      if(filter==="hafal"){
+        $("emptyTitle").textContent = "Belum ada yang ditandai hafal di sini";
+        $("emptyText").textContent = "Balik ke saringan “Semua”, lalu tandai kartu yang sudah kamu kuasai pakai tombol ☆ Tandai hafal.";
+      }else{
+        $("emptyTitle").textContent = "Semua sudah hafal. Keren!";
+        $("emptyText").textContent = "Nggak ada kartu tersisa di saringan ini. Coba bab lain, atau uji ingatanmu di Kuis, Tulis, Artikel, dan Simulasi.";
+      }
+      saveProgress();
+      return;
+    }
+    var idx = vis[pos[mode]], c = deck[idx], isHafal = !!hafal[mode][idx];
+    $("counter").innerHTML = "Kartu " + (pos[mode]+1) + " <span>dari " + vis.length + "</span>";
+    $("progressBar").style.width = ((pos[mode]+1)/vis.length*100) + "%";
+    $("frontTag").textContent = BAB[c.bab] || "";
+    var ft = $("frontText");
+    highlightArticles(ft, c.de);
+    ft.className = "de" + (mode==="kosakata" ? " word" : "");
+    $("backArti").textContent = c.id;
+    $("backBaca").textContent = c.baca;
+    var note = $("backNote");
+    if(c.note){ note.textContent = c.note; note.hidden = false; } else { note.hidden = true; }
+    $("frontBadge").className = "hafal-badge" + (isHafal ? " on" : "");
+    $("backBadge").className = "hafal-badge" + (isHafal ? " on" : "");
+    flipped = false;
+    cardEl.classList.remove("flipped");
+    cardEl.setAttribute("aria-label", "Kartu: " + c.de + ". Ketuk untuk melihat arti dan cara bacanya.");
+    var mark = $("btnMark");
+    mark.setAttribute("aria-pressed", isHafal ? "true" : "false");
+    mark.textContent = isHafal ? "★ Sudah hafal" : "☆ Tandai hafal";
+    $("btnPrev").disabled = pos[mode] === 0;
+    $("btnNext").disabled = pos[mode] === vis.length-1;
+    var dots = $("dots");
+    dots.innerHTML = "";
+    if(vis.length <= 60){
+      vis.forEach(function(vIdx, i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot-btn" + (i===pos[mode] ? " current" : "") + (hafal[mode][vIdx] ? " done" : "");
+        b.textContent = hafal[mode][vIdx] ? "✓" : String(i+1);
+        b.setAttribute("aria-label", "Ke kartu " + (i+1) + ": " + deck[vIdx].de);
+        b.addEventListener("click", function(){ pos[mode] = i; renderDeck(); });
+        dots.appendChild(b);
+      });
+    }
+    ensureDeckRecorder(c, idx);
+    saveProgress();
+  }
+  function flip(){ flipped = !flipped; cardEl.classList.toggle("flipped", flipped); }
+  cardEl.addEventListener("click", flip);
+  cardEl.addEventListener("keydown", function(e){
+    if(e.key===" " || e.key==="Enter"){ e.preventDefault(); flip(); }
+  });
+  $("btnPrev").addEventListener("click", function(){ if(pos[mode]>0){ pos[mode]--; renderDeck(); } });
+  $("btnNext").addEventListener("click", function(){
+    if(pos[mode] < visibleIndices().length-1){ pos[mode]++; renderDeck(); }
+  });
+  $("btnMark").addEventListener("click", function(){
+    var vis = visibleIndices(); if(!vis.length) return;
+    var idx = vis[pos[mode]];
+    if(hafal[mode][idx]) delete hafal[mode][idx];
+    else { hafal[mode][idx] = true; catCheer("Miau! Gut gemacht!"); }
+    renderDeck();
+  });
+  $("btnShuffle").addEventListener("click", function(){
+    order[mode] = shuffleArr(order[mode]); pos[mode] = 0; renderDeck();
+  });
+  $("btnOrder").addEventListener("click", function(){
+    order[mode] = DECKS[mode].map(function(_,i){return i;}); pos[mode] = 0; renderDeck();
+  });
+  document.querySelectorAll(".filter button").forEach(function(b){
+    b.addEventListener("click", function(){
+      filter = b.getAttribute("data-filter");
+      document.querySelectorAll(".filter button").forEach(function(x){
+        x.setAttribute("aria-pressed", x===b ? "true" : "false");
+      });
+      pos[mode] = 0; renderDeck();
+    });
+  });
+  $("btnListen").addEventListener("click", function(){
+    var vis = visibleIndices(); if(!vis.length) return;
+    playVoice(cardAudioSrc(mode, vis[pos[mode]]), this);
+  });
+  function openArtikelGuide(){
+    if(mode !== "grammatik"){
+      document.querySelector('.tab[data-mode="grammatik"]').click();
+    }
+    var guide = $("artikelGuide");
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+  }
+  $("btnArtikelGuide").addEventListener("click", openArtikelGuide);
+
+  /* ================= TABS ================= */
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      mode = tab.getAttribute("data-mode");
+      document.querySelectorAll(".tab").forEach(function(t){
+        t.setAttribute("aria-selected", t===tab ? "true" : "false");
+      });
+      var isDeck = (mode==="kalimat" || mode==="kosakata" || mode==="grammatik");
+      $("panel-deck").hidden = !isDeck;
+      $("panel-kuis").hidden = mode!=="kuis";
+      $("panel-tulis").hidden = mode!=="tulis";
+      $("panel-artikel").hidden = mode!=="artikel";
+      $("panel-simulasi").hidden = mode!=="simulasi";
+      stopSpeaking();
+      stopAllRecordings();
+      showAudioStatus("");
+      if(isDeck) renderDeck();
+      if(mode==="kuis" && !quiz.started) startQuiz();
+      if(mode==="tulis" && !write.started) startWrite();
+      if(mode==="artikel" && !artikelQuiz.started) startArtikelQuiz();
+      if(mode==="simulasi") renderSimHome();
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if(mode!=="kalimat" && mode!=="kosakata" && mode!=="grammatik") return;
+    if(e.target && (e.target.tagName==="INPUT" || e.target.tagName==="TEXTAREA" || e.target.tagName==="SELECT")) return;
+    if(e.key==="ArrowRight") $("btnNext").click();
+    if(e.key==="ArrowLeft") $("btnPrev").click();
+  });
+
+  /* ================= KUIS ================= */
+  var ROUND = 10;
+  var quiz = { started:false, queue:[], i:0, score:0, answered:false, streak:0, praiseIdx:0, comfortIdx:0 };
+  /* Pujian romantis berganti-ganti tiap jawaban benar, biar nggak kaku */
+  var ROMANTIC_PRAISE = [
+    {head:"Richtig, mein Schatz! ♥", note:"Pinter banget sih, sweetheart — satu kata lagi nempel di hati."},
+    {head:"Betul, Liebling! 💙", note:"Nah kan, kamu bisa. Pelan-pelan aja, aku temenin sampai tuntas."},
+    {head:"Ja, genau, sweetheart! ♥", note:"Jawabanmu manis banget, berasa lagi dibisikin pelan-pelan."},
+    {head:"Wunderbar, Schatz! 💙", note:"Bangga deh sama kamu — Deutsch-nya makin nempel, makin sayang."},
+    {head:"Betul lagi, mein Herz! ♥", note:"Duh, makin pinter aja. Terus ya, sayang, jangan berhenti di sini."},
+    {head:"Sehr gut, Liebling! 💙", note:"Satu langkah kecil lagi menuju A1, kita jalan bareng-bareng."},
+    {head:"Genau richtig, sweetheart! ♥", note:"Hatiku ikut senyum lihat kamu jawab secepat itu."},
+    {head:"Toll gemacht, Schatz! 💙", note:"Kamu dan bahasa Jerman makin cocok aja, kayak memang jodoh."}
+  ];
+  /* Penghibur romantis saat jawaban salah, berganti-ganti juga */
+  var ROMANTIC_COMFORT = [
+    {head:"Belum tepat, Schatz ♥", note:"Nggak apa-apa, sayang. Salah sekali bukan berarti berhenti — aku temenin sampai nempel."},
+    {head:"Hampir, Liebling 💙", note:"Pelan-pelan aja, sweetheart. Yang ini kita simpan di hati, nanti pasti ingat."},
+    {head:"Nggak apa-apa, mein Herz ♥", note:"Kamu tetap pinter kok. Kata yang ini aja lagi manja, minta diulang sekali lagi."},
+    {head:"Tenang, sweetheart 💙", note:"Aku nggak ke mana-mana. Kita ulang bareng-bareng sampai bisa, ya."},
+    {head:"Belum rezeki, Schatz ♥", note:"Senyum dulu, sayang. Jawaban benarnya sudah di depan mata, tinggal nempel aja."},
+    {head:"Hampir banget, Liebling 💙", note:"Dikit lagi, sweetheart. Hatiku tetap bangga kamu berani jawab."},
+    {head:"Nggak apa-apa, sayang ♥", note:"Belajar memang begitu, ada yang nyangkut ada yang lewat. Yang ini kita tangkap bareng."},
+    {head:"Sabar ya, mein Schatz 💙", note:"Satu kata ini belum mau nempel, tapi kamu sudah jauh lebih bisa dari kemarin."}
+  ];
+  var STREAK_NOTES = [
+    "Beruntun begini… kamu lagi bersinar banget hari ini, sweetheart.",
+    "Hatiku deg-degan — ini sih bukan kebetulan, kamu memang bisa, sayang.",
+    "Terus begini ya, Schatz. Aku di sini, nemenin tiap katanya."
+  ];
+  /* Dipakai bersama Kuis & Tulis supaya jawaban benar gayanya sama persis */
+  function romanticPraiseFor(streak, state){
+    if(streak >= 3){
+      return {head:"Beruntun " + streak + " kali, Schatz! ♥♥♥",
+              note:STREAK_NOTES[(streak - 3) % STREAK_NOTES.length]};
+    }
+    return ROMANTIC_PRAISE[state.praiseIdx++ % ROMANTIC_PRAISE.length];
+  }
+  function romanticComfortFor(state){
+    return ROMANTIC_COMFORT[state.comfortIdx++ % ROMANTIC_COMFORT.length];
+  }
+  function fillRomanticFeedback(fb, praise, q, correct, solution){
+    fb.className = "feedback show romantic" + (correct === false ? " romantic-no" : " ok");
+    fb.innerHTML = "";
+    var hearts = document.createElement("span");
+    hearts.className = "love-hearts";
+    hearts.setAttribute("aria-hidden", "true");
+    for(var h = 0; h < 6; h++){
+      var heart = document.createElement("span");
+      heart.textContent = "♥";
+      hearts.appendChild(heart);
+    }
+    fb.appendChild(hearts);
+    var head = document.createElement("b");
+    head.textContent = praise.head;
+    fb.appendChild(head);
+    var body = document.createElement("span");
+    body.className = "love-body";
+    body.appendChild(document.createTextNode("“" + q.de + "” artinya “" + q.id + "”, dibaca: "));
+    var sp = document.createElement("span");
+    sp.className = "baca-inline"; sp.textContent = q.baca;
+    body.appendChild(sp);
+    body.appendChild(document.createTextNode("."));
+    fb.appendChild(body);
+    var note = document.createElement("span");
+    note.className = "love-note";
+    note.textContent = praise.note;
+    fb.appendChild(note);
+    if(solution){
+      /* Salah bukan buat merasa bersalah: dikasih langkah kecil yang jelas */
+      var sol = document.createElement("span");
+      sol.className = "love-solution";
+      var label = document.createElement("span");
+      label.className = "solution-label";
+      label.textContent = "Solusinya, Schatz: ";
+      sol.appendChild(label);
+      sol.appendChild(document.createTextNode(solution));
+      fb.appendChild(sol);
+    }
+  }
+  function quizPool(){
+    var pool = [];
+    KALIMAT.forEach(function(c){ pool.push({de:c.de,id:c.id,baca:c.baca,kind:"kalimat"}); });
+    KOSAKATA.forEach(function(c){ pool.push({de:c.de,id:c.id,baca:c.baca,kind:"kosakata"}); });
+    return pool;
+  }
+  function startQuiz(){
+    quiz.started = true;
+    quiz.queue = shuffleArr(quizPool()).slice(0, ROUND);
+    quiz.i = 0; quiz.score = 0; quiz.streak = 0;
+    quiz.praiseIdx = Math.floor(Math.random() * ROMANTIC_PRAISE.length);
+    quiz.comfortIdx = Math.floor(Math.random() * ROMANTIC_COMFORT.length);
+    $("quizBody").hidden = false; $("quizDone").hidden = true;
+    renderQuiz();
+  }
+  function renderQuiz(){
+    var q = quiz.queue[quiz.i];
+    quiz.answered = false;
+    $("quizCounter").innerHTML = "Soal " + (quiz.i+1) + " <span>dari " + quiz.queue.length + "</span>";
+    $("quizScore").textContent = quiz.score;
+    $("quizBar").style.width = (quiz.i/quiz.queue.length*100) + "%";
+    $("quizLabel").textContent = q.kind==="kalimat" ? "Apa arti kalimat ini?" : "Apa arti kata ini?";
+    $("quizQuestion").textContent = q.de;
+    $("quizFeedback").className = "feedback"; $("quizFeedback").innerHTML = "";
+    $("btnQuizNext").hidden = true;
+    var sameKind = quizPool().filter(function(x){ return x.kind===q.kind && x.id!==q.id; });
+    var options = shuffleArr(shuffleArr(sameKind).slice(0,3).concat([q]));
+    var box = $("quizOptions"); box.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    options.forEach(function(opt, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "option";
+      var s = document.createElement("span");
+      s.className = "letter"; s.textContent = letters[i];
+      b.appendChild(s);
+      b.appendChild(document.createTextNode(opt.id));
+      b.addEventListener("click", function(){ answerQuiz(b, opt, q); });
+      box.appendChild(b);
+    });
+  }
+  function answerQuiz(btn, opt, q){
+    if(quiz.answered) return;
+    quiz.answered = true;
+    var correct = opt.id === q.id;
+    if(correct){ quiz.score++; quiz.streak++; } else { quiz.streak = 0; }
+    $("quizScore").textContent = quiz.score;
+    $("quizBar").style.width = ((quiz.i+1)/quiz.queue.length*100) + "%";
+    Array.prototype.forEach.call($("quizOptions").children, function(b){
+      b.disabled = true;
+      if(b.textContent.slice(1) === q.id){
+        b.classList.add("correct");
+        b.classList.add("romantic");
+      }
+      else if(b===btn){ b.classList.add("wrong"); b.classList.add("romantic-wrong"); }
+      else b.classList.add("dim");
+    });
+    var fb = $("quizFeedback");
+    if(correct){
+      fillRomanticFeedback(fb, romanticPraiseFor(quiz.streak, quiz), q, true);
+    } else {
+      fillRomanticFeedback(fb, romanticComfortFor(quiz), q, false,
+        "baca keras-keras “" + q.baca + "” sekali, terus sebut artinya, “" + q.id + "”. Kalau ketemu lagi nanti, kamu pasti langsung ingat, sayang.");
+    }
+    var next = $("btnQuizNext");
+    next.hidden = false;
+    next.textContent = quiz.i === quiz.queue.length-1
+      ? "Lihat hasilnya, Schatz ♥"
+      : (correct ? "Lanjut yuk, Schatz →" : "Tetap lanjut yuk, Schatz →");
+    next.focus();
+  }
+  $("btnQuizNext").addEventListener("click", function(){
+    if(quiz.i < quiz.queue.length-1){ quiz.i++; renderQuiz(); }
+    else{
+      $("quizBody").hidden = true; $("quizDone").hidden = false;
+      $("quizBar").style.width = "100%";
+      var s = quiz.score, n = quiz.queue.length;
+      $("quizDoneTitle").textContent = s===n ? "Sempurna, Schatz! ♥" : (s>=7 ? "Bagus banget, Liebling! 💙" : "Tetap bangga sama kamu, Schatz ♥");
+      $("quizDoneText").textContent = "Skor kamu " + s + " dari " + n + ", Schatz. Skor terbaikmu " + recordBest("kuis", s) + " dari " + n + " (tersimpan di HP ini). " +
+        (s===n ? "Materi A1-nya nempel semua, bangga banget. Kalau mau, kita coba Simulasi Goethe bareng-bareng, pelan-pelan aja." :
+         s>=7 ? "Tinggal sedikit lagi, sayang. Yang tadi belum nempel kita ulang sebentar di kartu per bab, terus main ronde baru. Kamu sudah dekat banget." :
+         "Dan itu nggak apa-apa sama sekali. Solusinya pelan-pelan aja: balik ke kartu per bab sebentar, baca keras-keras, terus coba ronde baru. Aku temenin, nggak usah minder.");
+    }
+  });
+  $("btnQuizAgain").addEventListener("click", startQuiz);
+
+  /* ================= TULIS ================= */
+  var write = { started:false, queue:[], i:0, score:0, done:false, revealed:false, streak:0, praiseIdx:0, comfortIdx:0 };
+  function writePool(){
+    var pool = KOSAKATA.map(function(c){ return {de:c.de,id:c.id,baca:c.baca}; });
+    KALIMAT.forEach(function(c){
+      if(c.de.split(" ").length <= 4) pool.push({de:c.de,id:c.id,baca:c.baca});
+    });
+    return pool;
+  }
+  function normalize(s){
+    return s.toLowerCase()
+      .replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")
+      .replace(/[.!?,;:'"“”()]/g,"").replace(/\//g," ")
+      .replace(/\s-[a-z]*(?=\s|$)/g,"").replace(/\s+/g," ").trim();
+  }
+  /* Jawaban Tulis yang diterima: bentuk dasar kartunya saja.
+     Notasi jamak (", -e" / ", Mütter") dan keterangan dalam kurung bukan
+     bagian dari kata, artikel boleh ada/boleh tidak, dan untuk kartu
+     bergaris miring ("groß / klein") salah satu katanya sudah benar. */
+  function answerVariants(de){
+    var cleaned = String(de)
+      .replace(/\([^)]*\)/g," ")
+      .replace(/,\s*-[a-zäöüß]*(?=[\s\/]|$)/gi," ")
+      .replace(/,\s*[A-ZÄÖÜ][a-zäöüß]+(?=\s*\/|$)/g," ");
+    var parts = [cleaned].concat(cleaned.split("/"));
+    var out = {};
+    parts.forEach(function(part){
+      var v = normalize(part);
+      if(!v) return;
+      out[v] = true;
+      out[v.replace(/^(der|die|das) /,"")] = true;
+    });
+    return out;
+  }
+  function startWrite(){
+    write.started = true;
+    write.queue = shuffleArr(writePool()).slice(0, ROUND);
+    write.i = 0; write.score = 0; write.streak = 0;
+    write.praiseIdx = Math.floor(Math.random() * ROMANTIC_PRAISE.length);
+    write.comfortIdx = Math.floor(Math.random() * ROMANTIC_COMFORT.length);
+    $("writeBody").hidden = false; $("writeDone").hidden = true;
+    renderWrite();
+  }
+  function renderWrite(){
+    var q = write.queue[write.i];
+    write.done = false; write.revealed = false;
+    $("writeCounter").innerHTML = "Soal " + (write.i+1) + " <span>dari " + write.queue.length + "</span>";
+    $("writeScore").textContent = write.score;
+    $("writeBar").style.width = (write.i/write.queue.length*100) + "%";
+    $("writeQuestion").textContent = "“" + q.id + "”";
+    $("writeInput").value = ""; $("writeInput").disabled = false;
+    $("btnWriteCheck").disabled = false;
+    $("btnWriteReveal").hidden = false;
+    $("btnWriteNext").hidden = true;
+    $("writeFeedback").className = "feedback"; $("writeFeedback").innerHTML = "";
+    $("writeInput").focus();
+  }
+  function writeFeedback(ok, q, revealed){
+    var fb = $("writeFeedback");
+    /* Benar, salah, maupun ngintip: sama persis dengan Kuis, romantis semua */
+    if(ok){
+      fillRomanticFeedback(fb, romanticPraiseFor(write.streak, write), q, true);
+    } else if(revealed){
+      fillRomanticFeedback(fb, {head:"Ngintip dulu nggak apa-apa, Schatz ♥",
+        note:"Ngintip juga bagian dari belajar, sayang. Nggak usah minder, ya."}, q, false,
+        "baca keras-keras “" + q.baca + "” sekali, lalu eja “" + q.de + "” pelan-pelan dalam hati. Habis itu lanjut aja, nanti dia nempel sendiri.");
+    } else {
+      fillRomanticFeedback(fb, romanticComfortFor(write), q, false,
+        "baca keras-keras “" + q.baca + "” sekali, lalu eja “" + q.de + "” pelan-pelan dalam hati. Habis itu lanjut aja, sayang — nggak perlu diulang sampai capek, nanti dia nempel sendiri.");
+    }
+  }
+  function finishWriteQuestion(correct){
+    write.done = true;
+    $("writeInput").disabled = true;
+    $("btnWriteCheck").disabled = true;
+    $("btnWriteReveal").hidden = true;
+    $("writeBar").style.width = ((write.i+1)/write.queue.length*100) + "%";
+    var next = $("btnWriteNext");
+    next.hidden = false;
+    next.textContent = write.i === write.queue.length-1
+      ? "Lihat hasilnya, Schatz ♥"
+      : (correct ? "Lanjut yuk, Schatz →" : "Tetap lanjut yuk, Schatz →");
+    next.focus();
+  }
+  $("writeForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(write.done) return;
+    var q = write.queue[write.i];
+    var guess = normalize($("writeInput").value);
+    if(!guess){ $("writeInput").focus(); return; }
+    var ok = !!answerVariants(q.de)[guess];
+    if(ok && !write.revealed){ write.score++; write.streak++; }
+    else if(!ok){ write.streak = 0; }
+    $("writeScore").textContent = write.score;
+    writeFeedback(ok, q, false);
+    finishWriteQuestion(ok);
+  });
+  $("btnWriteReveal").addEventListener("click", function(){
+    if(write.done) return;
+    write.revealed = true;
+    write.streak = 0;
+    writeFeedback(false, write.queue[write.i], true);
+    finishWriteQuestion(false);
+  });
+  $("btnWriteNext").addEventListener("click", function(){
+    if(write.i < write.queue.length-1){ write.i++; renderWrite(); }
+    else{
+      $("writeBody").hidden = true; $("writeDone").hidden = false;
+      $("writeBar").style.width = "100%";
+      var s = write.score, n = write.queue.length;
+      $("writeDoneTitle").textContent = s===n ? "Sempurna, Schatz! ♥" : (s>=7 ? "Bagus banget, Liebling! 💙" : "Tetap bangga sama kamu, Schatz ♥");
+      $("writeDoneText").textContent = "Kamu menulis benar " + s + " dari " + n + " tanpa ngintip, Schatz. Skor terbaikmu " + recordBest("tulis", s) + " dari " + n + " (tersimpan di HP ini). " +
+        (s===n ? "Ejaannya rapi banget, bangga. Kalau mau, kita lanjut ke Simulasi Goethe bareng-bareng, pelan-pelan aja." :
+         s>=7 ? "Tinggal poles sedikit lagi, sayang: ulang kosakata yang tadi belum nempel, baca keras-keras sekali, terus ronde baru. Kamu sudah bisa banget." :
+         "Menulis memang yang paling susah, jadi nggak usah minder ya. Solusinya: latihan kartu Kosakata sebentar, baca keras-keras, lalu balik ke sini. Pelan-pelan aja, aku temenin sampai bisa.");
+    }
+  });
+  $("btnWriteAgain").addEventListener("click", startWrite);
+
+  /* ================= KUIS ARTIKEL: der · die · das ================= */
+  var artikelQuiz = { started:false, queue:[], i:0, score:0, answered:false, streak:0, praiseIdx:0, comfortIdx:0 };
+  var ARTIKEL_META = {
+    der:{kind:"maskulin", color:"biru"},
+    die:{kind:"feminin", color:"pink"},
+    das:{kind:"netral", color:"emas"}
+  };
+  /* Soal diambil dari kata benda di kartu Kosakata, jadi yang dilatih
+     persis artikel yang sudah dilihat di kartu. Kartu pasangan
+     (der Lehrer / die Lehrerin) dipecah jadi dua soal. Bentuk yang
+     hanya jamak (die Eltern, die Kopfschmerzen) dilewati biar nggak
+     bikin bingung soal jenis katanya. */
+  function artikelPool(){
+    var pool = [];
+    KOSAKATA.forEach(function(c){
+      var deParts = c.de.split(" / ");
+      var idParts = c.id.split(" / ");
+      var bacaParts = c.baca.split(" / ");
+      deParts.forEach(function(part, i){
+        var m = part.match(/^(der|die|das)\s+([A-ZÄÖÜ][^,\s]*)/);
+        if(!m) return;
+        if(m[2]==="Eltern" || m[2]==="Kopfschmerzen") return;
+        var meaning = idParts.length===deParts.length ? idParts[i] : c.id;
+        /* Kartu pasangan menulis arti keduanya cuma "perempuan" */
+        if(m[2]==="Lehrerin") meaning = "guru perempuan";
+        if(m[2]==="Ärztin") meaning = "dokter perempuan";
+        pool.push({
+          artikel:m[1], noun:m[2], de:m[1] + " " + m[2], bab:c.bab,
+          id: meaning,
+          baca: bacaParts.length===deParts.length ? bacaParts[i] : c.baca
+        });
+      });
+    });
+    return pool;
+  }
+  /* 10 soal seimbang: der, die, das masing-masing 3-4 soal, dan nggak
+     ada artikel yang sama muncul 3 kali beruntun. */
+  function artikelQueue(){
+    var byArtikel = {der:[], die:[], das:[]};
+    artikelPool().forEach(function(q){ byArtikel[q.artikel].push(q); });
+    var order = shuffleArr(["der","die","das"]);
+    var queue = [];
+    order.forEach(function(art, i){
+      queue = queue.concat(shuffleArr(byArtikel[art]).slice(0, i===0 ? 4 : 3));
+    });
+    var tries = 0, run = 0, maxRun = 0;
+    do{
+      queue = shuffleArr(queue);
+      run = 0; maxRun = 0;
+      for(var i=0;i<queue.length;i++){
+        run = (i>0 && queue[i].artikel===queue[i-1].artikel) ? run+1 : 1;
+        if(run>maxRun) maxRun = run;
+      }
+      tries++;
+    }while(maxRun>2 && tries<30);
+    return queue.slice(0, ROUND);
+  }
+  /* Penjelasan polanya, cuma pola yang memang bisa dipegang untuk kata
+     itu. Kalau nggak ada pola jelas, solusinya trik warna paketnya. */
+  function artikelHint(q){
+    var noun = q.noun;
+    if(q.artikel==="die"){
+      var suffix = noun.match(/(ung|heit|keit|schaft|ion)$/);
+      if(suffix) return "akhiran -" + suffix[1] + " selalu pakai die, jadi “" + q.de + "” itu paket pink.";
+      if(/in$/.test(noun)) return "akhiran -in untuk orang perempuan selalu pakai die, jadi “" + q.de + "” itu paket pink.";
+      if(["Frau","Mutter","Schwester"].indexOf(noun) >= 0)
+        return "orang perempuan pakai die, jadi “" + q.de + "” itu paket pink.";
+      if(/e$/.test(noun)) return "banyak kata berakhiran -e pakai die, dan “" + q.de + "” salah satunya — paket pink, ya.";
+    }
+    if(q.artikel==="das"){
+      if(/(chen|lein)$/.test(noun)) return "akhiran -chen/-lein selalu pakai das, jadi “" + q.de + "” itu paket emas.";
+      if(/o$/.test(noun)) return "banyak kata berakhiran -o pakai das, dan “" + q.de + "” salah satunya — paket emas, ya.";
+      if(noun==="Kind") return "anak pakai das, jadi “" + q.de + "” itu paket emas.";
+    }
+    if(q.artikel==="der"){
+      if(["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag","Sommer","Winter"].indexOf(noun) >= 0)
+        return "hari dan musim pakai der, jadi “" + q.de + "” itu paket biru.";
+      if(["Mann","Vater","Bruder","Freund","Chef","Kollege","Kunde","Lehrer","Student","Arzt"].indexOf(noun) >= 0)
+        return "orang laki-laki pakai der, jadi “" + q.de + "” itu paket biru.";
+    }
+    return "yang ini nggak ada pola jelasnya, sayang, jadi hafalkan paket " +
+      ARTIKEL_META[q.artikel].color + "nya sekalian: “" + q.de + "”, bukan “" + noun + "” saja.";
+  }
+  function appendArtikelHint(fb, q, correct){
+    var sol = document.createElement("span");
+    sol.className = "love-solution";
+    var label = document.createElement("span");
+    label.className = "solution-label";
+    label.textContent = correct ? "Ingat ya, Schatz: " : "Solusinya, Schatz: ";
+    sol.appendChild(label);
+    sol.appendChild(document.createTextNode(artikelHint(q) +
+      (correct ? "" : " Baca keras-keras “" + q.de + "” sekali ya, biar paketnya nempel.")));
+    fb.appendChild(sol);
+  }
+  function startArtikelQuiz(){
+    artikelQuiz.started = true;
+    artikelQuiz.queue = artikelQueue();
+    artikelQuiz.i = 0; artikelQuiz.score = 0; artikelQuiz.streak = 0;
+    artikelQuiz.praiseIdx = Math.floor(Math.random() * ROMANTIC_PRAISE.length);
+    artikelQuiz.comfortIdx = Math.floor(Math.random() * ROMANTIC_COMFORT.length);
+    $("artikelBody").hidden = false; $("artikelDone").hidden = true;
+    renderArtikelQuiz();
+  }
+  function renderArtikelQuiz(){
+    var q = artikelQuiz.queue[artikelQuiz.i];
+    artikelQuiz.answered = false;
+    $("artikelCounter").innerHTML = "Soal " + (artikelQuiz.i+1) + " <span>dari " + artikelQuiz.queue.length + "</span>";
+    $("artikelScore").textContent = artikelQuiz.score;
+    $("artikelBar").style.width = (artikelQuiz.i/artikelQuiz.queue.length*100) + "%";
+    var question = $("artikelQuestion");
+    question.innerHTML = "";
+    var blank = document.createElement("span");
+    blank.className = "art-blank";
+    blank.id = "artikelBlank";
+    blank.textContent = "___";
+    question.appendChild(blank);
+    question.appendChild(document.createTextNode(" " + q.noun));
+    $("artikelMeaning").textContent = "Artinya “" + q.id + "” — " + (BAB[q.bab] || "");
+    $("artikelFeedback").className = "feedback"; $("artikelFeedback").innerHTML = "";
+    $("btnArtikelNext").hidden = true;
+    var box = $("artikelOptions"); box.innerHTML = "";
+    /* Urutannya selalu der · die · das biar warnanya nempel di posisi yang sama */
+    ["der","die","das"].forEach(function(art){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "option artikel-option " + art;
+      b.setAttribute("data-artikel", art);
+      b.setAttribute("aria-label", "Pilih " + art + ", " + ARTIKEL_META[art].kind + " " + ARTIKEL_META[art].color);
+      var word = document.createElement("span");
+      word.className = "art-word";
+      word.textContent = art;
+      var small = document.createElement("small");
+      small.textContent = ARTIKEL_META[art].kind + " · " + ARTIKEL_META[art].color;
+      b.appendChild(word);
+      b.appendChild(small);
+      b.addEventListener("click", function(){ answerArtikelQuiz(b, art, q); });
+      box.appendChild(b);
+    });
+  }
+  function answerArtikelQuiz(btn, art, q){
+    if(artikelQuiz.answered) return;
+    artikelQuiz.answered = true;
+    var correct = art === q.artikel;
+    if(correct){ artikelQuiz.score++; artikelQuiz.streak++; } else { artikelQuiz.streak = 0; }
+    $("artikelScore").textContent = artikelQuiz.score;
+    $("artikelBar").style.width = ((artikelQuiz.i+1)/artikelQuiz.queue.length*100) + "%";
+    var blank = $("artikelBlank");
+    if(blank){
+      blank.textContent = q.artikel;
+      blank.className = "art-blank filled " + q.artikel;
+    }
+    Array.prototype.forEach.call($("artikelOptions").children, function(b){
+      b.disabled = true;
+      if(b.getAttribute("data-artikel") === q.artikel){
+        b.classList.add("correct");
+        b.classList.add("romantic");
+      }
+      else if(b===btn){ b.classList.add("wrong"); b.classList.add("romantic-wrong"); }
+      else b.classList.add("dim");
+    });
+    var fb = $("artikelFeedback");
+    if(correct){
+      fillRomanticFeedback(fb, romanticPraiseFor(artikelQuiz.streak, artikelQuiz), q, true);
+    } else {
+      fillRomanticFeedback(fb, romanticComfortFor(artikelQuiz), q, false);
+    }
+    appendArtikelHint(fb, q, correct);
+    var next = $("btnArtikelNext");
+    next.hidden = false;
+    next.textContent = artikelQuiz.i === artikelQuiz.queue.length-1
+      ? "Lihat hasilnya, Schatz ♥"
+      : (correct ? "Lanjut yuk, Schatz →" : "Tetap lanjut yuk, Schatz →");
+    next.focus();
+  }
+  $("btnArtikelNext").addEventListener("click", function(){
+    if(artikelQuiz.i < artikelQuiz.queue.length-1){ artikelQuiz.i++; renderArtikelQuiz(); }
+    else{
+      $("artikelBody").hidden = true; $("artikelDone").hidden = false;
+      $("artikelBar").style.width = "100%";
+      var s = artikelQuiz.score, n = artikelQuiz.queue.length;
+      $("artikelDoneTitle").textContent = s===n ? "Sempurna, Schatz! ♥" : (s>=7 ? "Bagus banget, Liebling! 💙" : "Tetap bangga sama kamu, Schatz ♥");
+      $("artikelDoneText").textContent = "Skor artikel kamu " + s + " dari " + n + ", Schatz. Skor terbaikmu " + recordBest("artikel", s) + " dari " + n + " (tersimpan di HP ini). " +
+        (s===n ? "der, die, das-nya nempel semua, bangga banget. Paket warnanya sudah jadi milikmu." :
+         s>=7 ? "Tinggal sedikit lagi, sayang. Yang tadi ketuker, ingat warna paketnya aja — biru, pink, atau emas — terus main ronde baru. Kamu sudah dekat banget." :
+         "Dan itu nggak apa-apa sama sekali, der/die/das memang yang paling sering ketuker. Solusinya pelan-pelan aja: baca panduan der · die · das sebentar, ingat warna paketnya, terus coba ronde baru. Aku temenin, nggak usah minder.");
+    }
+  });
+  $("btnArtikelAgain").addEventListener("click", startArtikelQuiz);
+  $("btnArtikelGuideFromQuiz").addEventListener("click", openArtikelGuide);
+  $("btnArtikelGuideFromDone").addEventListener("click", openArtikelGuide);
+  $("btnArtikelQuizFromGuide").addEventListener("click", function(){
+    document.querySelector('.tab[data-mode="artikel"]').click();
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("panel-artikel").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+  });
+
+  /* ================= SIMULASI: LOGIKA ================= */
+  var MODULES = [
+    {key:"hoeren",name:"Hören",idName:"Mendengar",mins:20,desc:"15 soal, 3 bagian: dialog pendek, pengumuman, pesan telepon. Tiap audio boleh diputar 2 kali, seperti ujian asli."},
+    {key:"lesen",name:"Lesen",idName:"Membaca",mins:25,desc:"15 soal, 3 bagian: pesan singkat, iklan, papan tanda. Baca pelan-pelan, cari kata kuncinya."},
+    {key:"schreiben",name:"Schreiben",idName:"Menulis",mins:20,desc:"2 bagian: isi formulir pendaftaran + tulis pesan singkat sekitar 30 kata."},
+    {key:"sprechen",name:"Sprechen",idName:"Berbicara",mins:15,desc:"3 bagian: perkenalan diri, tanya-jawab dari kartu kata, dan meminta tolong dengan sopan. Ucapkan keras-keras ya."}
+  ];
+  var simScores = { hoeren:null, lesen:null, schreiben:null, sprechen:null };
+  if(window.__savedSimScores){
+    Object.keys(simScores).forEach(function(k){
+      if(typeof window.__savedSimScores[k] === "number") simScores[k] = window.__savedSimScores[k];
+    });
+  }
+  var sim = { key:null, step:0, steps:[], answers:[], plays:{}, checks:{}, timerId:null, secondsLeft:0 };
+
+  function moduleByKey(k){
+    for(var i=0;i<MODULES.length;i++) if(MODULES[i].key===k) return MODULES[i];
+    return null;
+  }
+  function fmtTime(s){
+    var m = Math.floor(s/60), r = s%60;
+    return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;
+  }
+  function startTimer(mins){
+    stopTimer();
+    sim.secondsLeft = mins*60;
+    updateTimer();
+    sim.timerId = setInterval(function(){
+      if(sim.secondsLeft > 0){ sim.secondsLeft--; updateTimer(); }
+      else stopTimer();
+    }, 1000);
+  }
+  function stopTimer(){ if(sim.timerId){ clearInterval(sim.timerId); sim.timerId = null; } }
+  function updateTimer(){
+    var t = $("simTimer");
+    t.textContent = sim.secondsLeft>0 ? fmtTime(sim.secondsLeft) : "Waktu habis";
+    t.className = "timer" + (sim.secondsLeft<=60 ? " low" : "");
+  }
+
+  function renderSimHome(){
+    stopTimer();
+    stopSpeaking();
+    destroyRecordersIn($("simBody"));
+    $("simHome").hidden = false;
+    $("simRunner").hidden = true;
+    var grid = $("moduleGrid");
+    grid.innerHTML = "";
+    MODULES.forEach(function(m, i){
+      var card = document.createElement("button");
+      card.type = "button"; card.className = "module-card";
+      var h = document.createElement("h3");
+      h.innerHTML = "";
+      var dn = document.createElement("span"); dn.className = "de-name"; dn.textContent = (i+1)+". "+m.name;
+      h.appendChild(dn);
+      h.appendChild(document.createTextNode(" · "+m.idName));
+      var p = document.createElement("p"); p.textContent = m.desc;
+      var meta = document.createElement("div"); meta.className = "module-meta";
+      var pill1 = document.createElement("span"); pill1.className = "pill"; pill1.textContent = m.mins+" menit";
+      var pill2 = document.createElement("span"); pill2.className = "pill accent"; pill2.textContent = "Nilai maks 25";
+      meta.appendChild(pill1); meta.appendChild(pill2);
+      if(simScores[m.key] !== null){
+        var pill3 = document.createElement("span"); pill3.className = "pill done";
+        pill3.textContent = "✓ Selesai · "+simScores[m.key]+" / 25 — ketuk untuk ulang";
+        meta.appendChild(pill3);
+      }
+      card.appendChild(h); card.appendChild(p); card.appendChild(meta);
+      card.addEventListener("click", function(){ startModule(m.key); });
+      grid.appendChild(card);
+    });
+    renderSimResult();
+  }
+
+  function renderSimResult(){
+    var box = $("simResultBox");
+    box.innerHTML = "";
+    var doneCount = MODULES.filter(function(m){ return simScores[m.key]!==null; }).length;
+    if(!doneCount) return;
+    var table = document.createElement("table"); table.className = "result-table";
+    var total = 0;
+    MODULES.forEach(function(m){
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.textContent = m.name+" ("+m.idName+")";
+      var td2 = document.createElement("td");
+      td2.textContent = simScores[m.key]===null ? "belum dikerjakan" : simScores[m.key]+" / 25";
+      if(simScores[m.key]!==null) total += simScores[m.key];
+      tr.appendChild(td1); tr.appendChild(td2); table.appendChild(tr);
+    });
+    if(doneCount === 4){
+      var trT = document.createElement("tr"); trT.className = "total";
+      var tdT1 = document.createElement("td"); tdT1.textContent = "Total nilai";
+      var tdT2 = document.createElement("td"); tdT2.textContent = total+" / 100";
+      trT.appendChild(tdT1); trT.appendChild(tdT2); table.appendChild(trT);
+    }
+    box.appendChild(table);
+    if(doneCount === 4){
+      var pass = total >= 60;
+      var v = document.createElement("div");
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var b = document.createElement("b");
+      b.textContent = pass ? "Bestanden! Kamu lulus simulasi A1 🎉" : "Belum lulus — tapi sudah dekat.";
+      var p = document.createElement("p"); p.style.margin = "0";
+      p.textContent = pass
+        ? "Nilai "+total+" dari 100, di atas batas lulus 60. Pertahankan dengan mengulang modul yang nilainya paling kecil, lalu coba simulasi lagi minggu depan biar makin mantap."
+        : "Nilai "+total+" dari 100, batas lulusnya 60. Lihat modul mana yang paling kecil, balik ke bab kartunya, lalu ulang modul itu saja dulu. Pelan-pelan, pasti bisa.";
+      v.appendChild(b); v.appendChild(p);
+      box.appendChild(v);
+    } else {
+      var hint = document.createElement("p"); hint.className = "hint-line";
+      hint.textContent = "Selesaikan keempat modul untuk melihat total nilai dan status lulusmu (batas lulus 60 dari 100).";
+      box.appendChild(hint);
+    }
+  }
+
+  $("btnSimReset").addEventListener("click", function(){
+    MODULES.forEach(function(m){ simScores[m.key] = null; });
+    saveProgress();
+    renderSimHome();
+  });
+  $("btnSimQuit").addEventListener("click", renderSimHome);
+
+  function startModule(key){
+    var m = moduleByKey(key);
+    sim.key = key; sim.step = 0; sim.answers = []; sim.plays = {}; sim.checks = {};
+    sim.formValues = {}; sim.msgValue = "";
+    if(key==="hoeren") sim.steps = SIM_HOEREN.map(function(q,i){ return {type:"mcq", q:q, idx:i}; });
+    if(key==="lesen") sim.steps = SIM_LESEN.map(function(q,i){ return {type:"mcq", q:q, idx:i}; });
+    if(key==="schreiben") sim.steps = [{type:"form"},{type:"msg"}];
+    if(key==="sprechen"){
+      sim.steps = [];
+      SIM_SPRECHEN.teil1.forEach(function(t,i){ sim.steps.push({type:"speak1", item:t, idx:i}); });
+      shuffleArr(SIM_SPRECHEN.teil2).slice(0,4).forEach(function(t){ sim.steps.push({type:"speak2", item:t, idx:SIM_SPRECHEN.teil2.indexOf(t)}); });
+      shuffleArr(SIM_SPRECHEN.teil3).slice(0,4).forEach(function(t){ sim.steps.push({type:"speak3", item:t, idx:SIM_SPRECHEN.teil3.indexOf(t)}); });
+      sim.steps.push({type:"speakCheck"});
+    }
+    $("simHome").hidden = true;
+    $("simRunner").hidden = false;
+    $("simTitle").textContent = m.name+" · "+m.idName;
+    startTimer(m.mins);
+    renderSimStep();
+    $("simRunner").scrollIntoView({block:"start"});
+  }
+
+  function simProgress(){
+    $("simBar").style.width = (sim.step/sim.steps.length*100) + "%";
+  }
+  function setNext(label, enabled, handler){
+    var btn = $("btnSimNext");
+    btn.hidden = false;
+    btn.textContent = label;
+    btn.disabled = !enabled;
+    btn.onclick = handler;
+  }
+  function labelEl(text){
+    var p = document.createElement("p"); p.className = "q-label"; p.textContent = text; return p;
+  }
+  function textEl(text, cls){
+    var p = document.createElement("p"); p.className = cls || ""; p.textContent = text; return p;
+  }
+
+  function renderSimStep(){
+    simProgress();
+    stopSpeaking();
+    showAudioStatus("");
+    var body = $("simBody");
+    destroyRecordersIn(body);
+    body.innerHTML = "";
+    var step = sim.steps[sim.step];
+    var isLast = sim.step === sim.steps.length-1;
+    if(step.type==="mcq") renderMcq(body, step, isLast);
+    else if(step.type==="form") renderForm(body);
+    else if(step.type==="msg") renderMsg(body);
+    else if(step.type==="speak1") renderSpeak1(body, step, isLast);
+    else if(step.type==="speak2") renderSpeak2(body, step, isLast);
+    else if(step.type==="speak3") renderSpeak3(body, step, isLast);
+    else if(step.type==="speakCheck") renderSpeakCheck(body);
+  }
+  function advance(){
+    if(sim.step < sim.steps.length-1){ sim.step++; renderSimStep(); }
+    else finishModule();
+  }
+
+  function renderMcq(body, step, isLast){
+    var q = step.q;
+    body.appendChild(labelEl(q.teil+" — Soal "+(sim.step+1)+" dari "+sim.steps.length));
+    if(sim.key==="hoeren"){
+      var row = document.createElement("div"); row.className = "audio-row";
+      var plays = sim.plays[step.idx] || 0;
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "nav-btn accent";
+      btn.textContent = plays===0 ? "▶ Putar audio" : "▶ Putar lagi ("+plays+"/2)";
+      btn.disabled = plays >= 2;
+      btn.addEventListener("click", function(){
+        sim.plays[step.idx] = (sim.plays[step.idx]||0) + 1;
+        var n = sim.plays[step.idx];
+        btn.textContent = n >= 2 ? "Audio sudah diputar 2 kali" : "▶ Putar lagi ("+n+"/2)";
+        btn.disabled = n >= 2;
+        var hn = String(step.idx + 1); if(hn.length < 2) hn = "0" + hn;
+        playVoice("assets/audio/hoeren-" + hn + ".mp3", null, function(){
+          sim.plays[step.idx] = Math.max(0, (sim.plays[step.idx] || 1) - 1);
+          var m = sim.plays[step.idx];
+          btn.disabled = false;
+          btn.textContent = m === 0 ? "▶ Putar audio" : "▶ Putar lagi (" + m + "/2)";
+        });
+      });
+      var hint = document.createElement("span"); hint.className = "hint-line"; hint.style.margin = "0";
+      hint.textContent = "Dengarkan baik-baik. Di ujian asli audio diputar 2 kali.";
+      row.appendChild(btn); row.appendChild(hint);
+      body.appendChild(row);
+    } else {
+      var t = document.createElement("div"); t.className = "sim-text"; t.textContent = q.text;
+      body.appendChild(t);
+    }
+    body.appendChild(textEl(q.q, "q-text sans"));
+    var box = document.createElement("div"); box.className = "options single-col";
+    var letters = ["a","b","c"];
+    q.opts.forEach(function(opt, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "option";
+      if(sim.answers[step.idx] === i) b.classList.add("correct");
+      var s = document.createElement("span"); s.className = "letter"; s.textContent = letters[i];
+      b.appendChild(s);
+      b.appendChild(document.createTextNode(opt));
+      b.addEventListener("click", function(){
+        sim.answers[step.idx] = i;
+        Array.prototype.forEach.call(box.children, function(x){ x.classList.remove("correct"); });
+        b.classList.add("correct");
+        setNext(isLast ? "Selesai — lihat nilai →" : "Soal berikutnya →", true, advance);
+      });
+      box.appendChild(b);
+    });
+    body.appendChild(box);
+    setNext(isLast ? "Selesai — lihat nilai →" : "Soal berikutnya →",
+      sim.answers[step.idx] !== undefined, advance);
+  }
+  function renderForm(body){
+    body.appendChild(labelEl("Schreiben "+SIM_SCHREIBEN.formTitle));
+    body.appendChild(textEl(SIM_SCHREIBEN.formIntro, "sub"));
+    var grid = document.createElement("div"); grid.className = "form-grid";
+    SIM_SCHREIBEN.fields.forEach(function(f, i){
+      var wrap = document.createElement("div"); wrap.className = "field";
+      var lab = document.createElement("label");
+      lab.textContent = f.label+" ";
+      var small = document.createElement("small"); small.textContent = "("+f.hint+")";
+      lab.appendChild(small);
+      var input = document.createElement("input");
+      input.type = "text"; input.autocomplete = "off"; input.spellcheck = false;
+      input.value = sim.formValues[i] || "";
+      input.setAttribute("aria-label", f.label);
+      input.addEventListener("input", function(){ sim.formValues[i] = input.value; });
+      wrap.appendChild(lab); wrap.appendChild(input);
+      grid.appendChild(wrap);
+    });
+    body.appendChild(grid);
+    body.appendChild(textEl("Di ujian asli, formulir dinilai dari kelengkapan dan ketepatan datanya. Ejaan nama dan tanggal harus persis.", "hint-line"));
+    setNext("Lanjut ke Teil 2 →", true, advance);
+  }
+
+  function renderMsg(body){
+    body.appendChild(labelEl("Schreiben "+SIM_SCHREIBEN.msgTitle));
+    body.appendChild(textEl(SIM_SCHREIBEN.msgIntro, "sub"));
+    var ul = document.createElement("div"); ul.className = "sim-text";
+    ul.textContent = SIM_SCHREIBEN.points.map(function(p,i){ return (i+1)+". "+p; }).join("\n");
+    body.appendChild(ul);
+    var field = document.createElement("div"); field.className = "field";
+    var lab = document.createElement("label"); lab.textContent = "Pesanmu untuk Sarah (bahasa Jerman)";
+    var ta = document.createElement("textarea");
+    ta.value = sim.msgValue || "";
+    ta.placeholder = "Liebe Sarah, …";
+    ta.setAttribute("aria-label", "Pesan untuk Sarah");
+    var wc = document.createElement("p"); wc.className = "word-count";
+    function upd(){
+      sim.msgValue = ta.value;
+      var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      wc.textContent = n+" kata (target sekitar 30 kata)";
+    }
+    ta.addEventListener("input", upd);
+    field.appendChild(lab); field.appendChild(ta);
+    body.appendChild(field); body.appendChild(wc); upd();
+    var revealBtn = document.createElement("button");
+    revealBtn.type = "button"; revealBtn.className = "chip-btn";
+    revealBtn.textContent = "Sudah menulis? Lihat contoh jawaban + nilai sendiri";
+    var revealBox = document.createElement("div");
+    revealBtn.addEventListener("click", function(){
+      revealBtn.hidden = true;
+      var fb = document.createElement("div");
+      fb.className = "feedback show info";
+      var b = document.createElement("b"); b.textContent = "Contoh jawaban (bandingkan dengan tulisanmu):";
+      var p = document.createElement("p"); p.textContent = SIM_SCHREIBEN.model;
+      fb.appendChild(b); fb.appendChild(p);
+      revealBox.appendChild(fb);
+      revealBox.appendChild(labelEl("Nilai sendiri dengan jujur — ketuk yang sudah terpenuhi"));
+      revealBox.appendChild(checkList(SIM_SCHREIBEN.checks, "msg"));
+      setNext("Selesai — lihat nilai Schreiben →", true, advance);
+    });
+    var row = document.createElement("div"); row.className = "audio-row"; row.style.marginTop = "16px";
+    row.appendChild(revealBtn);
+    body.appendChild(row); body.appendChild(revealBox);
+    setNext("Lihat contoh dulu untuk menilai →", false, advance);
+  }
+
+  function checkList(items, prefix){
+    var list = document.createElement("div"); list.className = "check-list";
+    items.forEach(function(text, i){
+      var key = prefix+"-"+i;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "check-item";
+      b.setAttribute("aria-pressed", sim.checks[key] ? "true" : "false");
+      var box = document.createElement("span"); box.className = "box"; box.textContent = "✓";
+      var span = document.createElement("span"); span.textContent = text;
+      b.appendChild(box); b.appendChild(span);
+      b.addEventListener("click", function(){
+        sim.checks[key] = !sim.checks[key];
+        b.setAttribute("aria-pressed", sim.checks[key] ? "true" : "false");
+      });
+      list.appendChild(b);
+    });
+    return list;
+  }
+  function countChecks(prefix, total){
+    var n = 0;
+    for(var i=0;i<total;i++) if(sim.checks[prefix+"-"+i]) n++;
+    return n;
+  }
+
+  function modelReveal(body, modelText, listenSrc){
+    var row = document.createElement("div"); row.className = "audio-row";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "chip-btn";
+    btn.textContent = "Sudah bicara? Lihat contoh jawaban";
+    var box = document.createElement("div");
+    btn.addEventListener("click", function(){
+      btn.hidden = true;
+      var fb = document.createElement("div");
+      fb.className = "feedback show info";
+      var b = document.createElement("b"); b.textContent = "Contoh jawaban:";
+      var p = document.createElement("p"); p.textContent = modelText;
+      fb.appendChild(b); fb.appendChild(p);
+      box.appendChild(fb);
+      if(listenSrc){
+        var lb = document.createElement("button");
+        lb.type = "button"; lb.className = "chip-btn"; lb.style.marginTop = "12px";
+        lb.textContent = "▶ Dengarkan contohnya";
+        lb.addEventListener("click", function(){ playVoice(listenSrc, lb); });
+        box.appendChild(lb);
+      }
+    });
+    row.appendChild(btn);
+    body.appendChild(row); body.appendChild(box);
+  }
+
+  function speakRecorder(body, filename){
+    var wrap = document.createElement("div"); wrap.className = "vn-inline";
+    var h = document.createElement("h3"); h.textContent = "Rekam VN jawabanmu";
+    var sub = document.createElement("p"); sub.className = "sub";
+    sub.textContent = "Rekam dulu jawabanmu seperti VN, putar ulang untuk dengar sendiri, baru buka contoh jawabannya di bawah. VN-nya juga bisa diunduh / dibagikan ke teman atau guru untuk dikoreksi.";
+    wrap.appendChild(h); wrap.appendChild(sub);
+    wrap.appendChild(createRecorder({filename: filename}));
+    body.appendChild(wrap);
+  }
+  function renderSpeak1(body, step, isLast){
+    body.appendChild(labelEl("Sprechen Teil 1 · Perkenalan diri — "+(step.idx+1)+" dari 3"));
+    body.appendChild(textEl(step.item.prompt, "q-text sans"));
+    body.appendChild(textEl(step.item.id+" Ucapkan keras-keras seolah penguji di depanmu, jangan dibaca dari contoh dulu.", "sub"));
+    speakRecorder(body, "vn-sprechen-teil1-" + (step.idx+1));
+    modelReveal(body, step.item.model, step.idx===0 ? "assets/audio/sprechen-t1-1.mp3" : null);
+    setNext(isLast ? "Selesai →" : "Berikutnya →", true, advance);
+  }
+  function renderSpeak2(body, step, isLast){
+    body.appendChild(labelEl("Sprechen Teil 2 · Tanya-jawab dari kartu kata"));
+    var card = document.createElement("div"); card.className = "speak-card";
+    var th = document.createElement("p"); th.className = "thema"; th.textContent = "Thema: "+step.item.thema;
+    var w = document.createElement("p"); w.className = "word"; w.textContent = step.item.word;
+    var wid = document.createElement("p"); wid.className = "word-id"; wid.textContent = step.item.wordId;
+    card.appendChild(th); card.appendChild(w); card.appendChild(wid);
+    body.appendChild(card);
+    body.appendChild(textEl(step.item.id+" Pertama buat pertanyaanmu sendiri dari kata di kartu, ucapkan. Lalu jawab pertanyaan contoh di contoh jawaban.", "sub"));
+    speakRecorder(body, "vn-sprechen-" + slugify(step.item.word));
+    modelReveal(body, "Pertanyaan: "+step.item.ask+"\nJawaban: "+step.item.answer, "assets/audio/sprechen-t2-"+(step.idx+1)+".mp3");
+    setNext(isLast ? "Selesai →" : "Kartu berikutnya →", true, advance);
+  }
+  function renderSpeak3(body, step, isLast){
+    body.appendChild(labelEl("Sprechen Teil 3 · Meminta tolong dengan sopan"));
+    body.appendChild(textEl(step.item.situation, "q-text sans"));
+    body.appendChild(textEl("Ucapkan permintaanmu keras-keras. Pakai Entschuldigung dan bitte biar sopan.", "sub"));
+    speakRecorder(body, "vn-sprechen-teil3");
+    modelReveal(body, "Kamu: "+step.item.model+"\nPasangan: "+step.item.react, "assets/audio/sprechen-t3-"+(step.idx+1)+".mp3");
+    setNext(isLast ? "Selesai →" : "Situasi berikutnya →", true, advance);
+  }
+  function renderSpeakCheck(body){
+    body.appendChild(labelEl("Sprechen · Nilai sendiri"));
+    body.appendChild(textEl("Penguji Goethe menilai: isi lengkap, bisa dipahami, dan berani bicara. Nilai dirimu jujur — ketuk yang sudah terpenuhi.", "sub"));
+    body.appendChild(checkList(SIM_SPRECHEN.checks, "speak"));
+    setNext("Selesai — lihat nilai Sprechen →", true, advance);
+  }
+
+  function finishModule(){
+    stopTimer();
+    stopSpeaking();
+    $("simBar").style.width = "100%";
+    var body = $("simBody");
+    destroyRecordersIn(body);
+    body.innerHTML = "";
+    var m = moduleByKey(sim.key);
+    var score = 0, detail = "";
+    if(sim.key==="hoeren" || sim.key==="lesen"){
+      var qs = sim.key==="hoeren" ? SIM_HOEREN : SIM_LESEN;
+      var correct = 0;
+      qs.forEach(function(q,i){ if(sim.answers[i]===q.a) correct++; });
+      score = Math.round(correct/qs.length*25*10)/10;
+      detail = "Benar "+correct+" dari "+qs.length+" soal.";
+      body.appendChild(labelEl(m.name+" selesai"));
+      var big = textEl(score+" / 25", "q-text");
+      body.appendChild(big);
+      body.appendChild(textEl(detail+" Cek pembahasan tiap soal di bawah, terutama yang salah — di situ pelajarannya.", "sub"));
+      qs.forEach(function(q,i){
+        var ok = sim.answers[i]===q.a;
+        var fb = document.createElement("div");
+        fb.className = "feedback show " + (ok ? "ok" : "no");
+        fb.style.marginTop = "10px";
+        var b = document.createElement("b");
+        b.textContent = (ok ? "✓ " : "✗ ")+"Soal "+(i+1)+": "+q.q;
+        var p = document.createElement("p");
+        p.textContent = "Jawaban benar: "+q.opts[q.a]+". "+q.ex +
+          (sim.key==="hoeren" ? "\nTranskrip audio: “"+q.audio+"”" : "");
+        fb.appendChild(b); fb.appendChild(p);
+        body.appendChild(fb);
+      });
+    } else if(sim.key==="schreiben"){
+      var formOk = 0;
+      SIM_SCHREIBEN.fields.forEach(function(f,i){
+        var v = (sim.formValues[i]||"").toLowerCase();
+        if(v.indexOf(f.expect) !== -1) formOk++;
+      });
+      var msgOk = countChecks("msg", SIM_SCHREIBEN.checks.length);
+      score = Math.round((formOk/SIM_SCHREIBEN.fields.length*10 + msgOk/SIM_SCHREIBEN.checks.length*15)*10)/10;
+      body.appendChild(labelEl("Schreiben selesai"));
+      body.appendChild(textEl(score+" / 25", "q-text"));
+      body.appendChild(textEl("Formulir: "+formOk+" dari "+SIM_SCHREIBEN.fields.length+" kolom tepat (maks 10). Pesan: "+msgOk+" dari "+SIM_SCHREIBEN.checks.length+" kriteria terpenuhi (maks 15).", "sub"));
+      SIM_SCHREIBEN.fields.forEach(function(f,i){
+        var v = (sim.formValues[i]||"").toLowerCase();
+        var ok = v.indexOf(f.expect) !== -1;
+        var fb = document.createElement("div");
+        fb.className = "feedback show " + (ok ? "ok" : "no");
+        fb.style.marginTop = "10px";
+        var b = document.createElement("b");
+        b.textContent = (ok ? "✓ " : "✗ ")+f.label+" ("+f.hint+")";
+        var p = document.createElement("p");
+        p.textContent = "Kamu menulis: “"+(sim.formValues[i]||"— kosong —")+"”";
+        fb.appendChild(b); fb.appendChild(p);
+        body.appendChild(fb);
+      });
+    } else if(sim.key==="sprechen"){
+      var n = countChecks("speak", SIM_SPRECHEN.checks.length);
+      score = Math.round(n/SIM_SPRECHEN.checks.length*25*10)/10;
+      body.appendChild(labelEl("Sprechen selesai"));
+      body.appendChild(textEl(score+" / 25", "q-text"));
+      body.appendChild(textEl(n+" dari "+SIM_SPRECHEN.checks.length+" kriteria terpenuhi. Di ujian asli kamu berpasangan dengan peserta lain dan dinilai dua penguji — kuncinya berani bicara walau sederhana.", "sub"));
+    }
+    simScores[sim.key] = score;
+    saveProgress();
+    var nextModule = null;
+    for(var i=0;i<MODULES.length;i++){
+      if(MODULES[i].key===sim.key && i<MODULES.length-1) nextModule = MODULES[i+1];
+    }
+    setNext(nextModule ? "Lanjut ke "+nextModule.name+" →" : "Lihat hasil akhir →", true, function(){
+      if(nextModule) startModule(nextModule.key);
+      else renderSimHome();
+    });
+    body.scrollIntoView({block:"start"});
+  }
+
+
+  /* ===== Kucing penyemangat ===== */
+  var catPhrases = [
+    "Miau! Semangat belajar!",
+    "Du schaffst das! Kamu bisa!",
+    "Satu kartu lagi, yuk!",
+    "Pelan-pelan, yang penting jalan.",
+    "Gut gemacht! Kerja bagus!",
+    "Baca keras-keras ya, biar nempel!",
+    "Weiter so! Terus begitu!"
+  ];
+  var catIdx = 0;
+  function catCheer(text){
+    var bubble = $("catBubble"), btn = $("catBtn");
+    if(!bubble || !btn) return;
+    if(text) bubble.textContent = text;
+    btn.classList.remove("celebrate");
+    void btn.offsetWidth;
+    btn.classList.add("celebrate");
+  }
+  if($("catBtn")){
+    $("catBtn").addEventListener("click", function(){
+      catIdx = (catIdx + 1) % catPhrases.length;
+      catCheer(catPhrases[catIdx]);
+    });
+  }
+
+  /* ===== Mode Light (cream) / Dark (navy) ===== */
+  var themeChosen = false;
+  try {
+    var st = window.localStorage.getItem("flashcard-bahasa-jerman-theme");
+    if(st === "dark" || st === "light") themeChosen = true;
+  } catch(e){}
+  function applyTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    var meta = document.getElementById("themeColorMeta");
+    if(meta) meta.setAttribute("content", t === "dark" ? "#081226" : "#f6efe3");
+    var btns = document.querySelectorAll("[data-set-theme]");
+    for(var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-set-theme") === t ? "true" : "false");
+    }
+  }
+  (function(){
+    var btns = document.querySelectorAll("[data-set-theme]");
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){
+        themeChosen = true;
+        var t = this.getAttribute("data-set-theme");
+        try { window.localStorage.setItem("flashcard-bahasa-jerman-theme", t); } catch(e){}
+        applyTheme(t);
+      });
+    }
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    if(window.matchMedia){
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSystemChange = function(e){ if(!themeChosen) applyTheme(e.matches ? "dark" : "light"); };
+      if(mq.addEventListener) mq.addEventListener("change", onSystemChange);
+      else if(mq.addListener) mq.addListener(onSystemChange);
+    }
+  })();
+
+  /* ===== Sambutan pembuka ===== */
+  (function(){
+    var welcome = $("welcome"), btn = $("welcomeBtn");
+    if(!welcome || !btn) return;
+    document.body.style.overflow = "hidden";
+    try { btn.focus({preventScroll:true}); } catch(e){ btn.focus(); }
+    function closeWelcome(){
+      welcome.classList.add("hide");
+      document.body.style.overflow = "";
+      setTimeout(function(){ if(welcome.parentNode) welcome.parentNode.removeChild(welcome); }, 500);
+      document.removeEventListener("keydown", onKey);
+    }
+    function onKey(e){
+      if(e.target && e.target.closest && e.target.closest("[data-set-theme]")) return;
+      if(e.key === "Escape" || e.key === "Enter") closeWelcome();
+    }
+    btn.addEventListener("click", closeWelcome);
+    welcome.addEventListener("click", function(e){ if(e.target === welcome) closeWelcome(); });
+    document.addEventListener("keydown", onKey);
+  })();
+
+  (function syncRestoredUI(){
+    var sel = $("babSelect");
+    if(sel) sel.value = String(babFilter);
+    document.querySelectorAll(".filter button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === filter ? "true" : "false");
+    });
+    if(mode !== "kalimat"){
+      var tab = document.querySelector('.tab[data-mode="' + mode + '"]');
+      if(tab){ tab.click(); return; }
+    }
+    renderDeck();
+  })();
+})();
