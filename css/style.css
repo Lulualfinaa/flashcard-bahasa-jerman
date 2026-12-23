@@ -4,7 +4,7 @@
     color-scheme:light;
     --bg:#f6efe3; --bg-glow:#f3ddba; --surface:#fffaf0; --surface-2:#f0e3cb; --ink:#33261a; --muted:#77634e;
     --line:#e2d0ae; --navy:#173a6e; --navy-ink:#fff7e8; --sky:#2563eb; --sky-ink:#ffffff; --sky-soft:#e3ebfb;
-    --red:#b3372a; --red-soft:#fbe9e2; --red-ink:#ffffff; --ok:#177245; --ok-soft:#e4f0df; --ok-ink:#ffffff;
+    --red:#b3372a; --red-soft:#fbe9e2; --red-ink:#ffffff; --ok:#b83a63; --ok-soft:#ffe0ea; --ok-ink:#ffffff;
     --card-front:linear-gradient(145deg,#0a1c44 0%,#122f6b 62%,#1d4a9e 100%);
     --card-front-ink:#eef4ff; --card-back:#fffaf0;
     --shadow:0 18px 40px rgba(120,85,30,.16); --radius:20px;
@@ -23,7 +23,7 @@
     color-scheme:dark;
     --bg:#081226; --bg-glow:#3d2148; --surface:#0f1e3f; --surface-2:#1a2f5e; --ink:#eaf1ff; --muted:#a9bde0;
     --line:#2a4070; --navy:#2b5fc7; --navy-ink:#ffffff; --sky:#6ea8ff; --sky-ink:#071633; --sky-soft:#1c3568;
-    --red:#ff8a7a; --red-soft:#3d201c; --red-ink:#3d100c; --ok:#6fd598; --ok-soft:#17352e; --ok-ink:#0b2e1f;
+    --red:#ff8a7a; --red-soft:#3d201c; --red-ink:#3d100c; --ok:#ffb3c6; --ok-soft:#3d2148; --ok-ink:#3d0f22;
     --card-front:linear-gradient(145deg,#0d2456 0%,#173a7d 62%,#2155ad 100%);
     --card-front-ink:#eef4ff; --card-back:#12244d;
     --shadow:0 18px 40px rgba(0,0,0,.45); --radius:20px;
@@ -190,7 +190,7 @@
   .option .letter{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--surface-2);align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:none}
   .option.correct{background:var(--ok-soft);border-color:var(--ok)}
   /* Pilihan yang baru ditandai di Simulasi belum dinilai: biru, bukan
-     hijau "benar", biar nggak dikira jawabannya sudah pasti betul */
+     pink "benar", biar nggak dikira jawabannya sudah pasti betul */
   .option.selected{background:var(--sky-soft);border:2px solid var(--sky)}
   .option.selected .letter{background:var(--sky);color:var(--sky-ink)}
   .option.wrong{background:var(--red-soft);border-color:var(--red)}
@@ -201,10 +201,9 @@
   .feedback.ok{background:var(--ok-soft)}
   .feedback.no{background:var(--red-soft)}
   .feedback.info{background:var(--sky-soft)}
-  /* Benar = hijau, salah = merah, plus label teksnya sekalian.
-     Pink romantis tetap di hati & kata penyemangatnya, tapi bukan
-     penanda benar/salah — kalau dua-duanya pink orang bingung mana
-     yang benar. Berlaku sama di Kuis, Tulis, dan Kuis Artikel. */
+  /* Benar = pink senada tema, salah = merah, plus label teksnya
+     sekalian biar tetap jelas bedanya. Berlaku sama di Kuis, Tulis,
+     dan Kuis Artikel. */
   .feedback.romantic{
     position:relative;overflow:hidden;border-radius:18px;padding:18px 20px;
     animation:loveIn .45s cubic-bezier(.2,.9,.3,1.15) both;
@@ -213,7 +212,7 @@
   .feedback.romantic.romantic-no{background:var(--red-soft);border:2px solid var(--red)}
   .feedback.romantic.romantic-peek{background:var(--sky-soft);border:2px solid var(--sky)}
   @keyframes loveIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-  .option.correct.romantic{background:var(--ok-soft);border:2px solid var(--ok);box-shadow:0 10px 24px rgba(23,114,69,.20)}
+  .option.correct.romantic{background:var(--ok-soft);border:2px solid var(--ok);box-shadow:0 10px 24px rgba(184,58,99,.20)}
   .option.correct.romantic .letter{background:var(--ok);color:var(--ok-ink)}
   .option.wrong.romantic-wrong{background:var(--red-soft);border:2px solid var(--red)}
   .option.wrong.romantic-wrong .letter{background:var(--red);color:var(--red-ink)}
@@ -308,7 +307,7 @@
     display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:transparent;margin-top:1px;
   }
   .check-item[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
-  .check-item[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);color:#fff}
+  .check-item[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
   .speak-card{background:var(--card-front);color:var(--card-front-ink);border-radius:16px;padding:22px;text-align:center;margin:0 0 16px}
   .speak-card .thema{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#bcd6ff;margin:0 0 8px}
   .speak-card .word{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(28px,7vw,40px);font-weight:600;margin:0;line-height:1.2}
@@ -732,7 +731,7 @@
   .option.artikel-option.die .art-word{color:var(--art-die)}
   .option.artikel-option.das{border-color:var(--art-das);background:var(--art-das-bg)}
   .option.artikel-option.das .art-word{color:var(--art-das)}
-  /* Benar hijau, salah merah — sama persis kayak Kuis & Tulis.
+  /* Benar pink, salah merah — sama persis kayak Kuis & Tulis.
      Labelnya di bawah kata artikelnya, bukan melayang di kanan. */
   .option.artikel-option.correct.romantic{background:var(--ok-soft);border-color:var(--ok)}
   .option.artikel-option.wrong.romantic-wrong{background:var(--red-soft);border-color:var(--red)}
@@ -821,7 +820,7 @@
   .abjad-tile.spesial .nama{color:var(--love)}
   .abjad-tile .dengar-pill{margin-top:7px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:var(--romantic-bg);border:1px solid var(--romantic-border);color:var(--love);font-size:11.5px;font-weight:800;line-height:1.5;box-shadow:0 2px 0 rgba(0,0,0,.18)}
   .abjad-tile.playing{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
-  .abjad-tile.playing .dengar-pill{background:var(--ok);border-color:var(--ok);color:#fff}
+  .abjad-tile.playing .dengar-pill{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
   .abjad-sub{margin:20px 0 10px;font-size:17px}
   .abjad-note{color:var(--muted);line-height:1.65;margin:0 0 12px;font-size:14.5px}
   .abjad-note b{color:var(--ink)}
