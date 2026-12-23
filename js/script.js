@@ -606,8 +606,165 @@
       .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
       .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48) || "latihan";
   }
+  /* ===== Koreksi pengucapan langsung =====
+     Memakai pengenal suara bawaan browser (Web Speech API) bahasa
+     Jerman (de-DE): yang kamu ucapkan ditulis jadi teks, lalu
+     dibandingkan kata per kata dengan kalimat kartunya. Nggak ada
+     server dan nggak ada API key — di Chrome pengenalan suaranya
+     diproses layanan suara browser itu sendiri. Browser yang belum
+     mendukung (Firefox, sebagian browser dalam aplikasi) tetap bisa
+     merekam VN seperti biasa, cuma tanpa koreksi otomatis. */
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+  function germanNumber(n){
+    var ones = ["null","eins","zwei","drei","vier","fuenf","sechs","sieben","acht","neun","zehn",
+      "elf","zwoelf","dreizehn","vierzehn","fuenfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+    var tens = ["","","zwanzig","dreissig","vierzig","fuenfzig","sechzig","siebzig","achtzig","neunzig"];
+    if(n < 20) return ones[n];
+    if(n < 100){
+      var t = Math.floor(n/10), o = n % 10;
+      if(o === 0) return tens[t];
+      return (o === 1 ? "ein" : ones[o]) + "und" + tens[t];
+    }
+    if(n < 1000){
+      var h = Math.floor(n/100), r = n % 100;
+      return (h === 1 ? "ein" : ones[h]) + "hundert" + (r ? germanNumber(r) : "");
+    }
+    if(n < 10000){
+      var th = Math.floor(n/1000), rest = n % 1000;
+      return (th === 1 ? "ein" : ones[th]) + "tausend" + (rest ? germanNumber(rest) : "");
+    }
+    return String(n);
+  }
+  /* Samakan ejaan sebelum dibandingkan: umlaut jadi ae/oe/ue,
+     ß jadi ss, angka jadi kata (pengenal suara sering menulis
+     "26" padahal kartunya "sechsundzwanzig"). */
+  function normWords(text){
+    var t = String(text || "").toLowerCase()
+      .replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")
+      .replace(/(\d+)[.,](\d+)/g, "$1 $2")
+      .replace(/[^a-z0-9\s-]/g, " ")
+      .replace(/-/g, " ");
+    var out = [];
+    t.split(/\s+/).forEach(function(w){
+      if(!w) return;
+      if(/^\d+$/.test(w)) out.push(germanNumber(parseInt(w, 10)));
+      else out.push(w);
+    });
+    return out;
+  }
+  function displayWords(text){
+    return String(text || "").replace(/[.,!?;:„"“”()]/g, " ").split(/\s+/).filter(Boolean);
+  }
+  function editDistance(a, b){
+    var m = a.length, n = b.length, prev = [], cur = [], i, j;
+    for(j = 0; j <= n; j++) prev[j] = j;
+    for(i = 1; i <= m; i++){
+      cur[0] = i;
+      for(j = 1; j <= n; j++){
+        cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[n];
+  }
+  function wordSimilarity(a, b){
+    if(a === b) return 1;
+    var maxLen = Math.max(a.length, b.length);
+    if(!maxLen) return 0;
+    return 1 - editDistance(a, b) / maxLen;
+  }
+  /* Sejajarkan kata target dengan kata yang terdengar (LCS), supaya
+     kata yang kelewat / kelebihan nggak menggeser penilaian kata
+     sesudahnya. Hasilnya: status tiap kata target (ok/close/miss)
+     + kata ekstra yang terdengar tapi nggak ada di kartu. */
+  function gradePronunciation(targetText, heardText){
+    var targetDisp = displayWords(targetText);
+    var target = normWords(targetText);
+    var heardDisp = displayWords(heardText);
+    var heard = normWords(heardText);
+    /* Tampilan dan normalisasi bisa beda jumlah kalau ada angka
+       desimal; pakai kata normalisasi sebagai tampilan cadangan. */
+    if(targetDisp.length !== target.length) targetDisp = target.slice();
+    if(heardDisp.length !== heard.length) heardDisp = heard.slice();
+    var T = target.length, H = heard.length, i, j;
+    var dp = [];
+    for(i = 0; i <= T; i++){ dp[i] = []; for(j = 0; j <= H; j++) dp[i][j] = 0; }
+    for(i = T - 1; i >= 0; i--){
+      for(j = H - 1; j >= 0; j--){
+        dp[i][j] = target[i] === heard[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+      }
+    }
+    var status = [], extra = [], heardUsed = [];
+    for(i = 0; i < T; i++) status[i] = "miss";
+    i = 0; j = 0;
+    while(i < T && j < H){
+      if(target[i] === heard[j]){ status[i] = "ok"; heardUsed[j] = true; i++; j++; }
+      else if(dp[i+1][j] >= dp[i][j+1]){ i++; }
+      else { j++; }
+    }
+    /* Kata target yang belum pas dicocokkan dengan sisa kata yang
+       terdengar: kalau mirip, statusnya "close" (hampir, bunyinya
+       kurang pas), bukan langsung salah total. */
+    var heardLeft = [];
+    for(j = 0; j < H; j++) if(!heardUsed[j]) heardLeft.push(j);
+    for(i = 0; i < T; i++){
+      if(status[i] === "ok") continue;
+      var bestIdx = -1, bestSim = 0;
+      heardLeft.forEach(function(hj, k){
+        var sim = wordSimilarity(target[i], heard[hj]);
+        if(sim > bestSim){ bestSim = sim; bestIdx = k; }
+      });
+      if(bestIdx > -1 && bestSim >= 0.55){
+        status[i] = "close";
+        heardUsed[heardLeft[bestIdx]] = true;
+        heardLeft.splice(bestIdx, 1);
+      }
+    }
+    for(j = 0; j < H; j++) if(!heardUsed[j]) extra.push(heardDisp[j]);
+    var points = 0;
+    status.forEach(function(s){ points += s === "ok" ? 1 : s === "close" ? 0.5 : 0; });
+    var denom = Math.max(T, 1) + extra.length * 0.5;
+    var score = T ? Math.round(points / denom * 100) : 0;
+    return {
+      score: Math.max(0, Math.min(100, score)),
+      targetDisp: targetDisp, status: status,
+      heardDisp: heardDisp, heardUsed: heardUsed, extra: extra,
+      okCount: status.filter(function(s){ return s === "ok"; }).length,
+      total: T
+    };
+  }
+  /* Petunjuk bunyi buat kata yang belum pas — cuma yang relevan
+     dengan kata itu, maksimal tiga. */
+  function pronunciationTips(grade){
+    var tips = [], seen = {}, tippedWords = {};
+    function add(key, text, word){
+      if(seen[key] || tippedWords[word] || tips.length >= 3) return;
+      seen[key] = true; tippedWords[word] = true; tips.push(text);
+    }
+    grade.targetDisp.forEach(function(w, i){
+      if(grade.status[i] === "ok") return;
+      var low = w.toLowerCase();
+      if(/ü/.test(low)) add("ue", "“" + w + "” — bunyi ü: bibir maju membulat seperti mau bilang “u”, tapi lidahnya posisi “i”.", low);
+      else if(/ö/.test(low)) add("oe", "“" + w + "” — bunyi ö: bibir membulat seperti “o”, tapi lidahnya posisi “e”.", low);
+      else if(/ä/.test(low)) add("ae", "“" + w + "” — ä dibaca seperti “e” yang terbuka lebar.", low);
+      if(/sch/.test(low)) add("sch", "“" + w + "” — sch dibaca “sy”, seperti awal kata “syarat”.", low);
+      else if(/ch/.test(low)) add("ch", "“" + w + "” — ch sesudah a/o/u dibaca dari tenggorokan (seperti “kh” kasar); sesudah e/i lebih lembut, mirip “sy” tipis.", low);
+      if(/ei/.test(low)) add("ei", "“" + w + "” — ei dibaca “ai”, seperti kata “pandai”.", low);
+      else if(/ie/.test(low)) add("ie", "“" + w + "” — ie dibaca “i” panjang, e-nya nggak dibaca.", low);
+      if(/eu|äu/.test(low)) add("eu", "“" + w + "” — eu/äu dibaca “oi”.", low);
+      if(/^sp/.test(low) || /^st/.test(low)) add("spst", "“" + w + "” — sp/st di awal kata dibaca “syp/syt”.", low);
+      if(/^w/.test(low)) add("w", "“" + w + "” — w dalam bahasa Jerman dibaca “v”.", low);
+      else if(/^v/.test(low)) add("v", "“" + w + "” — v dalam bahasa Jerman biasanya dibaca “f”.", low);
+      if(/^z/.test(low)) add("z", "“" + w + "” — z dibaca “ts”, seperti akhir kata “katts” yang tegas.", low);
+      if(/ig$/.test(low)) add("ig", "“" + w + "” — akhiran -ig dibaca “ikh” lembut, bukan “ig”.", low);
+      if(/r$/.test(low) && low.length > 3) add("r", "“" + w + "” — r di akhir kata hampir hilang, bunyinya mirip “a” pendek.", low);
+    });
+    return tips;
+  }
   function createRecorder(opts){
     opts = opts || {};
+    var targetText = opts.targetText ? cleanSpeakText(opts.targetText) : "";
     var root = document.createElement("div");
     root.className = "vn-recorder";
     var row = document.createElement("div"); row.className = "vn-row";
@@ -621,28 +778,48 @@
     var levelBar = document.createElement("i"); level.appendChild(levelBar);
     row.appendChild(recBtn); row.appendChild(timerEl); row.appendChild(level);
     var msg = document.createElement("p"); msg.className = "vn-msg"; msg.setAttribute("aria-live","polite");
+    var live = document.createElement("div"); live.className = "vn-live"; live.hidden = true;
+    var liveLabel = document.createElement("span"); liveLabel.className = "vn-live-label";
+    liveLabel.textContent = "Yang terdengar";
+    var liveText = document.createElement("span"); liveText.className = "vn-live-text";
+    live.appendChild(liveLabel); live.appendChild(liveText);
     var result = document.createElement("div"); result.className = "vn-result"; result.hidden = true;
     var player = document.createElement("audio"); player.controls = true; player.preload = "metadata";
     player.setAttribute("aria-label","Putar ulang VN kamu");
+    var correction = document.createElement("div");
+    correction.setAttribute("aria-live","polite");
     var actions = document.createElement("div"); actions.className = "vn-actions";
-    result.appendChild(player); result.appendChild(actions);
-    root.appendChild(row); root.appendChild(msg); root.appendChild(result);
+    result.appendChild(player); result.appendChild(correction); result.appendChild(actions);
+    root.appendChild(row); root.appendChild(msg); root.appendChild(live); root.appendChild(result);
 
-    var supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var canRecognize = !!SpeechRec;
     var stream = null, recorder = null, chunks = [], blob = null, url = null;
     var pending = false, cancelled = false;
     var startedAt = 0, tickId = null, rafId = null, audioCtx = null, destroyed = false;
+    /* Pengenal suara jalan barengan dengan perekam VN. */
+    var recog = null, recogWanted = false, recogError = "", recogNetErrors = 0, finalSegments = [], interimText = "";
+    var recordingDone = false, recogDone = true, finishShown = false;
 
     function setMsg(text, isErr){
       msg.textContent = text || "";
       msg.className = "vn-msg" + (isErr ? " err" : "");
     }
-    if(!supported){
-      recBtn.disabled = true;
-      setMsg("Perekam VN tidak tersedia di browser ini. Buka flashcard ini di Chrome / Safari untuk merekam suaramu, atau kirim VN langsung lewat chat seperti biasa.", true);
-    } else {
-      setMsg("Ketuk Rekam VN, ucapkan bahasa Jermannya keras-keras, lalu ketuk Selesai. Maksimal 2 menit.");
+    function idleMsg(){
+      if(!canRecord && !canRecognize){
+        setMsg("Perekam VN tidak tersedia di browser ini. Buka flashcard ini di Chrome untuk merekam dan dikoreksi langsung, atau kirim VN lewat chat seperti biasa.", true);
+      } else if(targetText && canRecognize){
+        setMsg("Ketuk Rekam VN, ucapkan kalimat kartu ini keras-keras, lalu ketuk Selesai. Pengucapanmu langsung dikoreksi di sini.");
+      } else if(targetText && !canRecognize){
+        setMsg("Ketuk Rekam VN, ucapkan kalimat kartu ini keras-keras, lalu ketuk Selesai. Browser ini belum bisa koreksi otomatis — untuk dikoreksi langsung, buka halaman ini di Chrome. Di sini VN-nya tetap bisa diputar ulang dan dibandingkan dengan contohnya.");
+      } else if(canRecognize){
+        setMsg("Ketuk Rekam VN, ucapkan jawabanmu keras-keras, lalu ketuk Selesai. Yang terdengar langsung ditulis di sini.");
+      } else {
+        setMsg("Ketuk Rekam VN, ucapkan bahasa Jermannya keras-keras, lalu ketuk Selesai. Maksimal 2 menit.");
+      }
     }
+    if(!canRecord && !canRecognize) recBtn.disabled = true;
+    idleMsg();
     function fmt(s){ var m = Math.floor(s/60), r = s%60; return m + ":" + (r<10?"0":"") + r; }
     function stopTracks(){
       if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
@@ -663,6 +840,160 @@
       if(mime.indexOf("ogg") > -1) return ".ogg";
       return ".webm";
     }
+    function heardCandidates(){
+      /* Tiap potongan ucapan bisa punya beberapa tebakan dari
+         pengenal suara; pilih gabungan yang paling cocok dengan
+         target, biar tebakan pertama yang meleset nggak langsung
+         menghukum pengucapan yang sebenarnya sudah benar. */
+      if(!finalSegments.length) return interimText ? [interimText] : [];
+      var combos = [""];
+      finalSegments.forEach(function(alts){
+        var next = [];
+        combos.forEach(function(prefix){
+          alts.forEach(function(alt){
+            if(next.length < 81) next.push((prefix + " " + alt).trim());
+          });
+        });
+        combos = next;
+      });
+      return combos;
+    }
+    function bestHeard(){
+      var cands = heardCandidates();
+      if(!cands.length) return "";
+      if(!targetText) return cands[0];
+      var best = cands[0], bestScore = -1;
+      cands.forEach(function(c){
+        var s = gradePronunciation(targetText, c).score;
+        if(s > bestScore){ bestScore = s; best = c; }
+      });
+      return best;
+    }
+    function updateLive(){
+      var text = (finalSegments.map(function(a){ return a[0]; }).join(" ") + " " + interimText).trim();
+      liveText.textContent = text;
+    }
+    function showCorrection(){
+      correction.innerHTML = "";
+      if(!canRecognize) return;
+      var heard = bestHeard();
+      if(!heard){
+        var none = document.createElement("div");
+        none.className = "vn-correction low";
+        var nb = document.createElement("b");
+        nb.textContent = "Suaramu belum tertangkap jelas";
+        var np = document.createElement("p");
+        np.style.margin = "4px 0 0";
+        np.textContent = recogError === "not-allowed" || recogError === "service-not-allowed"
+          ? "Izin pengenal suaranya ditolak browser, jadi koreksi otomatisnya belum jalan. VN-mu tetap jadi — putar ulang dan bandingkan dengan contohnya, atau izinkan mikrofon lalu coba lagi di Chrome."
+          : recogError === "network"
+          ? "Pengenal suaranya butuh koneksi internet dan tadi nggak tersambung, jadi koreksinya belum jalan. VN-mu tetap jadi — cek koneksimu, lalu rekam ulang."
+          : "Pengenal suaranya nggak menangkap kata apa pun. Coba lagi ya: dekatkan HP, ucapkan lebih keras dan pelan, di tempat yang lebih sepi. VN-mu tetap bisa diputar ulang buat dibandingkan dengan contohnya.";
+        none.appendChild(nb); none.appendChild(np);
+        correction.appendChild(none);
+        return;
+      }
+      if(!targetText){
+        /* Sprechen bebas: nggak ada kalimat target, jadi yang
+           ditampilkan transkripnya buat dicek sendiri. */
+        var box = document.createElement("div");
+        box.className = "vn-correction mid";
+        var lab = document.createElement("p"); lab.className = "vn-corr-label"; lab.style.marginTop = "0";
+        lab.textContent = "Yang terdengar dari suaramu";
+        var hp = document.createElement("p"); hp.className = "vn-heard"; hp.textContent = "“" + heard + "”";
+        var note = document.createElement("p"); note.className = "vn-corr-note";
+        note.textContent = "Kalau kata-katanya tertangkap seperti yang kamu maksud, pengucapanmu sudah cukup jelas. Kata yang berubah jadi kata lain biasanya bunyinya yang perlu diulang.";
+        box.appendChild(lab); box.appendChild(hp); box.appendChild(note);
+        correction.appendChild(box);
+        return;
+      }
+      var grade = gradePronunciation(targetText, heard);
+      var panel = document.createElement("div");
+      panel.className = "vn-correction " + (grade.score >= 85 ? "good" : grade.score >= 55 ? "mid" : "low");
+      var head = document.createElement("div"); head.className = "vn-corr-head";
+      var scoreEl = document.createElement("div"); scoreEl.className = "vn-score";
+      var scoreNum = document.createElement("b"); scoreNum.textContent = grade.score + "%";
+      var scoreLab = document.createElement("small"); scoreLab.textContent = "tepat";
+      scoreEl.appendChild(scoreNum); scoreEl.appendChild(scoreLab);
+      var verdict = document.createElement("div"); verdict.className = "vn-verdict";
+      var vb = document.createElement("b");
+      var vs = document.createElement("span");
+      if(grade.score >= 95){
+        vb.textContent = "Sempurna, Schatz ♥";
+        vs.textContent = "Semua kata tertangkap persis seperti kalimat kartunya. Pengucapanmu sudah benar.";
+      } else if(grade.score >= 85){
+        vb.textContent = "Sudah benar, sayang ♥";
+        vs.textContent = grade.okCount + " dari " + grade.total + " kata tertangkap persis. Tinggal poles sedikit lagi di kata yang ditandai.";
+      } else if(grade.score >= 55){
+        vb.textContent = "Sudah dekat, Schatz";
+        vs.textContent = grade.okCount + " dari " + grade.total + " kata sudah tepat. Ulangi kata yang kuning dan merah di bawah, pelan-pelan saja.";
+      } else {
+        vb.textContent = "Belum pas, nggak apa-apa ♥";
+        vs.textContent = "Baru " + grade.okCount + " dari " + grade.total + " kata yang tertangkap tepat. Dengarkan contohnya sekali lagi, tirukan per kata, lalu rekam ulang.";
+      }
+      verdict.appendChild(vb); verdict.appendChild(vs);
+      head.appendChild(scoreEl); head.appendChild(verdict);
+      panel.appendChild(head);
+
+      var lab1 = document.createElement("p"); lab1.className = "vn-corr-label";
+      lab1.textContent = "Kalimat kartunya";
+      var words = document.createElement("div"); words.className = "vn-words";
+      grade.targetDisp.forEach(function(w, i){
+        var chip = document.createElement("span");
+        chip.className = "vn-word " + grade.status[i];
+        chip.textContent = w;
+        words.appendChild(chip);
+      });
+      var legend = document.createElement("div"); legend.className = "vn-legend";
+      [["lg-ok","sudah tepat"],["lg-close","hampir, bunyinya kurang pas"],["lg-miss","belum tertangkap"]].forEach(function(pair){
+        var item = document.createElement("span");
+        var dotEl = document.createElement("i"); dotEl.className = pair[0];
+        item.appendChild(dotEl); item.appendChild(document.createTextNode(pair[1]));
+        legend.appendChild(item);
+      });
+      panel.appendChild(lab1); panel.appendChild(words); panel.appendChild(legend);
+
+      var lab2 = document.createElement("p"); lab2.className = "vn-corr-label";
+      lab2.textContent = "Yang terdengar";
+      var heardP = document.createElement("p"); heardP.className = "vn-heard";
+      grade.heardDisp.forEach(function(w, i){
+        if(i) heardP.appendChild(document.createTextNode(" "));
+        if(grade.heardUsed[i]) heardP.appendChild(document.createTextNode(w));
+        else {
+          var extraEl = document.createElement("span");
+          extraEl.className = "vn-extra"; extraEl.textContent = w;
+          heardP.appendChild(extraEl);
+        }
+      });
+      panel.appendChild(lab2); panel.appendChild(heardP);
+      if(grade.extra.length){
+        var extraNote = document.createElement("p"); extraNote.className = "vn-corr-note";
+        extraNote.textContent = "Kata merah di atas terdengar, tapi nggak ada di kalimat kartunya.";
+        panel.appendChild(extraNote);
+      }
+
+      var tips = pronunciationTips(grade);
+      if(tips.length){
+        var lab3 = document.createElement("p"); lab3.className = "vn-corr-label";
+        lab3.textContent = "Yang perlu diulang";
+        var ul = document.createElement("ul"); ul.className = "vn-tips";
+        tips.forEach(function(t){
+          var li = document.createElement("li"); li.textContent = t; ul.appendChild(li);
+        });
+        panel.appendChild(lab3); panel.appendChild(ul);
+      }
+      if(opts.baca && grade.score < 95){
+        var bacaP = document.createElement("p"); bacaP.className = "vn-baca-line";
+        bacaP.appendChild(document.createTextNode("Cara bacanya: "));
+        var bacaB = document.createElement("b"); bacaB.textContent = opts.baca;
+        bacaP.appendChild(bacaB);
+        panel.appendChild(bacaP);
+      }
+      var note2 = document.createElement("p"); note2.className = "vn-corr-note";
+      note2.textContent = "Dinilai dari yang ditangkap pengenal suara bahasa Jerman di browsermu, jadi kadang mesinnya yang meleset dengar. Kalau ragu, putar VN-mu dan contohnya bergantian.";
+      panel.appendChild(note2);
+      correction.appendChild(panel);
+    }
     function buildActions(){
       actions.innerHTML = "";
       if(opts.exampleSrc){
@@ -674,41 +1005,131 @@
       var again = document.createElement("button");
       again.type = "button"; again.className = "chip-btn"; again.textContent = "Rekam ulang";
       again.addEventListener("click", function(){
-        player.pause(); result.hidden = true; setMsg("Siap. Ketuk Rekam VN untuk coba lagi.");
+        player.pause(); result.hidden = true; live.hidden = true;
+        setMsg("Siap. Ketuk Rekam VN untuk coba lagi.");
         recBtn.focus();
       });
       actions.appendChild(again);
-      var dl = document.createElement("a");
-      dl.className = "chip-btn"; dl.textContent = "Unduh VN";
-      dl.href = url; dl.download = (opts.filename || "vn-latihan") + extFor(blob ? blob.type : "");
-      actions.appendChild(dl);
-      try {
-        var file = new File([blob], dl.download, {type: blob.type || "audio/webm"});
-        if(navigator.canShare && navigator.canShare({files:[file]})){
-          var sh = document.createElement("button");
-          sh.type = "button"; sh.className = "chip-btn"; sh.textContent = "Bagikan VN";
-          sh.addEventListener("click", function(){
-            navigator.share({files:[file], title:"VN latihan bahasa Jerman"}).catch(function(){});
-          });
-          actions.appendChild(sh);
-        }
-      } catch(e){}
+      if(blob && url){
+        var dl = document.createElement("a");
+        dl.className = "chip-btn"; dl.textContent = "Unduh VN";
+        dl.href = url; dl.download = (opts.filename || "vn-latihan") + extFor(blob.type || "");
+        actions.appendChild(dl);
+        try {
+          var file = new File([blob], dl.download, {type: blob.type || "audio/webm"});
+          if(navigator.canShare && navigator.canShare({files:[file]})){
+            var sh = document.createElement("button");
+            sh.type = "button"; sh.className = "chip-btn"; sh.textContent = "Bagikan VN";
+            sh.addEventListener("click", function(){
+              navigator.share({files:[file], title:"VN latihan bahasa Jerman"}).catch(function(){});
+            });
+            actions.appendChild(sh);
+          }
+        } catch(e){}
+      }
     }
-    function finish(){
+    function maybeFinish(){
+      if(finishShown || destroyed) return;
+      if(!recordingDone || !recogDone) return;
+      finishShown = true;
+      live.hidden = true;
+      if(blob && url){
+        player.src = url;
+        player.hidden = false;
+      } else {
+        player.hidden = true;
+      }
+      result.hidden = false;
+      showCorrection();
+      buildActions();
+      if(canRecognize && bestHeard()){
+        setMsg(targetText
+          ? "Selesai — koreksinya di bawah ini. Putar VN-mu buat dengar sendiri, atau rekam ulang kalau mau skor lebih bagus."
+          : "Selesai. Cek yang terdengar di bawah, lalu buka contoh jawabannya.");
+      } else if(blob){
+        setMsg("VN kamu jadi. Putar ulang dan bandingkan dengan contohnya.");
+      } else {
+        idleMsg();
+      }
+    }
+    function finishRecording(){
       stopTracks();
       recBtn.classList.remove("recording");
       recLabel.textContent = "Rekam VN";
       timerEl.hidden = true;
       recorder = null;
+      recordingDone = true;
       if(destroyed) return;
-      if(!chunks.length){ setMsg("Rekamannya kosong. Coba lagi ya.", true); return; }
-      blob = new Blob(chunks, {type: chunks[0].type || "audio/webm"});
-      if(url) URL.revokeObjectURL(url);
-      url = URL.createObjectURL(blob);
-      player.src = url;
-      result.hidden = false;
-      buildActions();
-      setMsg("VN kamu jadi. Putar ulang dan bandingkan dengan contohnya, atau unduh / bagikan ke teman atau guru biar dikoreksi.");
+      if(chunks.length){
+        blob = new Blob(chunks, {type: chunks[0].type || "audio/webm"});
+        if(url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(blob);
+      } else if(canRecord && !canRecognize){
+        setMsg("Rekamannya kosong. Coba lagi ya.", true);
+        finishShown = true;
+        return;
+      }
+      maybeFinish();
+    }
+    function startRecognition(){
+      recogDone = true;
+      if(!canRecognize) return;
+      try {
+        recog = new SpeechRec();
+      } catch(e){ recog = null; return; }
+      recog.lang = "de-DE";
+      recog.continuous = true;
+      recog.interimResults = true;
+      recog.maxAlternatives = 3;
+      recogWanted = true;
+      recogDone = false;
+      recog.onresult = function(ev){
+        interimText = "";
+        for(var i = ev.resultIndex; i < ev.results.length; i++){
+          var res = ev.results[i];
+          if(res.isFinal){
+            var alts = [];
+            for(var k = 0; k < res.length; k++) alts.push(res[k].transcript.trim());
+            if(alts.length && alts[0]) finalSegments.push(alts);
+          } else {
+            interimText += res[0].transcript;
+          }
+        }
+        updateLive();
+      };
+      recog.onerror = function(ev){
+        recogError = (ev && ev.error) || "error";
+        /* "no-speech" / "aborted" bukan akhir dunia: VN tetap jalan,
+           koreksinya yang dilaporkan belum tertangkap. */
+        if(recogError === "not-allowed" || recogError === "service-not-allowed" || recogError === "audio-capture"){
+          recogWanted = false;
+        }
+        if(recogError === "network"){
+          recogNetErrors++;
+          if(recogNetErrors >= 3) recogWanted = false;
+        }
+      };
+      recog.onend = function(){
+        /* Chrome kadang berhenti sendiri di tengah kalimat panjang;
+           selama tombol Selesai belum diketuk, nyalakan lagi. */
+        if(recogWanted && !destroyed){
+          try { recog.start(); return; } catch(e){}
+        }
+        recogDone = true;
+        maybeFinish();
+      };
+      try { recog.start(); }
+      catch(e){ recogDone = true; recog = null; }
+    }
+    function stopRecognition(){
+      recogWanted = false;
+      if(!recog){ recogDone = true; maybeFinish(); return; }
+      try { recog.stop(); }
+      catch(e){ recogDone = true; maybeFinish(); return; }
+      /* Kalau onend nggak datang-datang, jangan gantung koreksinya. */
+      setTimeout(function(){
+        if(!recogDone){ recogDone = true; maybeFinish(); }
+      }, 2500);
     }
     function startLevelMeter(){
       try {
@@ -732,12 +1153,44 @@
         })();
       } catch(e){ level.hidden = true; }
     }
+    function beginUi(){
+      result.hidden = true;
+      correction.innerHTML = "";
+      recBtn.classList.add("recording");
+      recLabel.textContent = "Selesai";
+      timerEl.hidden = false; timerEl.textContent = "0:00";
+      startedAt = Date.now();
+      if(canRecognize){
+        live.hidden = false;
+        liveText.textContent = "";
+      }
+      setMsg(targetText
+        ? "Merekam… ucapkan kalimatnya sekarang. Ketuk Selesai kalau sudah, nanti langsung dikoreksi."
+        : "Merekam… ucapkan sekarang. Ketuk Selesai kalau sudah.");
+      tickId = setInterval(function(){
+        var sec = Math.floor((Date.now()-startedAt)/1000);
+        timerEl.textContent = fmt(sec);
+        if(sec >= 120) stop();
+      }, 250);
+    }
     function start(){
       if(pending) return;
-      pending = true; cancelled = false;
-      recBtn.disabled = true;
+      cancelled = false;
       stopSpeaking();
       player.pause();
+      finalSegments = []; interimText = ""; recogError = ""; recogNetErrors = 0;
+      recordingDone = false; finishShown = false; blob = null;
+      if(url){ URL.revokeObjectURL(url); url = null; }
+      if(!canRecord){
+        /* Browser tanpa perekam tapi punya pengenal suara: tetap
+           bisa dikoreksi, cuma VN-nya nggak bisa diputar ulang. */
+        recordingDone = true;
+        beginUi();
+        startRecognition();
+        return;
+      }
+      pending = true;
+      recBtn.disabled = true;
       setMsg("Minta izin mikrofon…");
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
         pending = false; recBtn.disabled = false;
@@ -747,46 +1200,51 @@
         try { recorder = mime ? new MediaRecorder(s, {mimeType:mime}) : new MediaRecorder(s); }
         catch(e){ recorder = new MediaRecorder(s); }
         recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
-        recorder.onstop = finish;
+        recorder.onstop = finishRecording;
         recorder.onerror = function(){
           setMsg("Rekaman berhenti karena error. Coba lagi ya.", true);
-          stopTracks(); recorder = null;
-          recBtn.classList.remove("recording"); recLabel.textContent = "Rekam VN"; timerEl.hidden = true;
+          stopRecognition();
+          finishRecording();
         };
         recorder.start(250);
-        result.hidden = true;
-        recBtn.classList.add("recording");
-        recLabel.textContent = "Selesai";
-        timerEl.hidden = false; timerEl.textContent = "0:00";
-        startedAt = Date.now();
-        setMsg("Merekam… ucapkan sekarang. Ketuk Selesai kalau sudah.");
-        tickId = setInterval(function(){
-          var sec = Math.floor((Date.now()-startedAt)/1000);
-          timerEl.textContent = fmt(sec);
-          if(sec >= 120) stop();
-        }, 250);
+        beginUi();
+        startRecognition();
         startLevelMeter();
       }).catch(function(err){
         pending = false; recBtn.disabled = false;
         var name = err && err.name;
         if(name === "NotAllowedError" || name === "SecurityError"){
-          setMsg("Izin mikrofon ditolak, jadi VN belum bisa direkam. Izinkan mikrofon untuk halaman ini di pengaturan browser, lalu coba lagi. Kalau dibuka di dalam WhatsApp dan tetap ditolak, buka flashcard ini di Chrome / Safari.", true);
+          setMsg("Izin mikrofon ditolak, jadi VN belum bisa direkam dan pengucapan belum bisa dikoreksi. Izinkan mikrofon untuk halaman ini di pengaturan browser, lalu coba lagi. Kalau dibuka di dalam WhatsApp dan tetap ditolak, buka flashcard ini di Chrome.", true);
         } else if(name === "NotFoundError"){
           setMsg("Mikrofon tidak ditemukan di perangkat ini.", true);
         } else {
-          setMsg("Mikrofon tidak bisa dibuka (" + (name || "error") + "). Coba lagi, atau buka flashcard ini di Chrome / Safari.", true);
+          setMsg("Mikrofon tidak bisa dibuka (" + (name || "error") + "). Coba lagi, atau buka flashcard ini di Chrome.", true);
         }
       });
     }
     function stop(){
-      if(recorder && recorder.state !== "inactive"){ try { recorder.stop(); } catch(e){ finish(); } }
+      stopRecognition();
+      if(recorder && recorder.state !== "inactive"){
+        try { recorder.stop(); } catch(e){ finishRecording(); }
+      } else if(!canRecord){
+        finishRecording();
+      } else if(recordingDone){
+        maybeFinish();
+      }
     }
     recBtn.addEventListener("click", function(){
-      if(recorder && recorder.state === "recording") stop(); else start();
+      if(recBtn.classList.contains("recording")) stop(); else start();
     });
-    root._stopRecording = function(){ cancelled = true; stop(); };
+    root._stopRecording = function(){
+      cancelled = true;
+      recogWanted = false;
+      if(recog){ try { recog.abort(); } catch(e){} }
+      stop();
+    };
     root._destroy = function(){
       destroyed = true;
+      recogWanted = false;
+      if(recog){ try { recog.abort(); } catch(e){} recog = null; }
       if(recorder && recorder.state !== "inactive"){ try { recorder.stop(); } catch(e){} }
       stopTracks();
       player.pause();
@@ -854,7 +1312,9 @@
     deckRecKey = key;
     $("deckRecorder").appendChild(createRecorder({
       exampleSrc: cardAudioSrc(mode, idx),
-      filename: "vn-" + slugify(c.de)
+      filename: "vn-" + slugify(c.de),
+      targetText: c.de,
+      baca: c.baca
     }));
   }
   /* Artikel diwarnai biar nempel: der biru, die pink, das emas.
@@ -1899,7 +2359,7 @@
     var wrap = document.createElement("div"); wrap.className = "vn-inline";
     var h = document.createElement("h3"); h.textContent = "Rekam VN jawabanmu";
     var sub = document.createElement("p"); sub.className = "sub";
-    sub.textContent = "Rekam dulu jawabanmu seperti VN, putar ulang untuk dengar sendiri, baru buka contoh jawabannya di bawah. VN-nya juga bisa diunduh / dibagikan ke teman atau guru untuk dikoreksi.";
+    sub.textContent = "Rekam dulu jawabanmu seperti VN. Yang terdengar dari suaramu langsung ditulis di sini, jadi kamu bisa cek sendiri kata mana yang sudah tertangkap jelas — baru buka contoh jawabannya di bawah.";
     wrap.appendChild(h); wrap.appendChild(sub);
     wrap.appendChild(createRecorder({filename: filename}));
     body.appendChild(wrap);
