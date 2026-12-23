@@ -148,7 +148,7 @@
   .back .face-bottom{color:var(--muted)}
   @media (prefers-reduced-motion:reduce){ .card{transition:none} .progress i{transition:none} }
   .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted);line-height:1.6}
-  .empty b{color:var(--ink);display:block;font-size:18px;margin-bottom:6px}
+  .empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
   .controls{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:16px;align-items:stretch}
   .nav-btn{
     border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
@@ -240,7 +240,7 @@
   .love-hearts span:nth-child(1){left:6%;font-size:15px;animation-delay:.05s}
   .love-hearts span:nth-child(2){left:24%;font-size:20px;animation-delay:.35s;color:#6ea8ff}
   .love-hearts span:nth-child(3){left:46%;font-size:13px;animation-delay:.6s}
-  .love-hearts span:nth-child(4){left:66%;font-size:19px;animation-delay:.2s}
+  .love-hearts span:nth-child(4){left:66%;font-size:18px;animation-delay:.2s}
   .love-hearts span:nth-child(5){left:84%;font-size:14px;animation-delay:.5s;color:#6ea8ff}
   .love-hearts span:nth-child(6){left:93%;font-size:17px;animation-delay:.8s}
   @keyframes loveFloat{
@@ -269,7 +269,7 @@
   .module-grid{display:grid;gap:12px;margin-top:16px}
   @media (min-width:600px){ .module-grid{grid-template-columns:1fr 1fr} }
   .module-card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);text-align:left;color:var(--ink);width:100%}
-  .module-card h3{margin:0 0 4px;font-size:18px}
+  .module-card h3{margin:0 0 4px;font-size:17px}
   .module-card h3 .de-name{font-family:"Poppins",system-ui,sans-serif}
   .module-card p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.55}
   .module-meta{display:flex;gap:6px;flex-wrap:wrap}
@@ -309,7 +309,7 @@
   .result-table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15px}
   .result-table td{padding:10px 4px;border-bottom:1px solid var(--line)}
   .result-table td:last-child{text-align:right;font-weight:800;white-space:nowrap}
-  .result-table tr.total td{border-bottom:none;font-size:18px;padding-top:14px}
+  .result-table tr.total td{border-bottom:none;font-size:17px;padding-top:14px}
   .verdict{border-radius:14px;padding:16px 18px;line-height:1.6;margin-top:14px;font-size:15px}
   .verdict.pass{background:var(--ok-soft)}
   .verdict.fail{background:var(--red-soft)}
@@ -495,7 +495,7 @@
   .welcome-kicker{font-family:"Poppins",system-ui,sans-serif;font-style:italic;font-size:17px;color:var(--welcome-kicker);margin:0 0 6px}
   .welcome h2{font-family:"Poppins",system-ui,sans-serif;font-weight:600;font-size:clamp(32px,8.4vw,44px);line-height:1.18;letter-spacing:-.01em;margin:0}
   .welcome h2 em{font-style:italic;color:var(--welcome-em)}
-  .welcome-sub{font-size:clamp(18px,5vw,22px);font-weight:700;color:var(--welcome-sub);margin:10px 0 0}
+  .welcome-sub{font-size:clamp(17px,4.6vw,18px);font-weight:700;color:var(--welcome-sub);margin:10px 0 0}
   .welcome-note{color:var(--welcome-note);line-height:1.65;font-size:14.5px;margin:16px auto 24px;max-width:330px}
   .welcome-btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;
     color:var(--welcome-btn-ink);background:var(--welcome-btn-bg);border-radius:999px;
@@ -803,7 +803,7 @@
     -webkit-tap-highlight-color:transparent;
   }
   .abjad-tile .huruf{font-size:30px;font-weight:700;line-height:1.15}
-  .abjad-tile .huruf small{font-size:19px;font-weight:600;color:var(--muted)}
+  .abjad-tile .huruf small{font-size:18px;font-weight:600;color:var(--muted)}
   .abjad-tile .nama{font-size:13.5px;font-weight:800;color:var(--sky);line-height:1.35}
   .abjad-tile .contoh{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.35}
   .abjad-tile.beda{border-color:var(--sky);background:var(--sky-soft)}
