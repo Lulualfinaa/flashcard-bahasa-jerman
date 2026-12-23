@@ -36,7 +36,7 @@ Bisa langsung dibuka di HP/desktop tanpa akun. Progres belajar tersimpan otomati
 | Penyimpanan progres | `localStorage` |
 | Hosting | GitHub Pages (HTTPS) |
 
-Satu file `index.html` mandiri — tanpa build step, tanpa backend, tanpa database.
+Source code terpisah rapi per bagian (HTML, CSS, JavaScript) — tanpa build step, tanpa backend, tanpa database.
 
 ## ▶️ Cara Menjalankan
 
@@ -60,7 +60,14 @@ python3 -m http.server 8000
 
 ```
 flashcard-bahasa-jerman/
-├── index.html          # Seluruh aplikasi: UI, data 300 kartu, kuis, simulasi
+├── index.html          # Struktur halaman (HTML)
+├── css/
+│   └── style.css       # Seluruh tampilan: dark navy, light cream, animasi CSS
+├── js/
+│   ├── theme.js        # Tema awal dari localStorage (anti-kedip)
+│   ├── script.js       # Logika aplikasi: data 300 kartu, kuis, tulis,
+│   │                   #   kuis artikel, simulasi Goethe, progres localStorage
+│   └── animation.js    # Animasi GSAP + ScrollTrigger + Lenis smooth scroll
 ├── README.md           # Dokumen ini
 └── assets/
     └── audio/          # 328 file MP3 pengucapan
