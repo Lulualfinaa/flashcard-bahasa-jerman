@@ -311,7 +311,7 @@
   var GRAMMATIK = [
     {bab:1,de:"ich bin · du bist · er/sie ist",id:"Kata kerja sein (adalah/berada)",baca:"ikh bin, du bist, er/zi ist",note:"wir sind · ihr seid · sie/Sie sind\nIch bin Sari. Du bist nett. Sie ist Lehrerin."},
     {bab:1,de:"ich habe · du hast · er/sie hat",id:"Kata kerja haben (punya)",baca:"ikh ha-be, du hast, er hat",note:"wir haben · ihr habt · sie/Sie haben\nIch habe Zeit. Hast du Kinder?"},
-    {bab:1,de:"lernen: ich lerne, du lernst, er lernt",id:"Kata kerja biasa (Präsens)",baca:"ler-nen: ikh ler-ne, du lernst, er lernt",note:"Pola akhiran: -e, -st, -t, -en, -t, -en\nwir lernen · ihr lernt · sie lernen"},
+    {bab:1,de:"lernen: ich lerne, du lernst, er lernt",id:"Kata kerja biasa (Präsens)",baca:"ler-nen: ikh ler-ne, du lernst, er lernt",note:"Pola akhiran: ich -e, du -st, er/sie -t, wir -en, ihr -t, sie/Sie -en\nPenjelasan lengkap + pengecualiannya ada di atas kartu ini di tab Grammatik — ketuk tombol “Akhiran kata kerja: ich -e · du -st …”."},
     {bab:1,de:"du = kamu · Sie = Anda",id:"Sapaan akrab vs sopan",baca:"du, zi",note:"du untuk teman/keluarga. Sie (selalu huruf besar) untuk orang asing, atasan, penguji.\nWie heißt du? / Wie heißen Sie?"},
     {bab:1,de:"Wer? Was? Wo? Woher? Wie?",id:"Kata tanya W-Fragen",baca:"ver, vas, vo, vo-her, vi",note:"Wer = siapa · Was = apa · Wo = di mana\nWoher = dari mana · Wohin = ke mana\nWie = bagaimana · Wann = kapan · Warum = kenapa\nKata kerja selalu posisi ke-2: Wo wohnst du?"},
     {bab:1,de:"Wohnst du in Bandung? — Ja / Nein",id:"Pertanyaan ya/tidak",baca:"vonst du in Bandung",note:"Kata kerja pindah ke depan.\nHast du Zeit? Sprichst du Deutsch?"},
@@ -862,6 +862,7 @@
   }
   function renderDeck(){
     lastDeckMode = mode;
+    $("verbGuide").hidden = mode !== "grammatik";
     $("artikelGuide").hidden = mode !== "grammatik";
     $("statKalimat").textContent = KALIMAT.length;
     $("statKosakata").textContent = KOSAKATA.length;
@@ -973,6 +974,15 @@
     guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
   }
   $("btnArtikelGuide").addEventListener("click", openArtikelGuide);
+  function openVerbGuide(){
+    if(mode !== "grammatik"){
+      document.querySelector('.tab[data-mode="grammatik"]').click();
+    }
+    var guide = $("verbGuide");
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    guide.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+  }
+  $("btnVerbGuide").addEventListener("click", openVerbGuide);
 
   /* ================= TABS ================= */
   document.querySelectorAll(".tab").forEach(function(tab){
