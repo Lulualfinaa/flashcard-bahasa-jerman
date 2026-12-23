@@ -404,7 +404,7 @@
     width:34px;height:34px;border-radius:50%;background:var(--surface-2);color:var(--muted);
     display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-top:2px;
   }
-  .reading-de{margin:0;font-size:clamp(18px,4.6vw,21px);font-weight:600;line-height:1.55;overflow-wrap:break-word}
+  .reading-de{margin:0;font-size:clamp(17px,4.4vw,18px);font-weight:600;line-height:1.55;overflow-wrap:break-word}
   .reading-baca{
     display:inline-block;margin:9px 0 0;background:var(--surface-2);border:1px dashed var(--line);
     border-radius:10px;padding:6px 11px;font-size:15px;font-weight:700;line-height:1.5;
