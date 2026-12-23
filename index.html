@@ -8,7 +8,11 @@
 <script>
 (function(){
   var t = "light";
-  try { if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark"; } catch(e){}
+  try {
+    var savedTheme = window.localStorage.getItem("flashcard-bahasa-jerman-theme");
+    if (savedTheme === "dark" || savedTheme === "light") t = savedTheme;
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+  } catch(e){}
   document.documentElement.setAttribute("data-theme", t);
   var m = document.getElementById("themeColorMeta");
   if (m) m.setAttribute("content", t === "dark" ? "#081226" : "#f6efe3");
@@ -1502,6 +1506,60 @@
     pos[k] = 0; hafal[k] = {};
   });
 
+  /* ===== Progres tersimpan permanen di HP/browser ini (localStorage) =====
+     Tanda hafal, posisi kartu, saringan, skor terbaik, dan nilai simulasi
+     tetap ada walau tab ditutup dan dibuka lagi berhari-hari kemudian.
+     Datanya hanya di perangkat masing-masing, tidak terkirim ke mana pun. */
+  var STORE_KEY = "flashcard-bahasa-jerman-progress-v1";
+  var bestScores = { kuis:null, tulis:null, artikel:null };
+  var lastDeckMode = "kalimat";
+  function saveProgress(){
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        hafal: hafal, pos: pos, order: order,
+        mode: lastDeckMode, filter: filter, babFilter: babFilter,
+        bestScores: bestScores,
+        simScores: (typeof simScores !== "undefined" && simScores) ? simScores : null
+      }));
+    } catch(e){}
+  }
+  function recordBest(key, score){
+    if(bestScores[key] === null || score > bestScores[key]) bestScores[key] = score;
+    saveProgress();
+    return bestScores[key];
+  }
+  (function restoreProgress(){
+    var saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null"); } catch(e){}
+    if(!saved || typeof saved !== "object") return;
+    Object.keys(DECKS).forEach(function(k){
+      if(saved.hafal && saved.hafal[k]){
+        Object.keys(saved.hafal[k]).forEach(function(idx){
+          var i = parseInt(idx, 10);
+          if(i >= 0 && i < DECKS[k].length) hafal[k][i] = true;
+        });
+      }
+      if(saved.order && Array.isArray(saved.order[k]) && saved.order[k].length === DECKS[k].length){
+        var seen = {}, ok = true;
+        saved.order[k].forEach(function(i){
+          if(typeof i !== "number" || i < 0 || i >= DECKS[k].length || seen[i]) ok = false;
+          seen[i] = true;
+        });
+        if(ok) order[k] = saved.order[k].slice();
+      }
+      if(saved.pos && typeof saved.pos[k] === "number" && saved.pos[k] >= 0) pos[k] = Math.floor(saved.pos[k]);
+    });
+    if(saved.mode && DECKS[saved.mode]){ mode = saved.mode; lastDeckMode = saved.mode; }
+    if(["semua","belum","hafal"].indexOf(saved.filter) >= 0) filter = saved.filter;
+    if(typeof saved.babFilter === "number" && saved.babFilter >= 0 && saved.babFilter <= 10) babFilter = Math.floor(saved.babFilter);
+    if(saved.bestScores){
+      ["kuis","tulis","artikel"].forEach(function(k){
+        if(typeof saved.bestScores[k] === "number") bestScores[k] = saved.bestScores[k];
+      });
+    }
+    window.__savedSimScores = saved.simScores || null;
+  })();
+
   function $(id){ return document.getElementById(id); }
   function shuffleArr(a){
     var b = a.slice();
@@ -1854,6 +1912,7 @@
     });
   }
   function renderDeck(){
+    lastDeckMode = mode;
     $("artikelGuide").hidden = mode !== "grammatik";
     $("statKalimat").textContent = KALIMAT.length;
     $("statKosakata").textContent = KOSAKATA.length;
@@ -1881,6 +1940,7 @@
         $("emptyTitle").textContent = "Semua sudah hafal. Keren!";
         $("emptyText").textContent = "Nggak ada kartu tersisa di saringan ini. Coba bab lain, atau uji ingatanmu di Kuis, Tulis, Artikel, dan Simulasi.";
       }
+      saveProgress();
       return;
     }
     var idx = vis[pos[mode]], c = deck[idx], isHafal = !!hafal[mode][idx];
@@ -1918,6 +1978,7 @@
       });
     }
     ensureDeckRecorder(c, idx);
+    saveProgress();
   }
   function flip(){ flipped = !flipped; cardEl.classList.toggle("flipped", flipped); }
   cardEl.addEventListener("click", flip);
@@ -2151,7 +2212,7 @@
       $("quizBar").style.width = "100%";
       var s = quiz.score, n = quiz.queue.length;
       $("quizDoneTitle").textContent = s===n ? "Sempurna, Schatz! ♥" : (s>=7 ? "Bagus banget, Liebling! 💙" : "Tetap bangga sama kamu, Schatz ♥");
-      $("quizDoneText").textContent = "Skor kamu " + s + " dari " + n + ", Schatz. " +
+      $("quizDoneText").textContent = "Skor kamu " + s + " dari " + n + ", Schatz. Skor terbaikmu " + recordBest("kuis", s) + " dari " + n + " (tersimpan di HP ini). " +
         (s===n ? "Materi A1-nya nempel semua, bangga banget. Kalau mau, kita coba Simulasi Goethe bareng-bareng, pelan-pelan aja." :
          s>=7 ? "Tinggal sedikit lagi, sayang. Yang tadi belum nempel kita ulang sebentar di kartu per bab, terus main ronde baru. Kamu sudah dekat banget." :
          "Dan itu nggak apa-apa sama sekali. Solusinya pelan-pelan aja: balik ke kartu per bab sebentar, baca keras-keras, terus coba ronde baru. Aku temenin, nggak usah minder.");
@@ -2270,7 +2331,7 @@
       $("writeBar").style.width = "100%";
       var s = write.score, n = write.queue.length;
       $("writeDoneTitle").textContent = s===n ? "Sempurna, Schatz! ♥" : (s>=7 ? "Bagus banget, Liebling! 💙" : "Tetap bangga sama kamu, Schatz ♥");
-      $("writeDoneText").textContent = "Kamu menulis benar " + s + " dari " + n + " tanpa ngintip, Schatz. " +
+      $("writeDoneText").textContent = "Kamu menulis benar " + s + " dari " + n + " tanpa ngintip, Schatz. Skor terbaikmu " + recordBest("tulis", s) + " dari " + n + " (tersimpan di HP ini). " +
         (s===n ? "Ejaannya rapi banget, bangga. Kalau mau, kita lanjut ke Simulasi Goethe bareng-bareng, pelan-pelan aja." :
          s>=7 ? "Tinggal poles sedikit lagi, sayang: ulang kosakata yang tadi belum nempel, baca keras-keras sekali, terus ronde baru. Kamu sudah bisa banget." :
          "Menulis memang yang paling susah, jadi nggak usah minder ya. Solusinya: latihan kartu Kosakata sebentar, baca keras-keras, lalu balik ke sini. Pelan-pelan aja, aku temenin sampai bisa.");
@@ -2459,7 +2520,7 @@
       $("artikelBar").style.width = "100%";
       var s = artikelQuiz.score, n = artikelQuiz.queue.length;
       $("artikelDoneTitle").textContent = s===n ? "Sempurna, Schatz! ♥" : (s>=7 ? "Bagus banget, Liebling! 💙" : "Tetap bangga sama kamu, Schatz ♥");
-      $("artikelDoneText").textContent = "Skor artikel kamu " + s + " dari " + n + ", Schatz. " +
+      $("artikelDoneText").textContent = "Skor artikel kamu " + s + " dari " + n + ", Schatz. Skor terbaikmu " + recordBest("artikel", s) + " dari " + n + " (tersimpan di HP ini). " +
         (s===n ? "der, die, das-nya nempel semua, bangga banget. Paket warnanya sudah jadi milikmu." :
          s>=7 ? "Tinggal sedikit lagi, sayang. Yang tadi ketuker, ingat warna paketnya aja — biru, pink, atau emas — terus main ronde baru. Kamu sudah dekat banget." :
          "Dan itu nggak apa-apa sama sekali, der/die/das memang yang paling sering ketuker. Solusinya pelan-pelan aja: baca panduan der · die · das sebentar, ingat warna paketnya, terus coba ronde baru. Aku temenin, nggak usah minder.");
@@ -2482,6 +2543,11 @@
     {key:"sprechen",name:"Sprechen",idName:"Berbicara",mins:15,desc:"3 bagian: perkenalan diri, tanya-jawab dari kartu kata, dan meminta tolong dengan sopan. Ucapkan keras-keras ya."}
   ];
   var simScores = { hoeren:null, lesen:null, schreiben:null, sprechen:null };
+  if(window.__savedSimScores){
+    Object.keys(simScores).forEach(function(k){
+      if(typeof window.__savedSimScores[k] === "number") simScores[k] = window.__savedSimScores[k];
+    });
+  }
   var sim = { key:null, step:0, steps:[], answers:[], plays:{}, checks:{}, timerId:null, secondsLeft:0 };
 
   function moduleByKey(k){
@@ -2584,6 +2650,7 @@
 
   $("btnSimReset").addEventListener("click", function(){
     MODULES.forEach(function(m){ simScores[m.key] = null; });
+    saveProgress();
     renderSimHome();
   });
   $("btnSimQuit").addEventListener("click", renderSimHome);
@@ -2927,6 +2994,7 @@
       body.appendChild(textEl(n+" dari "+SIM_SPRECHEN.checks.length+" kriteria terpenuhi. Di ujian asli kamu berpasangan dengan peserta lain dan dinilai dua penguji — kuncinya berani bicara walau sederhana.", "sub"));
     }
     simScores[sim.key] = score;
+    saveProgress();
     var nextModule = null;
     for(var i=0;i<MODULES.length;i++){
       if(MODULES[i].key===sim.key && i<MODULES.length-1) nextModule = MODULES[i+1];
@@ -2967,6 +3035,10 @@
 
   /* ===== Mode Light (cream) / Dark (navy) ===== */
   var themeChosen = false;
+  try {
+    var st = window.localStorage.getItem("flashcard-bahasa-jerman-theme");
+    if(st === "dark" || st === "light") themeChosen = true;
+  } catch(e){}
   function applyTheme(t){
     document.documentElement.setAttribute("data-theme", t);
     var meta = document.getElementById("themeColorMeta");
@@ -2981,7 +3053,9 @@
     for(var i=0;i<btns.length;i++){
       btns[i].addEventListener("click", function(){
         themeChosen = true;
-        applyTheme(this.getAttribute("data-set-theme"));
+        var t = this.getAttribute("data-set-theme");
+        try { window.localStorage.setItem("flashcard-bahasa-jerman-theme", t); } catch(e){}
+        applyTheme(t);
       });
     }
     applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
@@ -3014,7 +3088,18 @@
     document.addEventListener("keydown", onKey);
   })();
 
-  renderDeck();
+  (function syncRestoredUI(){
+    var sel = $("babSelect");
+    if(sel) sel.value = String(babFilter);
+    document.querySelectorAll(".filter button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === filter ? "true" : "false");
+    });
+    if(mode !== "kalimat"){
+      var tab = document.querySelector('.tab[data-mode="' + mode + '"]');
+      if(tab){ tab.click(); return; }
+    }
+    renderDeck();
+  })();
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
