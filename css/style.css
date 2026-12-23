@@ -1,70 +1,75 @@
-/* Flashcard Bahasa Jerman A1 — stylesheet (palet indigo + pink + lavender) */
-/* ===== Satu keluarga warna: indigo + pink + lavender =====
-     Indigo buat struktur & aksi utama, pink buat yang aktif/benar/die,
-     lavender jadi jembatan di tengahnya (termasuk das), coral cuma
-     buat jawaban salah & rekam. Netralnya semua diwarnai indigo/plum,
-     jadi nggak ada warna nyasar di luar keluarga itu. */
-  /* ===== Mode Light (lilac-blush) ===== */
+/* Flashcard Bahasa Jerman A1 — stylesheet (palet navy + pink + cream) */
+/* ===== Satu keluarga warna: navy murni + pink + biru muda =====
+     Navy buat struktur & aksi utama, pink buat yang aktif/benar/die,
+     biru muda itu navy yang dilembutkan (termasuk das). Benar = pink
+     terang, salah = navy pekat bertuliskan cream, biar dua-duanya
+     beda jauh dan nggak ketuker; merah cuma buat rekam & peringatan.
+     Netralnya semua diwarnai navy, jadi nggak ada warna nyasar. */
+  /* ===== Mode Light (navy-blush) ===== */
   :root, :root[data-theme="light"]{
     color-scheme:light;
-    --bg:#f6f1f8; --bg-glow:#f3d9e6; --bg-glow-2:#e2e6fb; --surface:#fffafd; --surface-2:#ece4f5; --ink:#252145; --muted:#6f6887;
-    --line:#ddd2ea; --navy:#2e3a8c; --navy-ink:#ffffff; --sky:#4353c9; --sky-ink:#ffffff; --sky-soft:#e2e6fb;
-    --red:#c2434b; --red-soft:#fde3e8; --red-ink:#ffffff; --ok:#c2437a; --ok-soft:#ffe1ec; --ok-ink:#ffffff;
-    --card-front:linear-gradient(145deg,#1d245e 0%,#2e3a8c 58%,#5b4aa8 100%);
-    --card-front-ink:#f4f1fd; --card-back:#fffafd;
-    --shadow:0 18px 40px rgba(62,48,110,.16); --radius:20px;
+    --bg:#eef3fa; --bg-glow:#f3d9e6; --bg-glow-2:#dde9f8; --surface:#fcfdff; --surface-2:#e1eaf6; --ink:#10264d; --muted:#5a6b87;
+    --line:#c9d8ec; --navy:#123a7d; --navy-ink:#ffffff; --sky:#1e5aa8; --sky-ink:#ffffff; --sky-soft:#dde9f8;
+    --red:#c92a2a; --red-soft:#fde8e8; --red-ink:#ffffff; --ok:#c2437a; --ok-soft:#ffe1ec; --ok-ink:#ffffff;
+    --card-front:linear-gradient(145deg,#081f47 0%,#123a7d 58%,#2a6bc0 100%);
+    --card-front-ink:#eef4fd; --card-back:#fcfdff;
+    --shadow:0 18px 40px rgba(16,42,84,.16); --radius:20px;
     --headline-accent:#c2437a; --dot-current:#c2437a; --progress-end:#e56b9c; --card-ring:rgba(255,179,198,.30); --mark-on-bg:#c2437a; --mark-on-ink:#ffffff; --sim-on-bg:#c2437a; --sim-on-ink:#ffffff;
     --pink-dot:#e56b9c;
-    --romantic-bg:linear-gradient(135deg,#fff1f6 0%,#ffe1ec 48%,#e6e2f7 100%);
+    --romantic-bg:linear-gradient(135deg,#fff1f6 0%,#ffe1ec 48%,#dbe7f7 100%);
     --romantic-border:#eda9c4; --love:#c2437a; --romantic-shadow:0 14px 32px rgba(229,107,156,.28);
-    --welcome-bg:radial-gradient(520px 340px at 50% 18%, rgba(255,179,198,.50), transparent 65%), linear-gradient(160deg, rgba(246,241,248,.94), rgba(230,226,247,.96));
-    --welcome-card-bg:linear-gradient(165deg,#fffafd,#f1e9f7); --welcome-ink:#252145;
-    --welcome-border:#ddd2ea; --welcome-kicker:#6f6887; --welcome-em:#c2437a;
-    --welcome-sub:#2e3a8c; --welcome-note:#6f6887;
-    --welcome-btn-bg:#ffb3c6; --welcome-btn-ink:#252145;
-    --welcome-shadow:0 30px 70px rgba(62,48,110,.26); --welcome-focus:#4353c9;
-    --btn-track:#ece4f5; --btn-active-bg:#fffafd; --btn-active-ink:#252145;
-    --btn-active-shadow:0 2px 0 rgba(160,140,200,.40),0 4px 12px rgba(62,48,110,.16);
-    --btn-bg:#fffafd; --btn-ink:#4353c9; --btn-border:#ddd2ea;
-    --btn-shadow:0 3px 0 #d8cde8,0 6px 14px rgba(62,48,110,.08);
-    --btn-shadow-press:0 1px 0 #d8cde8,0 3px 8px rgba(62,48,110,.08);
-    --btn-primary-bg:#4353c9; --btn-primary-ink:#ffffff;
-    --btn-primary-shadow:0 3px 0 #2e3a8c,0 8px 18px rgba(67,83,201,.25);
-    --btn-primary-shadow-press:0 1px 0 #2e3a8c,0 4px 10px rgba(67,83,201,.22);
+    --welcome-bg:radial-gradient(520px 340px at 50% 18%, rgba(255,179,198,.50), transparent 65%), linear-gradient(160deg, rgba(238,243,250,.94), rgba(219,231,247,.96));
+    --welcome-card-bg:linear-gradient(165deg,#fcfdff,#e8eff9); --welcome-ink:#10264d;
+    --welcome-border:#c9d8ec; --welcome-kicker:#5a6b87; --welcome-em:#c2437a;
+    --welcome-sub:#123a7d; --welcome-note:#5a6b87;
+    --welcome-btn-bg:#ffb3c6; --welcome-btn-ink:#10264d;
+    --welcome-shadow:0 30px 70px rgba(16,42,84,.26); --welcome-focus:#1e5aa8;
+    --btn-track:#e1eaf6; --btn-active-bg:#fcfdff; --btn-active-ink:#10264d;
+    --btn-active-shadow:0 2px 0 rgba(120,150,195,.40),0 4px 12px rgba(16,42,84,.16);
+    --btn-bg:#fcfdff; --btn-ink:#1e5aa8; --btn-border:#c9d8ec;
+    --btn-shadow:0 3px 0 #c3d4ea,0 6px 14px rgba(16,42,84,.08);
+    --btn-shadow-press:0 1px 0 #c3d4ea,0 3px 8px rgba(16,42,84,.08);
+    --btn-primary-bg:#1e5aa8; --btn-primary-ink:#ffffff;
+    --btn-primary-shadow:0 3px 0 #123a7d,0 8px 18px rgba(30,90,168,.25);
+    --btn-primary-shadow-press:0 1px 0 #123a7d,0 4px 10px rgba(30,90,168,.22);
     --btn-pink-shadow:0 3px 0 #e07a9a,0 8px 18px rgba(229,107,156,.35);
     --btn-pink-shadow-press:0 1px 0 #e07a9a,0 4px 10px rgba(229,107,156,.30);
-    --option-bg:#fffafd;
+    --option-bg:#fcfdff;
+    --cream:#f7ead2; --ok-fill:#ffd3e0; --ok-fill-ink:#14294f; --ok-fill-accent:#a82c5c; --ok-fill-muted:#6b4457;
+    --wrong-bg:#0d3268; --wrong-ink:#f7ead2; --wrong-border:#0d3268; --wrong-badge-bg:#f7ead2; --wrong-badge-ink:#0d3268;
   }
-  /* ===== Mode Dark (indigo-plum) ===== */
+  /* ===== Mode Dark (navy pekat) ===== */
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#141631; --bg-glow:#3a2450; --bg-glow-2:#23265c; --surface:#1d2042; --surface-2:#2a2d57; --ink:#f2eefc; --muted:#b6b0d4;
-    --line:#3a3e6e; --navy:#5b6ee1; --navy-ink:#ffffff; --sky:#9aa8ff; --sky-ink:#171a3d; --sky-soft:#2c3166;
-    --red:#ff7d8a; --red-soft:#46242e; --red-ink:#45151c; --ok:#ffb3c6; --ok-soft:#472647; --ok-ink:#45162e;
-    --card-front:linear-gradient(145deg,#23265c 0%,#333a8c 58%,#5b4aa8 100%);
-    --card-front-ink:#f4f1fd; --card-back:#20234a;
+    --bg:#071831; --bg-glow:#3a2233; --bg-glow-2:#0d2a57; --surface:#0e2547; --surface-2:#16325e; --ink:#eaf1fc; --muted:#a9bcd8;
+    --line:#27497c; --navy:#2a6bc0; --navy-ink:#ffffff; --sky:#8fb8ec; --sky-ink:#081f47; --sky-soft:#173763;
+    --red:#ff6b6b; --red-soft:#4a1f24; --red-ink:#45151c; --ok:#ffb3c6; --ok-soft:#472233; --ok-ink:#45162e;
+    --card-front:linear-gradient(145deg,#0d2a57 0%,#14407f 58%,#2a6bc0 100%);
+    --card-front-ink:#eef4fd; --card-back:#10294f;
     --shadow:0 18px 40px rgba(0,0,0,.45); --radius:20px;
     --headline-accent:#ffb3c6; --dot-current:#ffb3c6; --progress-end:#ff8fab; --card-ring:rgba(255,179,198,.30); --mark-on-bg:#ffb3c6; --mark-on-ink:#45162e; --sim-on-bg:#ffb3c6; --sim-on-ink:#45162e;
     --pink-dot:#ff8fab;
-    --romantic-bg:linear-gradient(135deg,#472647 0%,#372a5e 52%,#23265c 100%);
+    --romantic-bg:linear-gradient(135deg,#472233 0%,#1e3a68 52%,#0d2a57 100%);
     --romantic-border:rgba(255,179,198,.55); --love:#ffb3c6; --romantic-shadow:0 14px 32px rgba(229,107,156,.18);
-    --welcome-bg:radial-gradient(520px 340px at 50% 18%, rgba(255,179,198,.32), transparent 65%), linear-gradient(160deg, rgba(20,22,49,.90), rgba(35,38,92,.94));
-    --welcome-card-bg:linear-gradient(165deg,#2a2d57,#1d2042 72%); --welcome-ink:#f4f1fd;
-    --welcome-border:rgba(174,185,255,.45); --welcome-kicker:#aeb9ff; --welcome-em:#ffb3c6;
-    --welcome-sub:#e6e2f7; --welcome-note:#b6b0d4;
-    --welcome-btn-bg:#ffb3c6; --welcome-btn-ink:#252145;
-    --welcome-shadow:0 30px 70px rgba(0,0,0,.5); --welcome-focus:#aeb9ff;
-    --btn-track:#23264d; --btn-active-bg:#f2eefc; --btn-active-ink:#1d2042;
+    --welcome-bg:radial-gradient(520px 340px at 50% 18%, rgba(255,179,198,.32), transparent 65%), linear-gradient(160deg, rgba(7,24,49,.90), rgba(13,42,87,.94));
+    --welcome-card-bg:linear-gradient(165deg,#16325e,#0e2547 72%); --welcome-ink:#eef4fd;
+    --welcome-border:rgba(168,200,242,.45); --welcome-kicker:#a8c8f2; --welcome-em:#ffb3c6;
+    --welcome-sub:#dbe7f7; --welcome-note:#a9bcd8;
+    --welcome-btn-bg:#ffb3c6; --welcome-btn-ink:#10264d;
+    --welcome-shadow:0 30px 70px rgba(0,0,0,.5); --welcome-focus:#a8c8f2;
+    --btn-track:#0d2a57; --btn-active-bg:#eaf1fc; --btn-active-ink:#0e2547;
     --btn-active-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.35);
-    --btn-bg:#20234a; --btn-ink:#aeb9ff; --btn-border:#3a3e6e;
-    --btn-shadow:0 3px 0 #10122a,0 6px 14px rgba(0,0,0,.28);
-    --btn-shadow-press:0 1px 0 #10122a,0 3px 8px rgba(0,0,0,.28);
-    --btn-primary-bg:#4c5fd5; --btn-primary-ink:#ffffff;
-    --btn-primary-shadow:0 3px 0 #2e3a8c,0 8px 18px rgba(76,95,213,.35);
-    --btn-primary-shadow-press:0 1px 0 #2e3a8c,0 4px 10px rgba(76,95,213,.30);
+    --btn-bg:#10294f; --btn-ink:#a8c8f2; --btn-border:#27497c;
+    --btn-shadow:0 3px 0 #04122a,0 6px 14px rgba(0,0,0,.28);
+    --btn-shadow-press:0 1px 0 #04122a,0 3px 8px rgba(0,0,0,.28);
+    --btn-primary-bg:#2563b8; --btn-primary-ink:#ffffff;
+    --btn-primary-shadow:0 3px 0 #123a7d,0 8px 18px rgba(37,99,184,.35);
+    --btn-primary-shadow-press:0 1px 0 #123a7d,0 4px 10px rgba(37,99,184,.30);
     --btn-pink-shadow:0 3px 0 #b95c7e,0 8px 18px rgba(229,107,156,.28);
     --btn-pink-shadow-press:0 1px 0 #b95c7e,0 4px 10px rgba(229,107,156,.24);
-    --option-bg:#242750;
+    --option-bg:#132c54;
+    --cream:#f7ead2; --ok-fill:#ffb3c6; --ok-fill-ink:#14294f; --ok-fill-accent:#8a1f4d; --ok-fill-muted:#5d2a40;
+    --wrong-bg:#123a7d; --wrong-ink:#f7ead2; --wrong-border:#f7ead2; --wrong-badge-bg:#f7ead2; --wrong-badge-ink:#0d3268;
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
@@ -83,8 +88,8 @@
   .wrap{max-width:780px;margin:0 auto;padding:20px 16px 40px}
   .flag{display:flex;height:6px;border-radius:99px;overflow:hidden;width:72px;margin-bottom:16px}
   .flag span{flex:1}
-  .flag span:nth-child(1){background:#252145}
-  .flag span:nth-child(2){background:#c2434b}
+  .flag span:nth-child(1){background:#10264d}
+  .flag span:nth-child(2){background:#c92a2a}
   .flag span:nth-child(3){background:#e3b34c}
   h1{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(27px,5.6vw,38px);line-height:1.18;letter-spacing:-.01em;margin:0 0 8px;font-weight:600}
   h1 em{font-style:italic;color:var(--headline-accent)}
@@ -168,7 +173,7 @@
   .face.back{background:var(--card-back);border:1.5px solid var(--line);transform:rotateY(180deg)}
   .face-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
   .tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
-  .front .tag{background:rgba(255,255,255,.14);color:#d6dcff}
+  .front .tag{background:rgba(255,255,255,.14);color:#cfe0f7}
   .back .tag{background:var(--sky-soft);color:var(--ink)}
   .hafal-badge{font-size:12.5px;font-weight:800;color:var(--sky);display:none;align-items:center;gap:5px}
   .hafal-badge.on{display:inline-flex}
@@ -181,7 +186,7 @@
   .baca{display:inline-block;align-self:flex-start;background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:9px 14px;font-size:16.5px;font-weight:700}
   .note{margin:14px 0 0;color:var(--muted);font-size:14px;line-height:1.55;white-space:pre-line}
   .face-bottom{position:relative;z-index:1;font-size:13px;font-weight:600}
-  .front .face-bottom{color:rgba(244,241,253,.76)}
+  .front .face-bottom{color:rgba(238,244,253,.76)}
   .back .face-bottom{color:var(--muted)}
   @media (prefers-reduced-motion:reduce){ .card{transition:none} .progress i{transition:none} }
   .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted);line-height:1.6}
@@ -221,36 +226,37 @@
      teksnya kelihatan naik kayak atas-bawah */
   .option{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid var(--btn-border);background:var(--option-bg);color:var(--ink);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:600;line-height:1.4;min-height:54px;box-shadow:var(--btn-shadow)}
   .option .letter{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--surface-2);align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:none}
-  .option.correct{background:var(--ok-soft);border-color:var(--ok);box-shadow:none}
+  .option.correct{background:var(--ok-fill);color:var(--ok-fill-ink);border:2px solid var(--ok);box-shadow:none}
   /* Pilihan yang baru ditandai di Simulasi belum dinilai: biru, bukan
      pink "benar", biar nggak dikira jawabannya sudah pasti betul */
   .option.selected{background:var(--sky-soft);border:2px solid var(--sky)}
   .option.selected .letter{background:var(--sky);color:var(--sky-ink)}
-  .option.wrong{background:var(--red-soft);border-color:var(--red);box-shadow:none}
+  .option.wrong{background:var(--wrong-bg);color:var(--wrong-ink);border:2px solid var(--wrong-border);box-shadow:none}
   .option:disabled{cursor:default;opacity:1;box-shadow:none}
   .option.dim{opacity:.55}
   .feedback{display:none;margin-top:18px;border-radius:14px;padding:15px 17px;line-height:1.55;font-size:15px}
   .feedback.show{display:block}
-  .feedback.ok{background:var(--ok-soft)}
-  .feedback.no{background:var(--red-soft)}
+  .feedback.ok{background:var(--ok-fill);color:var(--ok-fill-ink)}
+  .feedback.no{background:var(--wrong-bg);color:var(--wrong-ink)}
   .feedback.info{background:var(--sky-soft)}
-  /* Paletnya indigo + pink + lavender, jadi nggak ada hijau sama sekali:
-     benar/selesai = pink senada tema, salah = merah salmon, pilihan
-     yang belum dinilai & info = biru. Plus label teks ✓ Benar /
+  /* Paletnya navy + pink + biru muda, jadi nggak ada hijau sama sekali:
+     benar = pink terang bertuliskan navy, salah = navy pekat
+     bertuliskan cream — beda jauh, nggak mirip-mirip lagi. Pilihan
+     yang belum dinilai & info = biru muda. Plus label teks ✓ Benar /
      ✕ Salah biar nggak cuma mengandalkan warna. Berlaku sama di
      Kuis, Tulis, dan Kuis Artikel. */
   .feedback.romantic{
     position:relative;overflow:hidden;border-radius:18px;padding:18px 20px;
     animation:loveIn .45s cubic-bezier(.2,.9,.3,1.15) both;
   }
-  .feedback.romantic.ok{background:var(--ok-soft);border:2px solid var(--ok)}
-  .feedback.romantic.romantic-no{background:var(--red-soft);border:2px solid var(--red)}
+  .feedback.romantic.ok{background:var(--ok-fill);color:var(--ok-fill-ink);border:2px solid var(--ok)}
+  .feedback.romantic.romantic-no{background:var(--wrong-bg);color:var(--wrong-ink);border:2px solid var(--wrong-border)}
   .feedback.romantic.romantic-peek{background:var(--sky-soft);border:2px solid var(--sky)}
   @keyframes loveIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-  .option.correct.romantic{background:var(--ok-soft);border:2px solid var(--ok);box-shadow:0 10px 24px rgba(255,143,171,.22)}
+  .option.correct.romantic{background:var(--ok-fill);color:var(--ok-fill-ink);border:2px solid var(--ok);box-shadow:0 10px 24px rgba(255,143,171,.22)}
   .option.correct.romantic .letter{background:var(--ok);color:var(--ok-ink)}
-  .option.wrong.romantic-wrong{background:var(--red-soft);border:2px solid var(--red)}
-  .option.wrong.romantic-wrong .letter{background:var(--red);color:var(--red-ink)}
+  .option.wrong.romantic-wrong{background:var(--wrong-bg);color:var(--wrong-ink);border:2px solid var(--wrong-border)}
+  .option.wrong.romantic-wrong .letter{background:var(--wrong-badge-bg);color:var(--wrong-badge-ink)}
   /* Label status di kanan pilihan, biar nggak cuma mengandalkan warna */
   .option.correct.romantic,.option.wrong.romantic-wrong{position:relative;padding-right:104px}
   .option.correct.romantic::after,.option.wrong.romantic-wrong::after{
@@ -258,10 +264,13 @@
     font-size:12.5px;font-weight:800;border-radius:99px;padding:4px 11px;white-space:nowrap;
   }
   .option.correct.romantic::after{content:"\2713  Benar";background:var(--ok);color:var(--ok-ink)}
-  .option.wrong.romantic-wrong::after{content:"\2715  Salah";background:var(--red);color:var(--red-ink)}
-  .feedback.romantic.ok b{color:var(--ok)}
-  .feedback.romantic.romantic-no b{color:var(--red)}
-  .feedback.romantic.romantic-no .solution-label{color:var(--red)}
+  .option.wrong.romantic-wrong::after{content:"\2715  Salah";background:var(--wrong-badge-bg);color:var(--wrong-badge-ink)}
+  .feedback.romantic.ok b{color:var(--ok-fill-accent)}
+  .feedback.romantic.ok .solution-label{color:var(--ok-fill-accent)}
+  .feedback.romantic.ok .love-note{color:var(--ok-fill-muted)}
+  .feedback.romantic.romantic-no b{color:var(--cream)}
+  .feedback.romantic.romantic-no .love-note{color:#c9d8ec}
+  .feedback.romantic.romantic-no .solution-label{color:#ffb3c6}
   .feedback.romantic b{
     font-family:"Poppins",system-ui,sans-serif;font-style:italic;font-weight:600;
     font-size:21px;line-height:1.3;color:var(--love);margin-bottom:6px;
@@ -279,10 +288,10 @@
     animation:loveFloat 2.4s ease-out both;
   }
   .love-hearts span:nth-child(1){left:6%;font-size:15px;animation-delay:.05s}
-  .love-hearts span:nth-child(2){left:24%;font-size:20px;animation-delay:.35s;color:#9aa8ff}
+  .love-hearts span:nth-child(2){left:24%;font-size:20px;animation-delay:.35s;color:#8fb8ec}
   .love-hearts span:nth-child(3){left:46%;font-size:13px;animation-delay:.6s}
   .love-hearts span:nth-child(4){left:66%;font-size:18px;animation-delay:.2s}
-  .love-hearts span:nth-child(5){left:84%;font-size:14px;animation-delay:.5s;color:#9aa8ff}
+  .love-hearts span:nth-child(5){left:84%;font-size:14px;animation-delay:.5s;color:#8fb8ec}
   .love-hearts span:nth-child(6){left:93%;font-size:17px;animation-delay:.8s}
   @keyframes loveFloat{
     0%{transform:translateY(0) rotate(-8deg) scale(.8);opacity:0}
@@ -345,9 +354,9 @@
   .check-item[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft);box-shadow:none}
   .check-item[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
   .speak-card{background:var(--card-front);color:var(--card-front-ink);border-radius:16px;padding:22px;text-align:center;margin:0 0 16px}
-  .speak-card .thema{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d6dcff;margin:0 0 8px}
+  .speak-card .thema{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#cfe0f7;margin:0 0 8px}
   .speak-card .word{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(28px,7vw,40px);font-weight:600;margin:0;line-height:1.2}
-  .speak-card .word-id{color:rgba(244,241,253,.82);margin:8px 0 0;font-size:14.5px}
+  .speak-card .word-id{color:rgba(238,244,253,.82);margin:8px 0 0;font-size:14.5px}
   .result-table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15px}
   .result-table td{padding:10px 4px;border-bottom:1px solid var(--line)}
   .result-table td:last-child{text-align:right;font-weight:800;white-space:nowrap}
@@ -370,9 +379,9 @@
   .vn-inline{border:1.5px dashed var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px;background:var(--bg)}
   .vn-inline h3{margin:0 0 4px;font-size:16px}
   .vn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .rec-btn{border:1px solid var(--red);background:var(--red-soft);color:var(--ink);border-radius:16px;padding:11px 18px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:9px;box-shadow:0 3px 0 rgba(194,67,75,.35)}
+  .rec-btn{border:1px solid var(--red);background:var(--red-soft);color:var(--ink);border-radius:16px;padding:11px 18px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:9px;box-shadow:0 3px 0 rgba(201,42,42,.35)}
   .rec-btn .rec-dot{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
-  .rec-btn.recording{background:var(--red);color:var(--red-ink);box-shadow:0 1px 0 rgba(194,67,75,.35)}
+  .rec-btn.recording{background:var(--red);color:var(--red-ink);box-shadow:0 1px 0 rgba(201,42,42,.35)}
   .rec-btn.recording .rec-dot{background:#fff;animation:recPulse 1s ease-in-out infinite}
   @keyframes recPulse{0%,100%{opacity:1}50%{opacity:.25}}
   @media (prefers-reduced-motion:reduce){ .rec-btn.recording .rec-dot{animation:none} }
@@ -465,7 +474,7 @@
     width:fit-content;max-width:218px;min-height:36px;margin:0 auto -4px;
     background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
     padding:7px 11px;font-size:12.5px;font-weight:800;line-height:1.35;color:var(--ink);
-    box-shadow:0 8px 20px rgba(62,48,110,.14);
+    box-shadow:0 8px 20px rgba(16,42,84,.14);
   }
   .cat-bubble::after{
     content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;
@@ -502,7 +511,7 @@
   .cat-btn.celebrate .cat-main{animation:catJump .65s ease-in-out}
   @keyframes catJump{0%,100%{transform:translateY(0) rotate(0deg)}35%{transform:translateY(-17px) rotate(-3deg)}65%{transform:translateY(-4px) rotate(3deg)}}
 
-  .cat-scene{border:1.5px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-top:6px;background:#e9e4f8}
+  .cat-scene{border:1.5px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-top:6px;background:#e2ebf8}
   .mini-bob{transform-box:fill-box;transform-origin:50% 100%;animation:miniBob 3.2s ease-in-out infinite}
   .mini-bob.d2{animation-delay:1.1s}
   @keyframes miniBob{0%,100%{transform:translateY(5px)}50%{transform:translateY(-3px)}}
@@ -546,7 +555,7 @@
   .welcome-heart{position:absolute;color:#ff8fab;opacity:.85;animation:heartFloat 3.2s ease-in-out infinite;pointer-events:none}
   .welcome-heart.h1{top:20px;left:26px;font-size:20px}
   .welcome-heart.h2{top:34px;right:30px;font-size:15px;animation-delay:.8s;color:#ffb3c6}
-  .welcome-heart.h3{bottom:26px;left:38px;font-size:14px;animation-delay:1.5s;color:#aeb9ff}
+  .welcome-heart.h3{bottom:26px;left:38px;font-size:14px;animation-delay:1.5s;color:#a8c8f2}
   .welcome-heart.h4{bottom:40px;right:24px;font-size:22px;animation-delay:.4s}
   @keyframes heartFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(6deg)}}
   @media (prefers-reduced-motion:reduce){.welcome,.welcome-card,.welcome-heart{animation:none;transition:none}}
@@ -626,7 +635,7 @@
   .filter button:active,.theme-toggle button:active{transform:translateY(1px)}
   /* Tab mode diam total: nggak turun pas dipencet, nggak membesar */
   .tab:active{transform:none}
-  .rec-btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(194,67,75,.35)}
+  .rec-btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(201,42,42,.35)}
   .dot-btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--btn-border)}
 
   /* ===== Card hover & pencet ===== */
@@ -640,7 +649,7 @@
   .card.flipped .face.front{visibility:hidden}
   .card.flipped .face.back{visibility:visible}
   @media (hover:hover) and (pointer:fine){
-    .scene:hover .face{box-shadow:0 30px 60px rgba(46,53,102,.30)}
+    .scene:hover .face{box-shadow:0 30px 60px rgba(13,42,84,.30)}
   }
   .scene::after{
     content:"";position:absolute;inset:0;z-index:3;border-radius:var(--radius);
@@ -688,24 +697,24 @@
   @media (max-width:640px){ .skel-tabs{grid-template-columns:repeat(4,1fr)} .skel-tab{height:64px} .skel-card{height:340px} }
   /* ===== Panduan der · die · das ===== */
   :root, :root[data-theme="light"]{
-    --art-der:#4353c9; --art-der-bg:#e2e6fb;
+    --art-der:#123a7d; --art-der-bg:#dde9f8;
     --art-die:#c2437a; --art-die-bg:#ffe1ec;
-    --art-das:#7a4fa3; --art-das-bg:#eee3fa;
+    --art-das:#3f74ba; --art-das-bg:#e3eefb;
   }
   :root[data-theme="dark"]{
-    --art-der:#9aa8ff; --art-der-bg:#2c3166;
-    --art-die:#ffb3c6; --art-die-bg:#472647;
-    --art-das:#cdb2ff; --art-das-bg:#372a5e;
+    --art-der:#6f9ede; --art-der-bg:#173763;
+    --art-die:#ffb3c6; --art-die-bg:#472233;
+    --art-das:#bcd6f7; --art-das-bg:#1e3a68;
   }
-  /* Artikel di muka kartu diwarnai: der indigo, die pink, das lavender */
-  .face.front .art-der{color:#aeb9ff;font-weight:700}
+  /* Artikel di muka kartu diwarnai: der navy, die pink, das biru muda */
+  .face.front .art-der{color:#7fb0e6;font-weight:700}
   .face.front .art-die{color:#ffb3c6;font-weight:700}
-  .face.front .art-das{color:#cdb2ff;font-weight:700}
+  .face.front .art-das{color:#bcd6f7;font-weight:700}
   .artikel-dots{display:inline-flex;gap:4px;vertical-align:middle}
   .artikel-dots i{width:9px;height:9px;border-radius:50%;display:block}
-  .artikel-dots .d-der{background:#5b6ee1}
+  .artikel-dots .d-der{background:#2a6bc0}
   .artikel-dots .d-die{background:#ff8fab}
-  .artikel-dots .d-das{background:#9b7ede}
+  .artikel-dots .d-das{background:#7fb0e6}
   .artikel-guide{
     position:relative;
     background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
@@ -784,10 +793,14 @@
   .option.artikel-option.die .art-word{color:var(--art-die)}
   .option.artikel-option.das{border-color:var(--art-das);background:var(--art-das-bg)}
   .option.artikel-option.das .art-word{color:var(--art-das)}
-  /* Benar pink, salah merah salmon — sama persis kayak Kuis & Tulis.
+  /* Benar pink terang, salah navy/cream — sama persis kayak Kuis & Tulis.
      Labelnya di bawah kata artikelnya, bukan melayang di kanan. */
-  .option.artikel-option.correct.romantic{background:var(--ok-soft);border-color:var(--ok)}
-  .option.artikel-option.wrong.romantic-wrong{background:var(--red-soft);border-color:var(--red)}
+  .option.artikel-option.correct.romantic{background:var(--ok-fill);color:var(--ok-fill-ink);border-color:var(--ok)}
+  .option.artikel-option.correct.romantic .art-word{color:var(--ok-fill-ink)}
+  .option.artikel-option.correct.romantic small{color:var(--ok-fill-muted)}
+  .option.artikel-option.wrong.romantic-wrong{background:var(--wrong-bg);color:var(--wrong-ink);border-color:var(--wrong-border)}
+  .option.artikel-option.wrong.romantic-wrong .art-word{color:var(--cream)}
+  .option.artikel-option.wrong.romantic-wrong small{color:#c9d8ec}
   .option.artikel-option.correct.romantic,.option.artikel-option.wrong.romantic-wrong{padding-right:8px}
   .option.artikel-option.correct.romantic::after,.option.artikel-option.wrong.romantic-wrong::after{
     position:static;transform:none;margin-top:7px;

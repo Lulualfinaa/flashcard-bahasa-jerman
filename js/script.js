@@ -333,7 +333,7 @@
     {bab:6,de:"Ich kann Deutsch sprechen.",id:"Kata kerja modal: können/müssen/wollen",baca:"ikh kan doitsh shpre-khen",note:"Modal di posisi 2, kata kerja utama bentuk dasar di akhir.\nIch muss heute arbeiten. Ich will reisen."},
     {bab:6,de:"ich kann · ich muss · ich will · ich darf",id:"Konjugasi modal (ich = er)",baca:"ikh kan, ikh mus, ikh vil, ikh darf",note:"können: kann/kannst/kann\nmüssen: muss/musst/muss\nwollen: will/willst/will · dürfen: darf/darfst/darf\nmöchten: möchte/möchtest/möchte"},
     {bab:6,de:"Komm! · Kommt! · Kommen Sie!",id:"Perintah (Imperativ)",baca:"kom, komt, ko-men zi",note:"du: Komm! Geh! (tanpa -st)\nihr: Kommt! Geht!\nSie: Kommen Sie! Gehen Sie!\nKata yang e-nya berubah ikut berubah: Sprich! Lies! Iss!"},
-    {bab:1,de:"der Tisch · die Tür · das Buch",id:"Artikel der/die/das — hafalkan bareng katanya",baca:"der tish, di tyr, das bukh",note:"der = maskulin (indigo) · die = feminin (pink) · das = netral (lavender).\nPanduan lengkap kapan pakainya: ketuk tombol “Bingung der · die · das?” di atas kartu.\nJamak selalu die: die Tische, die Bücher."},
+    {bab:1,de:"der Tisch · die Tür · das Buch",id:"Artikel der/die/das — hafalkan bareng katanya",baca:"der tish, di tyr, das bukh",note:"der = maskulin (navy) · die = feminin (pink) · das = netral (biru muda).\nPanduan lengkap kapan pakainya: ketuk tombol “Bingung der · die · das?” di atas kartu.\nJamak selalu die: die Tische, die Bücher."},
     {bab:1,de:"ein Tisch · eine Tür · ein Buch",id:"Artikel tak tentu ein/eine",baca:"ain tish, ai-ne tyr, ain bukh",note:"ein + der/das · eine + die\nDas ist ein Tisch. Das ist eine Tür.\nObjek laki-laki berubah: Ich möchte einen Kaffee."},
     {bab:7,de:"auf dem Tisch · in der Küche",id:"Lokasi: in/an/auf + Dativ",baca:"auf dem tish, in der ky-khe",note:"der→dem · die→der · das→dem\nin dem = im · an dem = am · zu dem = zum · zu der = zur\nDas Buch liegt auf dem Tisch.\nKalau arah (ke mana?) pakai Akkusativ: in die Küche, auf den Tisch."},
     {bab:7,de:"neben, vor, hinter, zwischen, unter, über",id:"Preposisi tempat lain",baca:"ne-ben, for, hin-ter, tsvi-shen, un-ter, y-ber",note:"neben dem Bad = di samping kamar mandi\nvor dem Haus = di depan rumah\nhinter der Schule = di belakang sekolah\nContoh di atas lokasi (di mana?) → Dativ. Arah (ke mana?) → Akkusativ."},
@@ -1443,7 +1443,7 @@
       baca: c.baca
     }));
   }
-  /* Artikel diwarnai biar nempel: der indigo, die pink, das lavender.
+  /* Artikel diwarnai biar nempel: der navy, die pink, das biru muda.
      Hanya artikel di posisi kamus (awal kartu/kalimat, sesudah "/" atau "·")
      yang diwarnai. Bentuk Dativ seperti "an der Universität" dan
      "in der Nähe" TIDAK diwarnai biru, karena kata bendanya die —
@@ -2073,9 +2073,9 @@
   /* ================= KUIS ARTIKEL: der · die · das ================= */
   var artikelQuiz = { started:false, queue:[], i:0, score:0, answered:false, streak:0, praiseIdx:0, comfortIdx:0 };
   var ARTIKEL_META = {
-    der:{kind:"maskulin", color:"indigo"},
+    der:{kind:"maskulin", color:"navy"},
     die:{kind:"feminin", color:"pink"},
-    das:{kind:"netral", color:"lavender"}
+    das:{kind:"netral", color:"biru muda"}
   };
   /* Soal diambil dari kata benda di kartu Kosakata, jadi yang dilatih
      persis artikel yang sudah dilihat di kartu. Kartu pasangan
@@ -2140,15 +2140,15 @@
       if(/e$/.test(noun)) return "banyak kata berakhiran -e pakai die, dan “" + q.de + "” salah satunya — paket pink, ya.";
     }
     if(q.artikel==="das"){
-      if(/(chen|lein)$/.test(noun)) return "akhiran -chen/-lein selalu pakai das, jadi “" + q.de + "” itu paket lavender.";
-      if(/o$/.test(noun)) return "banyak kata berakhiran -o pakai das, dan “" + q.de + "” salah satunya — paket lavender, ya.";
-      if(noun==="Kind") return "anak pakai das, jadi “" + q.de + "” itu paket lavender.";
+      if(/(chen|lein)$/.test(noun)) return "akhiran -chen/-lein selalu pakai das, jadi “" + q.de + "” itu paket biru muda.";
+      if(/o$/.test(noun)) return "banyak kata berakhiran -o pakai das, dan “" + q.de + "” salah satunya — paket biru muda, ya.";
+      if(noun==="Kind") return "anak pakai das, jadi “" + q.de + "” itu paket biru muda.";
     }
     if(q.artikel==="der"){
       if(["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag","Sommer","Winter"].indexOf(noun) >= 0)
-        return "hari dan musim pakai der, jadi “" + q.de + "” itu paket indigo.";
+        return "hari dan musim pakai der, jadi “" + q.de + "” itu paket navy.";
       if(["Mann","Vater","Bruder","Freund","Chef","Kollege","Kunde","Lehrer","Student","Arzt"].indexOf(noun) >= 0)
-        return "orang laki-laki pakai der, jadi “" + q.de + "” itu paket indigo.";
+        return "orang laki-laki pakai der, jadi “" + q.de + "” itu paket navy.";
     }
     return "yang ini nggak ada pola jelasnya, sayang, jadi hafalkan paket " +
       ARTIKEL_META[q.artikel].color + "nya sekalian: “" + q.de + "”, bukan “" + noun + "” saja.";
@@ -2253,7 +2253,7 @@
       $("artikelDoneTitle").textContent = s===n ? "Sempurna, Schatz! ♥" : (s>=7 ? "Bagus banget, Liebling! 💙" : "Tetap bangga sama kamu, Schatz ♥");
       $("artikelDoneText").textContent = "Skor artikel kamu " + s + " dari " + n + ", Schatz. Skor terbaikmu " + recordBest("artikel", s) + " dari " + n + " (tersimpan di HP ini). " +
         (s===n ? "der, die, das-nya nempel semua, bangga banget. Paket warnanya sudah jadi milikmu." :
-         s>=7 ? "Tinggal sedikit lagi, sayang. Yang tadi ketuker, ingat warna paketnya aja — indigo, pink, atau lavender — terus main ronde baru. Kamu sudah dekat banget." :
+         s>=7 ? "Tinggal sedikit lagi, sayang. Yang tadi ketuker, ingat warna paketnya aja — navy, pink, atau biru muda — terus main ronde baru. Kamu sudah dekat banget." :
          "Dan itu nggak apa-apa sama sekali, der/die/das memang yang paling sering ketuker. Solusinya pelan-pelan aja: baca panduan der · die · das sebentar, ingat warna paketnya, terus coba ronde baru. Aku temenin, nggak usah minder.");
     }
   });
@@ -2789,7 +2789,7 @@
     });
   }
 
-  /* ===== Mode Light (lilac-blush) / Dark (indigo-plum) ===== */
+  /* ===== Mode Light (cream) / Dark (navy) ===== */
   var themeChosen = false;
   try {
     var savedThemeChoice = window.localStorage.getItem("flashcard-bahasa-jerman-theme");
@@ -2798,7 +2798,7 @@
   function applyTheme(t){
     document.documentElement.setAttribute("data-theme", t);
     var meta = document.getElementById("themeColorMeta");
-    if(meta) meta.setAttribute("content", t === "dark" ? "#141631" : "#f6f1f8");
+    if(meta) meta.setAttribute("content", t === "dark" ? "#071831" : "#eef3fa");
     var btns = document.querySelectorAll("[data-set-theme]");
     for(var i=0;i<btns.length;i++){
       btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-set-theme") === t ? "true" : "false");
