@@ -44,10 +44,3 @@ flashcard-bahasa-jerman/
 │   └── animation.js
 └── assets/audio/   # 328 file MP3 pengucapan
 ```
-
-## Tentang
-
-Dibuat oleh Lulu Alfina Zahra, S1 Informatika Universitas Trisakti, buat belajar Bahasa Jerman dari nol sekalian portofolio.
-
-- GitHub: [@Lulualfinaa](https://github.com/Lulualfinaa)
-- LinkedIn: [linkedin.com/in/lulualfinazahra](https://www.linkedin.com/in/lulualfinazahra)
