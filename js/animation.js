@@ -90,7 +90,7 @@
   /* Keadaan awal hero (di balik sambutan), dimainkan saat sambutan ditutup */
   gsap.set(heroWords, {yPercent:115, rotate:4});
   gsap.set(".topbar, .hero .lede, .cat-wrap", {y:24, opacity:0});
-  gsap.set(".stat, .tab", {y:16, opacity:0});
+  gsap.set(".stat", {y:16, opacity:0});
   gsap.set("#scene", {y:38, opacity:0, scale:.985});
 
   var started = false;
@@ -103,7 +103,6 @@
       .to(heroWords, {yPercent:0, rotate:0, duration:.9, stagger:.1}, "-=.35")
       .to(".hero .lede, .cat-wrap", {y:0, opacity:1, duration:.75, stagger:.12, clearProps:"transform,opacity"}, "-=.55")
       .to(".stat", {y:0, opacity:1, duration:.55, stagger:.07, clearProps:"transform,opacity"}, "-=.45")
-      .to(".tab", {y:0, opacity:1, duration:.55, stagger:.06, clearProps:"transform,opacity"}, "-=.4")
       .to("#scene", {y:0, opacity:1, scale:1, duration:.85, clearProps:"transform,opacity"}, "-=.35")
       .add(function(){ if(hasST) window.ScrollTrigger.refresh(); });
   }
