@@ -1545,7 +1545,7 @@
     {head:"Hampir, Liebling 💙", note:"Pelan-pelan aja, sweetheart. Yang ini kita simpan di hati, nanti pasti ingat."},
     {head:"Nggak apa-apa, mein Herz ♥", note:"Kamu tetap pinter kok. Kata yang ini aja lagi manja, minta diulang sekali lagi."},
     {head:"Tenang, sweetheart 💙", note:"Aku nggak ke mana-mana. Kita ulang bareng-bareng sampai bisa, ya."},
-    {head:"Belum rezeki, Schatz ♥", note:"Senyum dulu, sayang. Jawaban benarnya sudah di depan mata, tinggal nempel aja."},
+    {head:"Belum benar, Schatz ♥", note:"Senyum dulu, sayang. Jawaban benarnya sudah di depan mata, tinggal nempel aja."},
     {head:"Hampir banget, Liebling 💙", note:"Dikit lagi, sweetheart. Hatiku tetap bangga kamu berani jawab."},
     {head:"Nggak apa-apa, sayang ♥", note:"Belajar memang begitu, ada yang nyangkut ada yang lewat. Yang ini kita tangkap bareng."},
     {head:"Sabar ya, mein Schatz 💙", note:"Satu kata ini belum mau nempel, tapi kamu sudah jauh lebih bisa dari kemarin."}
