@@ -659,6 +659,8 @@
   function restoreSpeakBtn(){
     if(speakingBtn){
       if(speakingBtn._origHTML !== undefined) speakingBtn.innerHTML = speakingBtn._origHTML;
+      var pill0 = speakingBtn.querySelector(".dengar-pill");
+      if(pill0) pill0.textContent = "\u25b6 Dengar";
       speakingBtn.classList.remove("playing");
     }
     speakingBtn = null;
@@ -690,7 +692,11 @@
     if(btn){
       speakingBtn = btn;
       /* Kotak huruf abjad labelnya jangan diganti, cukup ditandai lagi bunyi. */
-      if(btn.getAttribute("data-keep-label")) btn.classList.add("playing");
+      if(btn.getAttribute("data-keep-label")){
+        btn.classList.add("playing");
+        var pill = btn.querySelector(".dengar-pill");
+        if(pill) pill.textContent = "\u266a Bunyi\u2026";
+      }
       else {
         if(btn._origHTML === undefined) btn._origHTML = btn.innerHTML;
         btn.textContent = "\u25a0 Berhenti";
