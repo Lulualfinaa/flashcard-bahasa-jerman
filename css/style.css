@@ -700,22 +700,22 @@
   @media (max-width:640px){ .skel-tabs{grid-template-columns:repeat(4,1fr)} .skel-tab{height:64px} .skel-card{height:340px} }
   /* ===== Panduan der · die · das ===== */
   :root, :root[data-theme="light"]{
-    --art-der:#123a7d; --art-der-bg:#dde9f8;
+    --art-der:#8a6a1f; --art-der-bg:#f7ead2;
     --art-die:#c2437a; --art-die-bg:#ffe1ec;
     --art-das:#3f74ba; --art-das-bg:#e3eefb;
   }
   :root[data-theme="dark"]{
-    --art-der:#6f9ede; --art-der-bg:#173763;
+    --art-der:#f7ead2; --art-der-bg:#4a3d24;
     --art-die:#ffb3c6; --art-die-bg:#472233;
     --art-das:#bcd6f7; --art-das-bg:#1e3a68;
   }
-  /* Artikel di muka kartu diwarnai: der navy, die pink, das biru muda */
-  .face.front .art-der{color:#7fb0e6;font-weight:700}
+  /* Artikel di muka kartu diwarnai: der cream, die pink, das biru muda */
+  .face.front .art-der{color:#f7ead2;font-weight:700}
   .face.front .art-die{color:#ffb3c6;font-weight:700}
   .face.front .art-das{color:#bcd6f7;font-weight:700}
   .artikel-dots{display:inline-flex;gap:4px;vertical-align:middle}
   .artikel-dots i{width:9px;height:9px;border-radius:50%;display:block}
-  .artikel-dots .d-der{background:#2a6bc0}
+  .artikel-dots .d-der{background:#e8cf9a;box-shadow:inset 0 0 0 1px #c9a959}
   .artikel-dots .d-die{background:#ff8fab}
   .artikel-dots .d-das{background:#7fb0e6}
   .artikel-guide{
