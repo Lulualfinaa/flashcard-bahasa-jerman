@@ -930,3 +930,19 @@
       transform:none;
     }
   }
+
+  /* ===== Tab ukuran tetap =====
+     Semua tab sama tinggi dan tidak membesar/mengecil saat
+     aktif, di-hover, atau dipencet; yang berubah hanya warna
+     dan bayangannya. */
+  .tabs{grid-auto-rows:1fr}
+  .tab{
+    height:64px;min-height:64px;
+    transform:none !important;
+    transition:background-color .3s ease,border-color .3s ease,
+      color .3s ease,box-shadow .3s ease;
+  }
+  .tab:hover,.tab:active{transform:none !important}
+  @media (max-width:640px){
+    .tab{height:66px;min-height:66px}
+  }
