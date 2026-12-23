@@ -29,7 +29,18 @@
     }
   }
 
-  if(!hasGsap) return;
+  if(!hasGsap){
+    if(lenis){
+      var startLenis = function(){ lenis.start(); };
+      var wb = document.getElementById("welcomeBtn");
+      if(wb) wb.addEventListener("click", startLenis);
+      if(window.MutationObserver){
+        var mo2 = new MutationObserver(function(){ if(!document.getElementById("welcome")){ mo2.disconnect(); startLenis(); } });
+        mo2.observe(document.body, {childList:true});
+      }
+    }
+    return;
+  }
   var gsap = window.gsap;
   if(hasST) gsap.registerPlugin(window.ScrollTrigger);
 
