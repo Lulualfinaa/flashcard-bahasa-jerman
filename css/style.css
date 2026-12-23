@@ -891,6 +891,12 @@
   .abjad-tile .contoh{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.35}
   .abjad-tile.beda{border-color:var(--sky);background:var(--sky-soft)}
   .abjad-tile.spesial{border-color:var(--romantic-border);background:var(--romantic-bg)}
+  /* Kotak ä ö ü ß dikembalikan ke gradasi navy awal: ungu-navy di
+     sudut kiri atas, lalu navy pekat ke kanan bawah. */
+  :root[data-theme="dark"] .abjad-tile.spesial{
+    border-color:rgba(255,143,171,.55);
+    background:linear-gradient(135deg,#3d2148 0%,#2c2456 48%,#17325f 100%);
+  }
   .abjad-tile.spesial .nama{color:var(--love)}
   /* Tanda tiap huruf bisa diklik buat dengar bunyinya: pil kecil
      "Dengar" di bawah contoh kata. Tanpa ini kotaknya kelihatan kayak
