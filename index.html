@@ -21,7 +21,7 @@
     <div class="skel skel-line"></div>
     <div class="skel skel-line short"></div>
     <div class="skel-pills"><div class="skel skel-pill"></div><div class="skel skel-pill"></div><div class="skel skel-pill"></div><div class="skel skel-pill"></div></div>
-    <div class="skel-tabs"><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div></div>
+    <div class="skel-tabs"><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div><div class="skel skel-tab"></div></div>
     <div class="skel skel-card"></div>
     <div class="skel-controls"><div class="skel skel-btn"></div><div class="skel skel-btn mid"></div><div class="skel skel-btn"></div></div>
     <p class="skel-label">Memuat kartu belajar…</p>
@@ -50,7 +50,7 @@
   <div class="hero">
     <div class="hero-text">
       <h1>Tuntaskan A1, <em>yuk!</em></h1>
-      <p class="lede">Materi inti level A1 ada di sini, dari perkenalan sampai arah jalan — plus simulasi ujian Goethe A1 (Start Deutsch 1) di tab terakhir. Baca keras-keras ya, biar mulutnya ikut hafal, bukan cuma mata.</p>
+      <p class="lede">Materi inti level A1 ada di sini, dari perkenalan sampai arah jalan — plus teks <b>Reading</b> yang agak panjang buat dibaca keras-keras dan direkam jadi VN, dan simulasi ujian Goethe A1 (Start Deutsch 1) di tab terakhir. Baca keras-keras ya, biar mulutnya ikut hafal, bukan cuma mata.</p>
     </div>
     <div class="cat-wrap">
       <button class="cat-btn" id="catBtn" type="button" aria-label="Kucing penyemangat. Ketuk untuk kata semangat.">
@@ -128,12 +128,14 @@
     <span class="stat"><span class="dot"></span><b id="statKalimat">–</b> kalimat</span>
     <span class="stat"><span class="dot"></span><b id="statKosakata">–</b> kosakata</span>
     <span class="stat"><span class="dot"></span><b id="statGrammatik">–</b> grammatik</span>
+    <span class="stat"><span class="dot"></span><b id="statReading">–</b> teks reading</span>
     <span class="stat">Sudah hafal <b id="statHafal">0</b></span>
   </div>
   <div class="tabs" role="tablist" aria-label="Mode belajar">
     <button class="tab" role="tab" aria-selected="true" data-mode="kalimat">Kalimat<small>10 bab A1</small></button>
     <button class="tab" role="tab" aria-selected="false" data-mode="kosakata">Kosakata<small>per kata</small></button>
     <button class="tab" role="tab" aria-selected="false" data-mode="grammatik">Grammatik<small>pola &amp; aturan</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-mode="reading">Reading<small>baca teks panjang</small></button>
     <button class="tab" role="tab" aria-selected="false" data-mode="kuis">Kuis<small>pilih artinya</small></button>
     <button class="tab" role="tab" aria-selected="false" data-mode="tulis">Tulis<small>ketik jawabannya</small></button>
     <button class="tab" role="tab" aria-selected="false" data-mode="artikel">Artikel<small>der · die · das</small></button>
@@ -402,6 +404,45 @@
     </div>
   </section>
 
+  <section class="panel" id="panel-reading" aria-label="Latihan reading teks panjang" hidden>
+    <div class="sheet">
+      <div class="sheet-head">
+        <p class="counter" style="margin:0" id="readingCounter">Bacaan 1 <span>dari 10</span></p>
+        <p class="score" id="readingBab">Bab 1</p>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="readingBar"></i></div>
+      <p class="q-label">Latihan reading — baca keras-keras ya, Schatz</p>
+      <h2 id="readingTitle">Hallo, ich bin Sari</h2>
+      <p class="sub" id="readingTitleId">Halo, saya Sari</p>
+      <div class="reading-meta" id="readingMeta"></div>
+      <div class="reading-steps" aria-label="Cara latihan reading">
+        <span><b>1.</b> Dengarkan contoh bacanya dulu sampai habis.</span>
+        <span><b>2.</b> Baca pelan-pelan per kalimat, ikuti nomornya.</span>
+        <span><b>3.</b> Rekam VN membaca seluruh teksnya — langsung dikoreksi kata per kata.</span>
+      </div>
+      <div class="reading-tools">
+        <button class="chip-btn listen-main" id="btnReadingListen" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          Dengarkan contoh bacanya
+        </button>
+        <button class="chip-btn" id="btnReadingBaca" type="button" aria-pressed="false">Lihat cara baca</button>
+        <button class="chip-btn" id="btnReadingArti" type="button" aria-pressed="false">Lihat artinya</button>
+      </div>
+      <p class="audio-status" id="readingAudioStatus" role="status" aria-live="polite"></p>
+      <div class="reading-text" id="readingText"></div>
+      <div class="reading-nav">
+        <button class="nav-btn" id="btnReadingPrev" type="button">← Bacaan sebelumnya</button>
+        <button class="nav-btn primary" id="btnReadingNext" type="button">Bacaan berikutnya →</button>
+      </div>
+      <div class="dots" id="readingDots" aria-label="Lompat ke bacaan"></div>
+    </div>
+    <div class="vn-box reading-vn">
+      <h2>Rekam VN reading-mu</h2>
+      <p class="sub">Baca <b>seluruh teks di atas</b> keras-keras, dari kalimat pertama sampai terakhir — nggak usah buru-buru, berhenti sebentar di tiap titik itu wajar. Begitu selesai, pengucapanmu <b>langsung dikoreksi di sini</b>: ada skornya, kata yang sudah tepat, dan kata yang perlu diulang. VN-nya juga bisa diputar ulang, diunduh, atau dibagikan.</p>
+      <div id="readingRecorder"></div>
+    </div>
+  </section>
+
   <section class="panel" id="panel-kuis" aria-label="Kuis pilihan arti" hidden>
     <div class="sheet">
       <div class="sheet-head">
@@ -513,8 +554,8 @@
   </section>
 
   <div class="tip">
-    <p><b>Rute belajar yang enak:</b> kenalan dulu sama <b>Abjad A–Z · ä ö ü ß</b> (tombolnya di atas kartu), lalu selesaikan satu bab di <b>Kalimat</b>, bedah <b>Kosakata</b>-nya, lalu pahami polanya di <b>Grammatik</b>. Ulangi bab berikutnya. Kalau 10 bab sudah lewat, uji di <b>Kuis</b>, <b>Tulis</b>, dan kuis <b>Artikel</b> der · die · das, terakhir masuk <b>Simulasi</b>.</p>
-    <p>Kartu yang sudah ditandai hafal bisa disaring pakai tombol “Belum hafal”, jadi yang diulang cuma yang masih nyangkut. Jangan cuma dibaca dalam hati: dengarkan contohnya, lalu rekam VN tiruanmu di kotak <b>Latihan VN</b> di bawah kartu, nanti langsung dikoreksi pengucapannya di situ — di modul Sprechen simulasi juga ada perekamnya. <i>Viel Erfolg!</i> (semangat, ya!)</p>
+    <p><b>Rute belajar yang enak:</b> kenalan dulu sama <b>Abjad A–Z · ä ö ü ß</b> (tombolnya di atas kartu), lalu selesaikan satu bab di <b>Kalimat</b>, bedah <b>Kosakata</b>-nya, pahami polanya di <b>Grammatik</b>, lalu baca teks bab itu keras-keras di <b>Reading</b>. Ulangi bab berikutnya. Kalau 10 bab sudah lewat, uji di <b>Kuis</b>, <b>Tulis</b>, dan kuis <b>Artikel</b> der · die · das, terakhir masuk <b>Simulasi</b>.</p>
+    <p>Kartu yang sudah ditandai hafal bisa disaring pakai tombol “Belum hafal”, jadi yang diulang cuma yang masih nyangkut. Jangan cuma dibaca dalam hati: dengarkan contohnya, lalu rekam VN tiruanmu di kotak <b>Latihan VN</b> di bawah kartu — atau VN yang lebih panjang di <b>Reading</b> — nanti langsung dikoreksi pengucapannya di situ. Di modul Sprechen simulasi juga ada perekamnya. <i>Viel Erfolg!</i> (semangat, ya!)</p>
   </div>
 </main>
 <audio id="voicePlayer" preload="none" hidden></audio>

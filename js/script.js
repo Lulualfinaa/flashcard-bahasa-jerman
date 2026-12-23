@@ -1,4 +1,4 @@
-/* Flashcard Bahasa Jerman A1 — logika aplikasi: data 300 kartu, kuis, tulis, artikel, simulasi Goethe, progres localStorage. */
+/* Flashcard Bahasa Jerman A1 — logika aplikasi: data 300 kartu, reading teks panjang, kuis, tulis, artikel, simulasi Goethe, progres localStorage. */
 (function(){
   "use strict";
 
@@ -350,6 +350,118 @@
     {bab:6,de:"Sehr geehrte Damen und Herren,",id:"Sapaan surat/email resmi",baca:"zer ge-er-te da-men unt he-ren",note:"Pembuka resmi: Sehr geehrte Frau … / Sehr geehrter Herr …\nPenutup: Mit freundlichen Grüßen\nUntuk teman: Liebe … / Lieber … + Viele Grüße"}
   ];
 
+  /* ================= READING =================
+     Satu teks per bab, 8–9 kalimat, makin ke belakang makin panjang.
+     Kosakatanya diambil dari kartu bab itu, jadi yang dibaca keras-keras
+     persis kata yang baru dipelajari. Urutan array = nomor file audio
+     contoh bacanya (reading-01, -02, …), jangan diacak. */
+  var READING = [
+    {bab:1,title:"Hallo, ich bin Sari",titleId:"Halo, saya Sari",sentences:[
+      {de:"Hallo! Ich heiße Sari.",id:"Halo! Nama saya Sari.",baca:"ha-lo! ikh hai-se Sari"},
+      {de:"Ich komme aus Indonesien.",id:"Saya berasal dari Indonesia.",baca:"ikh ko-me aus in-do-ne-zi-en"},
+      {de:"Ich wohne in Jakarta.",id:"Saya tinggal di Jakarta.",baca:"ikh vo-ne in Jakarta"},
+      {de:"Ich bin sechsundzwanzig Jahre alt.",id:"Saya berumur 26 tahun.",baca:"ikh bin zeks-unt-tsvan-tsikh ya-re alt"},
+      {de:"Ich spreche Indonesisch und ein bisschen Deutsch.",id:"Saya bicara bahasa Indonesia dan sedikit bahasa Jerman.",baca:"ikh shpre-khe in-do-ne-zish unt ain bis-khen doitsh"},
+      {de:"Ich lerne jeden Tag ein bisschen Deutsch.",id:"Saya belajar sedikit bahasa Jerman setiap hari.",baca:"ikh ler-ne ye-den tak ain bis-khen doitsh"},
+      {de:"Heute geht es mir gut.",id:"Hari ini kabarku baik.",baca:"hoi-te get es mir gut"},
+      {de:"Ich liebe Kaffee mit Milch und Zucker.",id:"Saya suka sekali kopi dengan susu dan gula.",baca:"ikh li-be ka-fe mit milkh unt tsu-ker"},
+      {de:"Freut mich! Bis bald!",id:"Senang bertemu! Sampai jumpa lagi!",baca:"froit mikh! bis balt"}
+    ]},
+    {bab:2,title:"Meine Woche",titleId:"Semingguku",sentences:[
+      {de:"Heute ist Montag.",id:"Hari ini Senin.",baca:"hoi-te ist mon-tak"},
+      {de:"Am Montag lerne ich Deutsch.",id:"Hari Senin saya belajar bahasa Jerman.",baca:"am mon-tak ler-ne ikh doitsh"},
+      {de:"Der Kurs beginnt um neun Uhr.",id:"Kursusnya mulai jam sembilan.",baca:"der kurs be-gint um noin ur"},
+      {de:"Am Dienstag habe ich einen Termin um zehn Uhr.",id:"Hari Selasa saya ada janji temu jam sepuluh.",baca:"am dins-tak ha-be ikh ai-nen ter-min um tsen ur"},
+      {de:"Mein Geburtstag ist im Juni.",id:"Ulang tahun saya di bulan Juni.",baca:"main ge-burts-tak ist im yu-ni"},
+      {de:"Am Wochenende habe ich frei.",id:"Di akhir pekan saya libur.",baca:"am vo-khen-en-de ha-be ikh frai"},
+      {de:"Am Samstag schlafe ich lange.",id:"Hari Sabtu saya tidur lama.",baca:"am zams-tak shla-fe ikh lang-e"},
+      {de:"Am Sonntag treffe ich meine Freundin.",id:"Hari Minggu saya bertemu teman perempuanku.",baca:"am zon-tak tre-fe ikh mai-ne froin-din"},
+      {de:"Wir trinken Kaffee und sprechen Deutsch.",id:"Kami minum kopi dan bicara bahasa Jerman.",baca:"vir tring-ken ka-fe unt shpre-khen doitsh"}
+    ]},
+    {bab:3,title:"Meine kleine Familie",titleId:"Keluarga kecilku",sentences:[
+      {de:"Das ist meine Familie.",id:"Ini keluarga saya.",baca:"das ist mai-ne fa-mi-li-e"},
+      {de:"Meine Mutter heißt Sinta und mein Vater heißt Budi.",id:"Ibu saya bernama Sinta dan ayah saya bernama Budi.",baca:"mai-ne mu-ter haist Sinta unt main fa-ter haist Budi"},
+      {de:"Meine Mutter ist nett und lustig.",id:"Ibu saya baik dan lucu.",baca:"mai-ne mu-ter ist net unt lus-tikh"},
+      {de:"Mein Vater arbeitet in einem Büro.",id:"Ayah saya bekerja di kantor.",baca:"main fa-ter ar-bai-tet in ai-nem by-ro"},
+      {de:"Ich habe eine Schwester.",id:"Saya punya satu saudara perempuan.",baca:"ikh ha-be ai-ne shves-ter"},
+      {de:"Sie ist jünger als ich.",id:"Dia lebih muda dari saya.",baca:"zi ist yung-er als ikh"},
+      {de:"Wir wohnen zusammen in einem kleinen Haus.",id:"Kami tinggal bersama di rumah kecil.",baca:"vir vo-nen tsu-za-men in ai-nem klai-nen haus"},
+      {de:"Am Wochenende essen wir zusammen und sprechen viel.",id:"Di akhir pekan kami makan bersama dan banyak mengobrol.",baca:"am vo-khen-en-de e-sen vir tsu-za-men unt shpre-khen fil"},
+      {de:"Ich liebe meine Familie.",id:"Saya sayang keluarga saya.",baca:"ikh li-be mai-ne fa-mi-li-e"}
+    ]},
+    {bab:4,title:"Mein Tag",titleId:"Hariku",sentences:[
+      {de:"Ich stehe um sechs Uhr auf.",id:"Saya bangun jam enam.",baca:"ikh shte-e um zeks ur auf"},
+      {de:"Dann frühstücke ich und trinke Kaffee mit Milch.",id:"Lalu saya sarapan dan minum kopi susu.",baca:"dan fry-shty-ke ikh unt tring-ke ka-fe mit milkh"},
+      {de:"Um acht Uhr fahre ich mit dem Bus zur Arbeit.",id:"Jam delapan saya naik bus ke tempat kerja.",baca:"um akht ur fa-re ikh mit dem bus tsur ar-bait"},
+      {de:"Ich arbeite bis siebzehn Uhr.",id:"Saya bekerja sampai jam 17.00.",baca:"ikh ar-bai-te bis zip-tsen ur"},
+      {de:"Am Abend koche ich Reis mit Gemüse.",id:"Malam hari saya masak nasi dengan sayuran.",baca:"am a-bent ko-khe ikh rais mit ge-my-ze"},
+      {de:"Danach lerne ich Deutsch und höre Musik.",id:"Setelah itu saya belajar bahasa Jerman dan dengar musik.",baca:"da-nakh ler-ne ikh doitsh unt hoe-re mu-zik"},
+      {de:"Um elf Uhr gehe ich ins Bett.",id:"Jam sebelas malam saya pergi tidur.",baca:"um elf ur ge-e ikh ins bet"},
+      {de:"Am Sonntag schlafe ich lange und frühstücke langsam.",id:"Hari Minggu saya tidur lama dan sarapan pelan-pelan.",baca:"am zon-tak shla-fe ikh lang-e unt fry-shty-ke lang-zam"}
+    ]},
+    {bab:5,title:"Einkaufen am Samstag",titleId:"Belanja di hari Sabtu",sentences:[
+      {de:"Am Samstag gehe ich in den Supermarkt.",id:"Hari Sabtu saya pergi ke supermarket.",baca:"am zams-tak ge-e ikh in den zu-per-markt"},
+      {de:"Ich kaufe Brot, Käse, Äpfel und Tomaten.",id:"Saya beli roti, keju, apel, dan tomat.",baca:"ikh kau-fe brot, ke-ze, ep-fel unt to-ma-ten"},
+      {de:"Ich brauche auch Milch, Zucker und Kaffee.",id:"Saya juga butuh susu, gula, dan kopi.",baca:"ikh brau-khe aukh milkh, tsu-ker unt ka-fe"},
+      {de:"Die Tomaten kosten drei Euro.",id:"Tomatnya harganya tiga euro.",baca:"di to-ma-ten kos-ten drai oi-ro"},
+      {de:"Der Käse ist teuer, aber sehr gut.",id:"Kejunya mahal, tapi enak sekali.",baca:"der ke-ze ist toi-er, a-ber zer gut"},
+      {de:"An der Kasse sage ich: Guten Tag!",id:"Di kasir saya bilang: Selamat siang!",baca:"an der ka-se za-ge ikh: gu-ten tak"},
+      {de:"Ich bezahle und sage: Vielen Dank!",id:"Saya membayar dan bilang: Terima kasih banyak!",baca:"ikh be-tsa-le unt za-ge: fi-len dangk"},
+      {de:"Zu Hause koche ich und esse mit meiner Familie.",id:"Di rumah saya masak dan makan bersama keluarga.",baca:"tsu hau-ze ko-khe ikh unt e-se mit mai-ner fa-mi-li-e"}
+    ]},
+    {bab:6,title:"Im Büro",titleId:"Di kantor",sentences:[
+      {de:"Ich arbeite in einem Büro.",id:"Saya bekerja di kantor.",baca:"ikh ar-bai-te in ai-nem by-ro"},
+      {de:"Ich kann gut mit dem Computer arbeiten.",id:"Saya bisa bekerja dengan komputer dengan baik.",baca:"ikh kan gut mit dem kom-pyu-ter ar-bai-ten"},
+      {de:"Jeden Tag schreibe ich E-Mails und spreche mit Kunden.",id:"Setiap hari saya menulis email dan bicara dengan klien.",baca:"ye-den tak shrai-be ikh i-meils unt shpre-khe mit kun-den"},
+      {de:"Mein Chef ist freundlich und meine Kollegen sind nett.",id:"Atasan saya ramah dan rekan-rekan kerja saya baik.",baca:"main shef ist froint-likh unt mai-ne ko-le-gen zint net"},
+      {de:"Um zwölf Uhr mache ich eine Pause.",id:"Jam dua belas saya istirahat.",baca:"um tsvoelf ur ma-khe ikh ai-ne pau-ze"},
+      {de:"Ich esse Reis und trinke Wasser.",id:"Saya makan nasi dan minum air putih.",baca:"ikh e-se rais unt tring-ke va-ser"},
+      {de:"Der Termin mit dem Kunden ist um vierzehn Uhr.",id:"Pertemuan dengan klien jam 14.00.",baca:"der ter-min mit dem kun-den ist um fir-tsen ur"},
+      {de:"Ich lerne Deutsch für meine Zukunft.",id:"Saya belajar bahasa Jerman untuk masa depan saya.",baca:"ikh ler-ne doitsh fyr mai-ne tsu-kunft"}
+    ]},
+    {bab:7,title:"Meine Wohnung",titleId:"Tempat tinggalku",sentences:[
+      {de:"Meine Wohnung ist klein, aber gemütlich.",id:"Tempat tinggal saya kecil, tapi nyaman.",baca:"mai-ne vo-nung ist klain, a-ber ge-myt-likh"},
+      {de:"Sie hat ein Zimmer, eine Küche und ein Bad.",id:"Ada satu kamar, dapur, dan kamar mandi.",baca:"zi hat ain tsi-mer, ai-ne ky-khe unt ain bat"},
+      {de:"In meinem Zimmer stehen ein Tisch, ein Stuhl und ein Bett.",id:"Di kamar saya ada meja, kursi, dan tempat tidur.",baca:"in mai-nem tsi-mer shte-en ain tish, ain shtul unt ain bet"},
+      {de:"Auf dem Tisch liegt ein Buch.",id:"Di atas meja ada sebuah buku.",baca:"auf dem tish likt ain bukh"},
+      {de:"Die Küche ist neben dem Bad.",id:"Dapurnya di samping kamar mandi.",baca:"di ky-khe ist ne-ben dem bat"},
+      {de:"Der Supermarkt ist in der Nähe.",id:"Supermarketnya dekat sini.",baca:"der zu-per-markt ist in der ne-e"},
+      {de:"Die Stadt ist groß und laut, aber ich wohne gern hier.",id:"Kotanya besar dan ramai, tapi saya senang tinggal di sini.",baca:"di shtat ist gros unt laut, a-ber ikh vo-ne gern hir"},
+      {de:"Am Abend ist es in meiner Wohnung ruhig.",id:"Malam hari tempat tinggal saya tenang.",baca:"am a-bent ist es in mai-ner vo-nung ru-ikh"}
+    ]},
+    {bab:8,title:"Freizeit und Wetter",titleId:"Waktu luang dan cuaca",sentences:[
+      {de:"In meiner Freizeit höre ich gern Musik.",id:"Di waktu luang saya suka dengar musik.",baca:"in mai-ner frai-tsait hoe-re ikh gern mu-zik"},
+      {de:"Ich schwimme gern und fahre gern Fahrrad.",id:"Saya suka berenang dan suka naik sepeda.",baca:"ikh shvi-me gern unt fa-re gern far-rat"},
+      {de:"Am liebsten reise ich mit Freunden.",id:"Paling suka saya bepergian dengan teman.",baca:"am lip-sten rai-ze ikh mit froin-den"},
+      {de:"Heute ist das Wetter schön und sonnig.",id:"Hari ini cuacanya bagus dan cerah.",baca:"hoi-te ist das ve-ter shoen unt zo-nikh"},
+      {de:"Wir gehen in den Park und essen ein Eis.",id:"Kami pergi ke taman dan makan es krim.",baca:"vir ge-en in den park unt e-sen ain ais"},
+      {de:"Morgen regnet es vielleicht.",id:"Besok mungkin hujan.",baca:"mor-gen reg-net es fi-laikht"},
+      {de:"Dann bleibe ich zu Hause und sehe einen Film.",id:"Kalau begitu saya di rumah saja dan nonton film.",baca:"dan blai-be ikh tsu hau-ze unt ze-e ai-nen film"},
+      {de:"Im Winter ist es kalt, aber im Sommer ist es warm.",id:"Di musim dingin dingin, tapi di musim panas hangat.",baca:"im vin-ter ist es kalt, a-ber im zo-mer ist es varm"}
+    ]},
+    {bab:9,title:"Mir geht es nicht gut",titleId:"Badanku tidak enak",sentences:[
+      {de:"Heute geht es mir nicht gut.",id:"Hari ini badan saya tidak enak.",baca:"hoi-te get es mir nikht gut"},
+      {de:"Ich habe Kopfschmerzen und ein bisschen Fieber.",id:"Kepala saya sakit dan sedikit demam.",baca:"ikh ha-be kopf-shmer-tsen unt ain bis-khen fi-ber"},
+      {de:"Ich muss zum Arzt gehen.",id:"Saya harus pergi ke dokter.",baca:"ikh mus tsum artst ge-en"},
+      {de:"Der Arzt sagt: Nehmen Sie diese Tabletten und schlafen Sie viel.",id:"Dokternya bilang: Minum tablet ini dan tidur yang banyak.",baca:"der artst zakt: ne-men zi di-ze ta-ble-ten unt shla-fen zi fil"},
+      {de:"Zu Hause trinke ich Tee mit Honig.",id:"Di rumah saya minum teh dengan madu.",baca:"tsu hau-ze tring-ke ikh te mit ho-nikh"},
+      {de:"Ich trage eine warme Jacke und bleibe im Bett.",id:"Saya pakai jaket hangat dan tetap di tempat tidur.",baca:"ikh tra-ge ai-ne var-me ya-ke unt blai-be im bet"},
+      {de:"Ich möchte bald wieder gesund sein.",id:"Saya ingin segera sehat lagi.",baca:"ikh moekh-te balt vi-der ge-zunt zain"},
+      {de:"Gesundheit ist sehr wichtig.",id:"Kesehatan itu sangat penting.",baca:"ge-zunt-hait ist zer vikh-tikh"}
+    ]},
+    {bab:10,title:"Eine Reise nach Berlin",titleId:"Perjalanan ke Berlin",sentences:[
+      {de:"Morgen fahre ich mit dem Zug nach Berlin.",id:"Besok saya naik kereta ke Berlin.",baca:"mor-gen fa-re ikh mit dem tsuk nakh ber-lin"},
+      {de:"Der Zug fährt um acht Uhr vom Bahnhof ab.",id:"Keretanya berangkat jam delapan dari stasiun.",baca:"der tsuk fert um akht ur fom ban-hof ap"},
+      {de:"Ich habe eine Fahrkarte und einen kleinen Koffer.",id:"Saya punya tiket dan koper kecil.",baca:"ikh ha-be ai-ne far-kar-te unt ai-nen klai-nen ko-fer"},
+      {de:"Am Bahnhof frage ich: Entschuldigung, wo ist Gleis fünf?",id:"Di stasiun saya bertanya: Permisi, peron lima di mana?",baca:"am ban-hof fra-ge ikh: ent-shul-di-gung, vo ist glais fynf"},
+      {de:"Ein Mann sagt: Gehen Sie geradeaus und dann links.",id:"Seorang laki-laki bilang: Jalan lurus lalu belok kiri.",baca:"ain man zakt: ge-en zi ge-ra-de-aus unt dan links"},
+      {de:"Im Zug sitze ich am Fenster und sehe die Stadt.",id:"Di kereta saya duduk di dekat jendela dan melihat kota.",baca:"im tsuk zi-tse ikh am fens-ter unt ze-e di shtat"},
+      {de:"In Berlin besuche ich meine Freundin.",id:"Di Berlin saya mengunjungi teman perempuanku.",baca:"in ber-lin be-zu-khe ikh mai-ne froin-din"},
+      {de:"Wir gehen ins Kino und essen zusammen.",id:"Kami pergi ke bioskop dan makan bersama.",baca:"vir ge-en ins ki-no unt e-sen tsu-za-men"},
+      {de:"Berlin ist groß und interessant.",id:"Berlin besar dan menarik.",baca:"ber-lin ist gros unt in-te-re-sant"}
+    ]}
+  ];
+
   /* ================= SIMULASI: DATA ================= */
   var SIM_HOEREN = [
     {teil:"Teil 1 · Dialog pendek",audio:"Guten Tag, ich möchte einen Termin beim Arzt. Geht es am Donnerstag um zehn Uhr? Ja, Donnerstag um zehn ist gut. Bringen Sie bitte Ihre Versicherungskarte mit.",q:"Wann ist der Termin beim Arzt?",opts:["Am Mittwoch um zehn Uhr","Am Donnerstag um zehn Uhr","Am Donnerstag um zwölf Uhr"],a:1,ex:"Janji dokternya Kamis jam 10. Jangan lupa bawa kartu asuransi."},
@@ -471,6 +583,7 @@
         hafal: hafal, pos: pos, order: order,
         mode: lastDeckMode, filter: filter, babFilter: babFilter,
         bestScores: bestScores,
+        reading: (typeof reading !== "undefined" && reading) ? { i: reading.i, showBaca: !!reading.showBaca, showArti: !!reading.showArti } : null,
         simScores: (typeof simScores !== "undefined" && simScores) ? simScores : null
       }));
     } catch(e){}
@@ -510,6 +623,7 @@
       });
     }
     window.__savedSimScores = saved.simScores || null;
+    window.__savedReading = saved.reading || null;
   })();
 
   function $(id){ return document.getElementById(id); }
@@ -534,7 +648,7 @@
     return "assets/audio/" + deckMode + "-" + n + ".mp3";
   }
   function showAudioStatus(msg, kind){
-    var ids = ["audioStatus","simAudioStatus"];
+    var ids = ["audioStatus","readingAudioStatus","simAudioStatus"];
     for(var i=0;i<ids.length;i++){
       var el = $(ids[i]);
       if(!el) continue;
@@ -799,8 +913,7 @@
 
     var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
     var canRecognize = !!SpeechRec;
-    var stream = null, recorder = null, chunks = [], blob = null, url = null;
-    var pending = false, cancelled = false;
+    var stream = null, recorder = null, chunks = [], blob = null, url = null, starting = false, cancelled = false;
     var startedAt = 0, tickId = null, rafId = null, audioCtx = null, destroyed = false;
     /* Pengenal suara jalan barengan dengan perekam VN. */
     var recog = null, recogWanted = false, recogError = "", recogNetErrors = 0, finalSegments = [], interimText = "";
@@ -810,13 +923,15 @@
       msg.textContent = text || "";
       msg.className = "vn-msg" + (isErr ? " err" : "");
     }
+    var targetName = opts.targetName || "kalimat kartunya";
+    var targetThis = opts.targetThis || "kalimat kartu ini";
     function idleMsg(){
       if(!canRecord && !canRecognize){
         setMsg("Perekam VN tidak tersedia di browser ini. Buka flashcard ini di Chrome untuk merekam dan dikoreksi langsung, atau kirim VN lewat chat seperti biasa.", true);
       } else if(targetText && canRecognize){
-        setMsg("Ketuk Rekam VN, ucapkan kalimat kartu ini keras-keras, lalu ketuk Selesai. Pengucapanmu langsung dikoreksi di sini.");
+        setMsg("Ketuk Rekam VN, ucapkan " + targetThis + " keras-keras, lalu ketuk Selesai. Pengucapanmu langsung dikoreksi di sini.");
       } else if(targetText && !canRecognize){
-        setMsg("Ketuk Rekam VN, ucapkan kalimat kartu ini keras-keras, lalu ketuk Selesai. Browser ini belum bisa koreksi otomatis — untuk dikoreksi langsung, buka halaman ini di Chrome. Di sini VN-nya tetap bisa diputar ulang dan dibandingkan dengan contohnya.");
+        setMsg("Ketuk Rekam VN, ucapkan " + targetThis + " keras-keras, lalu ketuk Selesai. Browser ini belum bisa koreksi otomatis — untuk dikoreksi langsung, buka halaman ini di Chrome. Di sini VN-nya tetap bisa diputar ulang dan dibandingkan dengan contohnya.");
       } else if(canRecognize){
         setMsg("Ketuk Rekam VN, ucapkan jawabanmu keras-keras, lalu ketuk Selesai. Yang terdengar langsung ditulis di sini.");
       } else {
@@ -925,7 +1040,7 @@
       var vs = document.createElement("span");
       if(grade.score >= 95){
         vb.textContent = "Sempurna, Schatz ♥";
-        vs.textContent = "Semua kata tertangkap persis seperti kalimat kartunya. Pengucapanmu sudah benar.";
+        vs.textContent = "Semua kata tertangkap persis seperti " + targetName + ". Pengucapanmu sudah benar.";
       } else if(grade.score >= 85){
         vb.textContent = "Sudah benar, sayang ♥";
         vs.textContent = grade.okCount + " dari " + grade.total + " kata tertangkap persis. Tinggal poles sedikit lagi di kata yang ditandai.";
@@ -941,7 +1056,7 @@
       panel.appendChild(head);
 
       var lab1 = document.createElement("p"); lab1.className = "vn-corr-label";
-      lab1.textContent = "Kalimat kartunya";
+      lab1.textContent = opts.targetLabel || "Kalimat kartunya";
       var words = document.createElement("div"); words.className = "vn-words";
       grade.targetDisp.forEach(function(w, i){
         var chip = document.createElement("span");
@@ -973,7 +1088,7 @@
       panel.appendChild(lab2); panel.appendChild(heardP);
       if(grade.extra.length){
         var extraNote = document.createElement("p"); extraNote.className = "vn-corr-note";
-        extraNote.textContent = "Kata merah di atas terdengar, tapi nggak ada di kalimat kartunya.";
+        extraNote.textContent = "Kata merah di atas terdengar, tapi nggak ada di " + targetName + ".";
         panel.appendChild(extraNote);
       }
 
@@ -1003,7 +1118,7 @@
       actions.innerHTML = "";
       if(opts.exampleSrc){
         var ex = document.createElement("button");
-        ex.type = "button"; ex.className = "chip-btn"; ex.textContent = "▶ Dengarkan contohnya";
+        ex.type = "button"; ex.className = "chip-btn"; ex.textContent = opts.exampleLabel || "▶ Dengarkan contohnya";
         ex.addEventListener("click", function(){ player.pause(); playVoice(opts.exampleSrc, ex); });
         actions.appendChild(ex);
       }
@@ -1170,16 +1285,17 @@
         liveText.textContent = "";
       }
       setMsg(targetText
-        ? "Merekam… ucapkan kalimatnya sekarang. Ketuk Selesai kalau sudah, nanti langsung dikoreksi."
+        ? "Merekam… ucapkan " + targetThis + " sekarang. Ketuk Selesai kalau sudah, nanti langsung dikoreksi."
         : "Merekam… ucapkan sekarang. Ketuk Selesai kalau sudah.");
       tickId = setInterval(function(){
         var sec = Math.floor((Date.now()-startedAt)/1000);
         timerEl.textContent = fmt(sec);
-        if(sec >= 120) stop();
+        if(sec >= (opts.maxSeconds || 120)) stop();
       }, 250);
     }
     function start(){
-      if(pending) return;
+      if(starting) return;
+      starting = true;
       cancelled = false;
       stopSpeaking();
       player.pause();
@@ -1189,16 +1305,15 @@
       if(!canRecord){
         /* Browser tanpa perekam tapi punya pengenal suara: tetap
            bisa dikoreksi, cuma VN-nya nggak bisa diputar ulang. */
+        starting = false;
         recordingDone = true;
         beginUi();
         startRecognition();
         return;
       }
-      pending = true;
-      recBtn.disabled = true;
       setMsg("Minta izin mikrofon…");
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-        pending = false; recBtn.disabled = false;
+        starting = false;
         if(destroyed || cancelled){ s.getTracks().forEach(function(t){ t.stop(); }); return; }
         stream = s; chunks = [];
         var mime = pickMime();
@@ -1216,7 +1331,7 @@
         startRecognition();
         startLevelMeter();
       }).catch(function(err){
-        pending = false; recBtn.disabled = false;
+        starting = false;
         var name = err && err.name;
         if(name === "NotAllowedError" || name === "SecurityError"){
           setMsg("Izin mikrofon ditolak, jadi VN belum bisa direkam dan pengucapan belum bisa dikoreksi. Izinkan mikrofon untuk halaman ini di pengaturan browser, lalu coba lagi. Kalau dibuka di dalam WhatsApp dan tetap ditolak, buka flashcard ini di Chrome.", true);
@@ -1363,6 +1478,7 @@
     $("statKalimat").textContent = KALIMAT.length;
     $("statKosakata").textContent = KOSAKATA.length;
     $("statGrammatik").textContent = GRAMMATIK.length;
+    $("statReading").textContent = READING.length;
     $("statHafal").textContent = hafalCount() + " dari " + TOTAL;
     var vis = visibleIndices();
     var deck = DECKS[mode];
@@ -1493,6 +1609,119 @@
   $("btnArtikelGuide").addEventListener("click", function(){ toggleGuide("artikel", "artikelGuide"); });
   $("btnVerbGuide").addEventListener("click", function(){ toggleGuide("verb", "verbGuide"); });
 
+  /* ================= READING: LOGIKA ================= */
+  var reading = { i:0, showBaca:false, showArti:false, recKey:null };
+  if(window.__savedReading){
+    if(typeof window.__savedReading.i === "number") reading.i = Math.min(READING.length-1, Math.max(0, Math.floor(window.__savedReading.i)));
+    reading.showBaca = !!window.__savedReading.showBaca;
+    reading.showArti = !!window.__savedReading.showArti;
+  }
+  function readingAudioSrc(idx){
+    var n = String(idx + 1);
+    if(n.length < 2) n = "0" + n;
+    return "assets/audio/reading-" + n + ".mp3";
+  }
+  function readingTextOf(p){
+    return p.sentences.map(function(s){ return s.de; }).join(" ");
+  }
+  function ensureReadingRecorder(p){
+    if(reading.recKey === reading.i) return; /* bacaan sama: VN yang sudah direkam jangan dibuang */
+    destroyRecordersIn($("readingRecorder"));
+    $("readingRecorder").innerHTML = "";
+    reading.recKey = reading.i;
+    $("readingRecorder").appendChild(createRecorder({
+      exampleSrc: readingAudioSrc(reading.i),
+      exampleLabel: "▶ Dengarkan contoh bacanya",
+      filename: "vn-reading-" + slugify(p.title),
+      targetText: readingTextOf(p),
+      targetLabel: "Teks bacaannya",
+      targetName: "teks bacaannya",
+      targetThis: "seluruh teks bacaan ini",
+      maxSeconds: 180
+    }));
+  }
+  function renderReading(){
+    var p = READING[reading.i];
+    var words = readingTextOf(p).split(/\s+/).filter(Boolean).length;
+    $("readingCounter").innerHTML = "Bacaan " + (reading.i+1) + " <span>dari " + READING.length + "</span>";
+    $("readingBab").textContent = BAB[p.bab] || "";
+    $("readingBar").style.width = ((reading.i+1)/READING.length*100) + "%";
+    $("readingTitle").textContent = p.title;
+    $("readingTitleId").textContent = p.titleId + " — teks bab ini, dibaca dari awal sampai akhir.";
+    var meta = $("readingMeta");
+    meta.innerHTML = "";
+    [p.sentences.length + " kalimat", "±" + words + " kata", "target VN ±1 menit"].forEach(function(t){
+      var pill = document.createElement("span");
+      pill.className = "pill accent"; pill.textContent = t;
+      meta.appendChild(pill);
+    });
+    var bacaBtn = $("btnReadingBaca"), artiBtn = $("btnReadingArti");
+    bacaBtn.setAttribute("aria-pressed", reading.showBaca ? "true" : "false");
+    bacaBtn.textContent = reading.showBaca ? "Sembunyikan cara baca" : "Lihat cara baca";
+    artiBtn.setAttribute("aria-pressed", reading.showArti ? "true" : "false");
+    artiBtn.textContent = reading.showArti ? "Sembunyikan artinya" : "Lihat artinya";
+    var box = $("readingText");
+    box.innerHTML = "";
+    p.sentences.forEach(function(s, i){
+      var row = document.createElement("div");
+      row.className = "reading-sentence";
+      var num = document.createElement("span");
+      num.className = "reading-num"; num.textContent = String(i+1);
+      num.setAttribute("aria-hidden", "true");
+      var body = document.createElement("div");
+      var de = document.createElement("p");
+      de.className = "reading-de"; de.textContent = s.de;
+      body.appendChild(de);
+      if(reading.showBaca){
+        var baca = document.createElement("span");
+        baca.className = "reading-baca"; baca.textContent = s.baca;
+        body.appendChild(baca);
+      }
+      if(reading.showArti){
+        var arti = document.createElement("span");
+        arti.className = "reading-arti"; arti.textContent = s.id;
+        body.appendChild(arti);
+      }
+      row.appendChild(num); row.appendChild(body);
+      box.appendChild(row);
+    });
+    $("btnReadingPrev").disabled = reading.i === 0;
+    $("btnReadingNext").disabled = reading.i === READING.length-1;
+    var dots = $("readingDots");
+    dots.innerHTML = "";
+    READING.forEach(function(rp, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot-btn" + (i===reading.i ? " current" : "");
+      b.textContent = String(i+1);
+      b.setAttribute("aria-label", "Ke bacaan " + (i+1) + ": " + rp.title);
+      b.addEventListener("click", function(){ goReading(i); });
+      dots.appendChild(b);
+    });
+    ensureReadingRecorder(p);
+  }
+  function goReading(i){
+    if(i < 0 || i >= READING.length || i === reading.i) return;
+    stopSpeaking();
+    stopAllRecordings();
+    reading.i = i;
+    renderReading();
+    saveProgress();
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("panel-reading").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+  }
+  $("btnReadingPrev").addEventListener("click", function(){ goReading(reading.i - 1); });
+  $("btnReadingNext").addEventListener("click", function(){ goReading(reading.i + 1); });
+  $("btnReadingListen").addEventListener("click", function(){
+    playVoice(readingAudioSrc(reading.i), this);
+  });
+  $("btnReadingBaca").addEventListener("click", function(){
+    reading.showBaca = !reading.showBaca; renderReading(); saveProgress();
+  });
+  $("btnReadingArti").addEventListener("click", function(){
+    reading.showArti = !reading.showArti; renderReading(); saveProgress();
+  });
+
   /* ================= TABS ================= */
   document.querySelectorAll(".tab").forEach(function(tab){
     tab.addEventListener("click", function(){
@@ -1502,6 +1731,7 @@
       });
       var isDeck = (mode==="kalimat" || mode==="kosakata" || mode==="grammatik");
       $("panel-deck").hidden = !isDeck;
+      $("panel-reading").hidden = mode!=="reading";
       $("panel-kuis").hidden = mode!=="kuis";
       $("panel-tulis").hidden = mode!=="tulis";
       $("panel-artikel").hidden = mode!=="artikel";
@@ -1510,6 +1740,7 @@
       stopAllRecordings();
       showAudioStatus("");
       if(isDeck) renderDeck();
+      if(mode==="reading") renderReading();
       if(mode==="kuis" && !quiz.started) startQuiz();
       if(mode==="tulis" && !write.started) startWrite();
       if(mode==="artikel" && !artikelQuiz.started) startArtikelQuiz();
@@ -1567,7 +1798,7 @@
     return ROMANTIC_COMFORT[state.comfortIdx++ % ROMANTIC_COMFORT.length];
   }
   function fillRomanticFeedback(fb, praise, q, correct, solution){
-    fb.className = "feedback show romantic" + (correct === false ? " romantic-no" : " ok");
+    fb.className = "feedback show romantic" + (correct === false ? " romantic-no" : correct === true ? " ok" : " romantic-peek");
     fb.innerHTML = "";
     var hearts = document.createElement("span");
     hearts.className = "love-hearts";
@@ -1754,7 +1985,7 @@
       fillRomanticFeedback(fb, romanticPraiseFor(write.streak, write), q, true);
     } else if(revealed){
       fillRomanticFeedback(fb, {head:"Ngintip dulu nggak apa-apa, Schatz ♥",
-        note:"Ngintip juga bagian dari belajar, sayang. Nggak usah minder, ya."}, q, false,
+        note:"Ngintip juga bagian dari belajar, sayang. Nggak usah minder, ya."}, q, null,
         "baca keras-keras “" + q.baca + "” sekali, lalu eja “" + q.de + "” pelan-pelan dalam hati. Habis itu lanjut aja, nanti dia nempel sendiri.");
     } else {
       fillRomanticFeedback(fb, romanticComfortFor(write), q, false,
@@ -2054,7 +2285,6 @@
   }
 
   function renderSimHome(){
-    sim.key = null;
     stopTimer();
     stopSpeaking();
     destroyRecordersIn($("simBody"));
@@ -2235,14 +2465,14 @@
     q.opts.forEach(function(opt, i){
       var b = document.createElement("button");
       b.type = "button"; b.className = "option";
-      if(sim.answers[step.idx] === i) b.classList.add("correct");
+      if(sim.answers[step.idx] === i) b.classList.add("selected");
       var s = document.createElement("span"); s.className = "letter"; s.textContent = letters[i];
       b.appendChild(s);
       b.appendChild(document.createTextNode(opt));
       b.addEventListener("click", function(){
         sim.answers[step.idx] = i;
-        Array.prototype.forEach.call(box.children, function(x){ x.classList.remove("correct"); });
-        b.classList.add("correct");
+        Array.prototype.forEach.call(box.children, function(x){ x.classList.remove("selected"); });
+        b.classList.add("selected");
         setNext(isLast ? "Selesai — lihat nilai →" : "Soal berikutnya →", true, advance);
       });
       box.appendChild(b);
@@ -2532,8 +2762,8 @@
   /* ===== Mode Light (cream) / Dark (navy) ===== */
   var themeChosen = false;
   try {
-    var st = window.localStorage.getItem("flashcard-bahasa-jerman-theme");
-    if(st === "dark" || st === "light") themeChosen = true;
+    var savedThemeChoice = window.localStorage.getItem("flashcard-bahasa-jerman-theme");
+    if(savedThemeChoice === "dark" || savedThemeChoice === "light") themeChosen = true;
   } catch(e){}
   function applyTheme(t){
     document.documentElement.setAttribute("data-theme", t);
@@ -2549,9 +2779,9 @@
     for(var i=0;i<btns.length;i++){
       btns[i].addEventListener("click", function(){
         themeChosen = true;
-        var t = this.getAttribute("data-set-theme");
-        try { window.localStorage.setItem("flashcard-bahasa-jerman-theme", t); } catch(e){}
-        applyTheme(t);
+        var chosenTheme = this.getAttribute("data-set-theme");
+        try { window.localStorage.setItem("flashcard-bahasa-jerman-theme", chosenTheme); } catch(e){}
+        applyTheme(chosenTheme);
       });
     }
     applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
@@ -2584,7 +2814,7 @@
     document.addEventListener("keydown", onKey);
   })();
 
-    (function syncRestoredUI(){
+  (function syncRestoredUI(){
     var sel = $("babSelect");
     if(sel) sel.value = String(babFilter);
     document.querySelectorAll(".filter button").forEach(function(b){
