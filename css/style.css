@@ -918,9 +918,11 @@
      "Dengar" di bawah contoh kata. Tanpa ini kotaknya kelihatan kayak
      kartu diam, jadi orang nggak kepikiran buat ngetuk. */
   .abjad-hint{display:inline-flex;align-items:center;font-size:13.5px;font-weight:700;color:var(--muted)}
+  /* Pil "Dengar" pink senada sambutan, tulisan navy biar kebaca;
+     kotak ä ö ü ß latarnya sudah pink jadi pilnya tetap navy di atas. */
   .abjad-sound{
     display:inline-flex;align-items:center;gap:4px;margin-top:7px;
-    background:var(--sky-soft);color:var(--sky);
+    background:var(--welcome-btn-bg);color:var(--welcome-btn-ink);
     border-radius:99px;padding:4px 7px;font-size:10.5px;font-weight:800;line-height:1.3;
   }
   .abjad-sound svg{width:12px;height:12px;flex:none}
