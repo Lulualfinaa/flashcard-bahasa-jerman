@@ -636,8 +636,12 @@
   .filter button:active{transform:translateY(1px)}
   /* Light/Dark diam total: ukurannya tetap, nggak membesar pas diklik */
   .theme-toggle button:active{transform:none}
-  /* Tab mode diam total: nggak turun pas dipencet, nggak membesar */
-  .tab:active{transform:none}
+  /* Tab mode diam total: nggak turun pas dipencet, nggak membesar.
+     Span ripple juga disembunyikan — tanpa styling ia ikut jadi item
+     flex di dalam tab dan bikin tab kelihatan membesar pas disentuh. */
+  .tab,.tab:hover,.tab:active,.tab:focus{transform:none;animation:none}
+  .tab{overflow:hidden;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+  .tab .ripple{display:none !important}
   /* Berikutnya/Sebelumnya diam total: nggak turun/membesar pas dipencet */
   #btnPrev:not(:disabled):active,#btnNext:not(:disabled):active{transform:none}
   .rec-btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(201,42,42,.35)}
