@@ -1575,11 +1575,40 @@
     else { hafal[mode][idx] = true; catCheer("Miau! Gut gemacht!"); }
     renderDeck();
   });
+  /* Umpan balik Acak/Urutkan lagi: tombolnya diam (nggak bergerak/
+     membesar), jadi tanda kepencetnya warna pink + tulisan status.
+     Tanpa ini tombol terasa mati, apalagi kartunya ada di bawah
+     saringan jadi perubahannya nggak kelihatan dari posisi tombol. */
+  var deckStatusTimer = null;
+  function deckFeedback(btn, msg){
+    btn.classList.add("just-pressed");
+    var st = $("deckStatus");
+    if(st) st.textContent = msg;
+    if(deckStatusTimer) clearTimeout(deckStatusTimer);
+    deckStatusTimer = setTimeout(function(){
+      btn.classList.remove("just-pressed");
+      if(st) st.textContent = "";
+    }, 1800);
+  }
   $("btnShuffle").addEventListener("click", function(){
-    order[mode] = shuffleArr(order[mode]); pos[mode] = 0; renderDeck();
+    var visBefore = visibleIndices();
+    var firstBefore = visBefore.length ? visBefore[0] : null;
+    order[mode] = shuffleArr(order[mode]);
+    /* Pastikan kartu pertama yang kelihatan benar-benar ganti,
+       biar ketahuan acaknya jalan. */
+    var visAfter = visibleIndices();
+    if(visAfter.length > 1 && visAfter[0] === firstBefore){
+      var a = order[mode].indexOf(visAfter[0]);
+      var b = order[mode].indexOf(visAfter[1]);
+      var t = order[mode][a]; order[mode][a] = order[mode][b]; order[mode][b] = t;
+    }
+    pos[mode] = 0; renderDeck();
+    deckFeedback(this, "Sudah diacak \u2665 urutan kartunya baru.");
   });
   $("btnOrder").addEventListener("click", function(){
-    order[mode] = DECKS[mode].map(function(_,i){return i;}); pos[mode] = 0; renderDeck();
+    order[mode] = DECKS[mode].map(function(_,i){return i;});
+    pos[mode] = 0; renderDeck();
+    deckFeedback(this, "Urutan dikembalikan seperti semula \u2665");
   });
   document.querySelectorAll(".filter button").forEach(function(b){
     b.addEventListener("click", function(){
