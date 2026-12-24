@@ -1011,7 +1011,7 @@
     function vnFilename(){
       return (opts.filename || "vn-latihan") + extFor(blob ? (blob.type || "") : "");
     }
-    function downloadVn(){
+    function downloadVn(prefix){
       if(!blob) return false;
       try {
         var a = document.createElement("a");
@@ -1021,7 +1021,7 @@
         document.body.appendChild(a);
         a.click();
         setTimeout(function(){ a.remove(); URL.revokeObjectURL(dlUrl); }, 4000);
-        setMsg("VN diunduh sebagai " + vnFilename() + ". Cek folder Download di HP kamu ya.");
+        setMsg((prefix ? prefix + " " : "") + "VN diunduh sebagai " + vnFilename() + ". Cek folder Download di HP kamu ya, lalu kirim file itu dari sana.");
         return true;
       } catch(e){
         setMsg("Unduh VN gagal di browser ini. Coba tombol Bagikan VN, atau buka halaman ini di Chrome.", true);
@@ -1203,26 +1203,47 @@
         dl.type = "button"; dl.className = "chip-btn"; dl.textContent = "Unduh VN";
         dl.addEventListener("click", downloadVn);
         actions.appendChild(dl);
-        if(navigator.share){
-          var sh = document.createElement("button");
-          sh.type = "button"; sh.className = "chip-btn"; sh.textContent = "Bagikan VN";
-          sh.addEventListener("click", function(){
-            var cleanType = (blob.type || "audio/wav").split(";")[0];
-            var file = null;
-            try { file = new File([blob], vnFilename(), {type: cleanType}); } catch(e){}
-            function fallback(){
-              setMsg("Bagikan langsung nggak jalan di browser ini, jadi VN-nya kuunduh saja — dari folder Download bisa kamu kirim ke mana pun.");
-              downloadVn();
-            }
-            if(file && (!navigator.canShare || navigator.canShare({files:[file]}))){
-              navigator.share({files:[file], title:"VN latihan bahasa Jerman"}).catch(function(err){
-                if(err && err.name === "AbortError") return;
-                fallback();
-              });
-            } else fallback();
-          });
-          actions.appendChild(sh);
-        }
+        /* Tombol Bagikan selalu tampil dan selalu memberi kabar:
+           berhasil, dibatalkan, atau gagal lalu diunduh sebagai
+           cadangan. Payload-nya files saja (tanpa title/text) —
+           campuran title+files ditolak sebagian browser Android.
+           File WAV dibuat sekali di sini, bukan pas klik, supaya
+           ketukan pengguna langsung membuka menu bagikan. */
+        var shareFile = null;
+        try {
+          var cleanType = (blob.type || "audio/wav").split(";")[0].trim().toLowerCase();
+          if(cleanType === "audio/x-wav" || cleanType === "audio/wave") cleanType = "audio/wav";
+          shareFile = new File([blob], vnFilename(), {type: cleanType, lastModified: Date.now()});
+        } catch(e){ shareFile = null; }
+        var sh = document.createElement("button");
+        sh.type = "button"; sh.className = "chip-btn"; sh.textContent = "Bagikan VN";
+        sh.addEventListener("click", function(){
+          function fallback(reason){
+            downloadVn("Bagikan langsung belum bisa di browser ini" + (reason ? " (" + reason + ")" : "") + ", jadi VN-nya kuunduh saja.");
+          }
+          if(!shareFile){ fallback("file VN belum siap"); return; }
+          if(!navigator.share){ fallback("menu bagikan tidak tersedia"); return; }
+          var payload = {files:[shareFile]};
+          var can = true;
+          try { can = !navigator.canShare || navigator.canShare(payload); } catch(e){ can = false; }
+          if(!can){ fallback("browser menolak file " + shareFile.name); return; }
+          setMsg("Membuka menu bagikan… pilih WhatsApp atau aplikasi tujuanmu ya.");
+          var promise;
+          try { promise = navigator.share(payload); }
+          catch(err){ fallback(err && err.name ? err.name : "ditolak browser"); return; }
+          if(promise && promise.then){
+            promise.then(function(){
+              setMsg("VN sudah dibagikan. Kalau aplikasinya belum terkirim, cek draf di aplikasi tujuanmu ya.");
+            }).catch(function(err){
+              if(err && err.name === "AbortError"){
+                setMsg("Bagikan dibatalkan, VN-nya tetap aman di sini. Ketuk Bagikan VN lagi kalau mau coba, atau Unduh VN.");
+                return;
+              }
+              fallback(err && err.name ? err.name : "ditolak browser");
+            });
+          }
+        });
+        actions.appendChild(sh);
       }
     }
     function maybeFinish(){
