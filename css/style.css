@@ -1000,3 +1000,13 @@
   .abjad-tile .huruf,.abjad-tile .nama,.abjad-tile .contoh{max-width:100%;overflow-wrap:anywhere}
   .abjad-sound{max-width:100%;padding-left:7px;padding-right:7px;white-space:nowrap}
   .artikel-guide{min-width:0;max-width:100%}
+
+  /* Gambar lucu kartu Kosakata: diam total, tanpa animasi membesar/gerak. */
+  .kosakata-gambar{position:relative;align-self:center;width:150px;height:132px;margin:2px auto 18px;background:#fff7e8;border-radius:42% 58% 55% 45%/48% 44% 56% 52%;box-shadow:0 14px 28px rgba(4,20,48,.28),inset 0 -8px 0 rgba(255,179,198,.45);display:flex;align-items:center;justify-content:center}
+  .kosakata-gambar[hidden]{display:none}
+  .gambar-emoji{font-size:76px;line-height:1;filter:drop-shadow(0 6px 6px rgba(16,38,77,.18))}
+  .gambar-pipi{position:absolute;bottom:30px;width:20px;height:12px;border-radius:50%;background:rgba(255,145,175,.75)}
+  .gambar-pipi.kiri{left:24px}.gambar-pipi.kanan{right:24px}
+  .gambar-sparkle{position:absolute;color:#ffb3c6;font-size:18px}
+  .gambar-sparkle.s1{top:12px;left:20px}.gambar-sparkle.s2{right:18px;bottom:16px;font-size:14px}
+  @media (max-width:640px){.kosakata-gambar{width:136px;height:120px;margin-bottom:14px}.gambar-emoji{font-size:68px}}
