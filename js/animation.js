@@ -91,7 +91,6 @@
   gsap.set(heroWords, {yPercent:115, rotate:4});
   gsap.set(".topbar, .hero .lede, .cat-wrap", {y:24, opacity:0});
   gsap.set(".stat", {y:16, opacity:0});
-  gsap.set("#scene", {y:38, opacity:0});
 
   var started = false;
   function startExperience(){
@@ -103,7 +102,6 @@
       .to(heroWords, {yPercent:0, rotate:0, duration:.9, stagger:.1}, "-=.35")
       .to(".hero .lede, .cat-wrap", {y:0, opacity:1, duration:.75, stagger:.12, clearProps:"transform,opacity"}, "-=.55")
       .to(".stat", {y:0, opacity:1, duration:.55, stagger:.07, clearProps:"transform,opacity"}, "-=.45")
-      .to("#scene", {y:0, opacity:1, duration:.85, clearProps:"transform,opacity"}, "-=.35")
       .add(function(){ if(hasST) window.ScrollTrigger.refresh(); });
   }
 
@@ -138,90 +136,16 @@
         scrollTrigger:{trigger:h, start:"top 88%", once:true}
       });
     });
-    gsap.utils.toArray(".vn-box, .tip").forEach(function(el){
-      gsap.from(el, {
-        y:36, opacity:0, duration:.85, ease:"power3.out", clearProps:"transform,opacity",
-        scrollTrigger:{trigger:el, start:"top 90%", once:true}
-      });
-    });
     window.addEventListener("load", function(){ window.ScrollTrigger.refresh(); });
   }
 
-  /* ===== Card: hover tilt mouse saja, ukuran diam total ===== */
-  var scene = document.getElementById("scene");
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if(scene && finePointer){
-    gsap.set(scene, {transformPerspective:1200});
-    var rotX = gsap.quickTo(scene, "rotationX", {duration:.55, ease:"power3.out"});
-    var rotY = gsap.quickTo(scene, "rotationY", {duration:.55, ease:"power3.out"});
-    var lastWheel = 0;
-    scene.addEventListener("wheel", function(){
-      lastWheel = Date.now();
-      rotX(0); rotY(0);
-    }, {passive:true});
-    scene.addEventListener("pointermove", function(e){
-      /* Lagi scroll: jangan tilt kartu di bawah kursor */
-      if(Date.now() - lastWheel < 300) return;
-      var r = scene.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - .5;
-      var py = (e.clientY - r.top) / r.height - .5;
-      rotY(px * 7);
-      rotX(py * -6);
-    });
-    scene.addEventListener("pointerleave", function(){ rotX(0); rotY(0); });
-  }
-  /* ===== Ganti tab: panel masuk dengan animasi ===== */
-  var tabs = document.querySelectorAll(".tab");
-  Array.prototype.forEach.call(tabs, function(tab){
-    tab.addEventListener("click", function(){
-      requestAnimationFrame(function(){
-        var panel = document.querySelector(".panel:not([hidden])");
-        if(!panel) return;
-        gsap.fromTo(panel, {y:18, opacity:0},
-          {y:0, opacity:1, duration:.55, ease:"power3.out", clearProps:"transform,opacity"});
-      });
-    });
-  });
+  /* ===== Area kartu diam total: tanpa tilt, tanpa animasi masuk ===== */
 
-  /* ===== Button animation: ripple dari titik pencetan ===== */
-  document.addEventListener("pointerdown", function(e){
-    var btn = e.target && e.target.closest ? e.target.closest("button") : null;
-    if(!btn || btn.disabled || btn.classList.contains("cat-btn") || btn.classList.contains("dot-btn") || btn.classList.contains("tab") || btn.closest(".theme-toggle") || btn.id === "btnNext" || btn.id === "btnPrev") return;
-    var r = btn.getBoundingClientRect();
-    var size = Math.max(r.width, r.height) * 2.2;
-    var rip = document.createElement("span");
-    rip.className = "ripple";
-    rip.style.width = rip.style.height = size + "px";
-    rip.style.left = (e.clientX - r.left) + "px";
-    rip.style.top = (e.clientY - r.top) + "px";
-    if(window.getComputedStyle(btn).position === "static") btn.style.position = "relative";
-    btn.classList.add("rippling");
-    btn.appendChild(rip);
-    setTimeout(function(){
-      if(rip.parentNode) rip.parentNode.removeChild(rip);
-      if(!btn.querySelector(".ripple")) btn.classList.remove("rippling");
-    }, 650);
-  });
-
-  /* ===== Shimmer menyapu card tiap ganti kartu ===== */
-  if(scene){
-    var shimmerScene = function(){
-      scene.classList.remove("shimmering");
-      void scene.offsetWidth;
-      scene.classList.add("shimmering");
-      setTimeout(function(){ scene.classList.remove("shimmering"); }, 700);
-    };
-    ["btnNext", "btnPrev", "btnShuffle", "btnOrder"].forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) el.addEventListener("click", shimmerScene);
-    });
-    var babSelect = document.getElementById("babSelect");
-    if(babSelect) babSelect.addEventListener("change", shimmerScene);
-    var filterBtns = document.querySelectorAll(".filter button");
-    Array.prototype.forEach.call(filterBtns, function(b){ b.addEventListener("click", shimmerScene); });
-    var dots = document.getElementById("dots");
-    if(dots) dots.addEventListener("click", shimmerScene);
-  }
+  /* ===== Ganti tab: panel diam, tanpa animasi masuk ===== */
+  /* ===== Tombol diam total: ripple dihapus =====
+     Span ripple tanpa styling ikut jadi item flex di dalam tombol
+     (Dengarkan/Acak/Urutkan lagi dll) dan bikin tombol membesar
+     sesaat pas disentuh. */
 
   /* ===== Skeleton loading: bersihkan setelah fade-out CSS selesai ===== */
   var skeleton = document.getElementById("skeletonScreen");
