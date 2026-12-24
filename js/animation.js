@@ -91,7 +91,7 @@
   gsap.set(heroWords, {yPercent:115, rotate:4});
   gsap.set(".topbar, .hero .lede, .cat-wrap", {y:24, opacity:0});
   gsap.set(".stat", {y:16, opacity:0});
-  gsap.set("#scene", {y:38, opacity:0, scale:.985});
+  gsap.set("#scene", {y:38, opacity:0});
 
   var started = false;
   function startExperience(){
@@ -103,7 +103,7 @@
       .to(heroWords, {yPercent:0, rotate:0, duration:.9, stagger:.1}, "-=.35")
       .to(".hero .lede, .cat-wrap", {y:0, opacity:1, duration:.75, stagger:.12, clearProps:"transform,opacity"}, "-=.55")
       .to(".stat", {y:0, opacity:1, duration:.55, stagger:.07, clearProps:"transform,opacity"}, "-=.45")
-      .to("#scene", {y:0, opacity:1, scale:1, duration:.85, clearProps:"transform,opacity"}, "-=.35")
+      .to("#scene", {y:0, opacity:1, duration:.85, clearProps:"transform,opacity"}, "-=.35")
       .add(function(){ if(hasST) window.ScrollTrigger.refresh(); });
   }
 
@@ -147,76 +147,29 @@
     window.addEventListener("load", function(){ window.ScrollTrigger.refresh(); });
   }
 
-  /* ===== Card: hover tilt + dipencet menyusut lalu membal ===== */
+  /* ===== Card: hover tilt mouse saja, ukuran diam total ===== */
   var scene = document.getElementById("scene");
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if(scene && finePointer){
     gsap.set(scene, {transformPerspective:1200});
     var rotX = gsap.quickTo(scene, "rotationX", {duration:.55, ease:"power3.out"});
     var rotY = gsap.quickTo(scene, "rotationY", {duration:.55, ease:"power3.out"});
-    var scl = gsap.quickTo(scene, "scale", {duration:.55, ease:"power3.out"});
     var lastWheel = 0;
     scene.addEventListener("wheel", function(){
       lastWheel = Date.now();
-      rotX(0); rotY(0); scl(1);
+      rotX(0); rotY(0);
     }, {passive:true});
     scene.addEventListener("pointermove", function(e){
-      /* Lagi scroll: jangan tilt/membesarkan kartu di bawah kursor */
+      /* Lagi scroll: jangan tilt kartu di bawah kursor */
       if(Date.now() - lastWheel < 300) return;
       var r = scene.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width - .5;
       var py = (e.clientY - r.top) / r.height - .5;
       rotY(px * 7);
       rotX(py * -6);
-      scl(1.012);
     });
-    scene.addEventListener("pointerleave", function(){ rotX(0); rotY(0); scl(1); });
+    scene.addEventListener("pointerleave", function(){ rotX(0); rotY(0); });
   }
-  if(scene){
-    /* Sentuhan yang berubah jadi scroll BUKAN pencetan kartu: begitu jari
-       bergerak, animasi pencet dibatalkan dan kartu balik ke ukuran semula
-       tanpa membal elastis. Dulu pointercancel saat scroll memicu membal
-       elastic yang overshoot, jadi kata di kartu kelihatan membesar. */
-    var downX = 0, downY = 0, isDown = false, isScrolling = false;
-    var pressCard = function(e){
-      isDown = true; isScrolling = false;
-      downX = e.clientX; downY = e.clientY;
-      gsap.to(scene, {scale:.965, duration:.16, ease:"power2.out", overwrite:"auto"});
-    };
-    /* Selesai membal, transform di wadah dibersihkan: sisa transform di
-       wadah perspektif bikin sisi depan kartu tembus ke sisi arti di HP. */
-    var clearSceneTransform = function(){
-      if(!finePointer) gsap.set(scene, {clearProps:"transform"});
-    };
-    var cancelPress = function(){
-      gsap.to(scene, {scale:1, duration:.18, ease:"power2.out", overwrite:"auto", onComplete:clearSceneTransform});
-    };
-    var releaseCard = function(){
-      var wasScrolling = isScrolling;
-      isDown = false; isScrolling = false;
-      if(wasScrolling){ cancelPress(); return; }
-      gsap.to(scene, {scale:finePointer ? 1.012 : 1, duration:.7, ease:"elastic.out(1, .55)", overwrite:"auto", onComplete:clearSceneTransform});
-    };
-    scene.addEventListener("pointerdown", pressCard);
-    scene.addEventListener("pointermove", function(e){
-      if(!isDown || isScrolling) return;
-      if(Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10){
-        isScrolling = true;
-        cancelPress();
-      }
-    });
-    scene.addEventListener("pointerup", releaseCard);
-    /* pointercancel = browser mengambil alih sentuhan buat scroll */
-    scene.addEventListener("pointercancel", function(){
-      isDown = false; isScrolling = false;
-      cancelPress();
-    });
-    scene.addEventListener("pointerleave", function(){
-      if(isDown) return;
-      gsap.to(scene, {scale:1, duration:.7, ease:"elastic.out(1, .55)", overwrite:"auto", onComplete:clearSceneTransform});
-    });
-  }
-
   /* ===== Ganti tab: panel masuk dengan animasi ===== */
   var tabs = document.querySelectorAll(".tab");
   Array.prototype.forEach.call(tabs, function(tab){
@@ -233,7 +186,7 @@
   /* ===== Button animation: ripple dari titik pencetan ===== */
   document.addEventListener("pointerdown", function(e){
     var btn = e.target && e.target.closest ? e.target.closest("button") : null;
-    if(!btn || btn.disabled || btn.classList.contains("cat-btn") || btn.classList.contains("dot-btn") || btn.closest(".theme-toggle")) return;
+    if(!btn || btn.disabled || btn.classList.contains("cat-btn") || btn.classList.contains("dot-btn") || btn.closest(".theme-toggle") || btn.id === "btnNext" || btn.id === "btnPrev") return;
     var r = btn.getBoundingClientRect();
     var size = Math.max(r.width, r.height) * 2.2;
     var rip = document.createElement("span");
