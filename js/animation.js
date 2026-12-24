@@ -155,7 +155,14 @@
     var rotX = gsap.quickTo(scene, "rotationX", {duration:.55, ease:"power3.out"});
     var rotY = gsap.quickTo(scene, "rotationY", {duration:.55, ease:"power3.out"});
     var scl = gsap.quickTo(scene, "scale", {duration:.55, ease:"power3.out"});
+    var lastWheel = 0;
+    scene.addEventListener("wheel", function(){
+      lastWheel = Date.now();
+      rotX(0); rotY(0); scl(1);
+    }, {passive:true});
     scene.addEventListener("pointermove", function(e){
+      /* Lagi scroll: jangan tilt/membesarkan kartu di bawah kursor */
+      if(Date.now() - lastWheel < 300) return;
       var r = scene.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width - .5;
       var py = (e.clientY - r.top) / r.height - .5;
@@ -166,7 +173,14 @@
     scene.addEventListener("pointerleave", function(){ rotX(0); rotY(0); scl(1); });
   }
   if(scene){
-    var pressCard = function(){
+    /* Sentuhan yang berubah jadi scroll BUKAN pencetan kartu: begitu jari
+       bergerak, animasi pencet dibatalkan dan kartu balik ke ukuran semula
+       tanpa membal elastis. Dulu pointercancel saat scroll memicu membal
+       elastic yang overshoot, jadi kata di kartu kelihatan membesar. */
+    var downX = 0, downY = 0, isDown = false, isScrolling = false;
+    var pressCard = function(e){
+      isDown = true; isScrolling = false;
+      downX = e.clientX; downY = e.clientY;
       gsap.to(scene, {scale:.965, duration:.16, ease:"power2.out", overwrite:"auto"});
     };
     /* Selesai membal, transform di wadah dibersihkan: sisa transform di
@@ -174,13 +188,31 @@
     var clearSceneTransform = function(){
       if(!finePointer) gsap.set(scene, {clearProps:"transform"});
     };
+    var cancelPress = function(){
+      gsap.to(scene, {scale:1, duration:.18, ease:"power2.out", overwrite:"auto", onComplete:clearSceneTransform});
+    };
     var releaseCard = function(){
+      var wasScrolling = isScrolling;
+      isDown = false; isScrolling = false;
+      if(wasScrolling){ cancelPress(); return; }
       gsap.to(scene, {scale:finePointer ? 1.012 : 1, duration:.7, ease:"elastic.out(1, .55)", overwrite:"auto", onComplete:clearSceneTransform});
     };
     scene.addEventListener("pointerdown", pressCard);
+    scene.addEventListener("pointermove", function(e){
+      if(!isDown || isScrolling) return;
+      if(Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10){
+        isScrolling = true;
+        cancelPress();
+      }
+    });
     scene.addEventListener("pointerup", releaseCard);
-    scene.addEventListener("pointercancel", releaseCard);
+    /* pointercancel = browser mengambil alih sentuhan buat scroll */
+    scene.addEventListener("pointercancel", function(){
+      isDown = false; isScrolling = false;
+      cancelPress();
+    });
     scene.addEventListener("pointerleave", function(){
+      if(isDown) return;
       gsap.to(scene, {scale:1, duration:.7, ease:"elastic.out(1, .55)", overwrite:"auto", onComplete:clearSceneTransform});
     });
   }
