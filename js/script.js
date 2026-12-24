@@ -550,11 +550,10 @@
       {situation:"Jendelanya terbuka dan kamu kedinginan. Minta tolong ditutup.",model:"Mir ist kalt. Kannst du bitte das Fenster schließen?",react:"Ja, natürlich. — Danke dir!"}
     ],
     checks:[
-      "Teil 1: perkenalan lengkap dan lancar tanpa membaca",
-      "Teil 2: bisa bikin pertanyaan dari kartu kata dan menjawab pertanyaan pasangan",
-      "Teil 3: permintaan sopan (bitte/Entschuldigung) dan bisa merespons jawaban",
-      "Pengucapan bisa dipahami, walau pelan",
-      "Berani bicara terus, tidak diam lama"
+      "Teil 1: perkenalan, ejaan nama, dan nomor telepon tertangkap dari transkrip VN",
+      "Teil 2: ada kata tanya dan jawaban yang nyambung dengan kartu kata",
+      "Teil 3: permintaan sopan (bitte/Entschuldigung) dan kata kuncinya tertangkap",
+      "Semua dinilai otomatis dari transkrip pengenal suara browser"
     ]
   };
 
@@ -1167,11 +1166,14 @@
       }
       result.hidden = false;
       showCorrection();
+      if(opts.onTranscript){
+        try { opts.onTranscript(heardCandidates(), startedAt ? (Date.now()-startedAt)/1000 : 0); } catch(e){}
+      }
       buildActions();
       if(canRecognize && bestHeard()){
         setMsg(targetText
           ? "Selesai — koreksinya di bawah ini. Putar VN-mu buat dengar sendiri, atau rekam ulang kalau mau skor lebih bagus."
-          : "Selesai. Cek yang terdengar di bawah, lalu buka contoh jawabannya.");
+          : "Selesai. Jawabanmu sudah dinilai otomatis dari yang terdengar di bawah.");
       } else if(blob){
         setMsg("VN kamu jadi. Putar ulang dan bandingkan dengan contohnya.");
       } else {
@@ -2447,7 +2449,7 @@
   function startModule(key){
     var m = moduleByKey(key);
     sim.key = key; sim.step = 0; sim.answers = []; sim.plays = {}; sim.checks = {};
-    sim.formValues = {}; sim.msgValue = "";
+    sim.formValues = {}; sim.msgValue = ""; sim.speakData = {};
     if(key==="hoeren") sim.steps = SIM_HOEREN.map(function(q,i){ return {type:"mcq", q:q, idx:i}; });
     if(key==="lesen") sim.steps = SIM_LESEN.map(function(q,i){ return {type:"mcq", q:q, idx:i}; });
     if(key==="schreiben") sim.steps = [{type:"form"},{type:"msg"}];
@@ -2456,7 +2458,6 @@
       SIM_SPRECHEN.teil1.forEach(function(t,i){ sim.steps.push({type:"speak1", item:t, idx:i}); });
       shuffleArr(SIM_SPRECHEN.teil2).slice(0,4).forEach(function(t){ sim.steps.push({type:"speak2", item:t, idx:SIM_SPRECHEN.teil2.indexOf(t)}); });
       shuffleArr(SIM_SPRECHEN.teil3).slice(0,4).forEach(function(t){ sim.steps.push({type:"speak3", item:t, idx:SIM_SPRECHEN.teil3.indexOf(t)}); });
-      sim.steps.push({type:"speakCheck"});
     }
     $("simHome").hidden = true;
     $("simRunner").hidden = false;
@@ -2498,7 +2499,6 @@
     else if(step.type==="speak1") renderSpeak1(body, step, isLast);
     else if(step.type==="speak2") renderSpeak2(body, step, isLast);
     else if(step.type==="speak3") renderSpeak3(body, step, isLast);
-    else if(step.type==="speakCheck") renderSpeakCheck(body);
   }
   function advance(){
     if(sim.step < sim.steps.length-1){ sim.step++; renderSimStep(); }
@@ -2608,7 +2608,7 @@
     body.appendChild(field); body.appendChild(wc); upd();
     var revealBtn = document.createElement("button");
     revealBtn.type = "button"; revealBtn.className = "chip-btn";
-    revealBtn.textContent = "Sudah menulis? Lihat contoh jawaban + nilai sendiri";
+    revealBtn.textContent = "Sudah menulis? Nilai otomatis + lihat contoh";
     revealBtn.disabled = (ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0) < 15;
     var revealBox = document.createElement("div");
     revealBtn.addEventListener("click", function(){
@@ -2620,38 +2620,20 @@
       var p = document.createElement("p"); p.textContent = SIM_SCHREIBEN.model;
       fb.appendChild(b); fb.appendChild(p);
       revealBox.appendChild(fb);
-      revealBox.appendChild(labelEl("Nilai sendiri dengan jujur — ketuk yang sudah terpenuhi"));
-      revealBox.appendChild(checkList(SIM_SCHREIBEN.checks, "msg"));
+      var auto = gradeSchreibenMsg(sim.msgValue);
+      revealBox.appendChild(labelEl("Nilai otomatis pesanmu: "+fmtScore(auto.score)+" / 15"));
+      auto.parts.forEach(function(part){
+        var line = document.createElement("p"); line.className = "hint-line";
+        line.textContent = (part.ok ? "✓ " : "✗ ") + part.label + " — " + fmtScore(part.score) + "/" + fmtScore(part.max) + (part.tip ? " · " + part.tip : "");
+        revealBox.appendChild(line);
+      });
+      revealBox.appendChild(textEl("Kalau kamu mengubah pesan setelah ini, nilai akhir dihitung ulang otomatis dari tulisan terakhirmu.", "hint-line"));
       setNext("Selesai — lihat nilai Schreiben →", true, advance);
     });
     var row = document.createElement("div"); row.className = "audio-row"; row.style.marginTop = "16px";
     row.appendChild(revealBtn);
     body.appendChild(row); body.appendChild(revealBox);
-    setNext("Lihat contoh dulu untuk menilai →", false, advance);
-  }
-
-  function checkList(items, prefix){
-    var list = document.createElement("div"); list.className = "check-list";
-    items.forEach(function(text, i){
-      var key = prefix+"-"+i;
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "check-item";
-      b.setAttribute("aria-pressed", sim.checks[key] ? "true" : "false");
-      var box = document.createElement("span"); box.className = "box"; box.textContent = "✓";
-      var span = document.createElement("span"); span.textContent = text;
-      b.appendChild(box); b.appendChild(span);
-      b.addEventListener("click", function(){
-        sim.checks[key] = !sim.checks[key];
-        b.setAttribute("aria-pressed", sim.checks[key] ? "true" : "false");
-      });
-      list.appendChild(b);
-    });
-    return list;
-  }
-  function countChecks(prefix, total){
-    var n = 0;
-    for(var i=0;i<total;i++) if(sim.checks[prefix+"-"+i]) n++;
-    return n;
+    setNext("Nilai otomatis dulu →", false, advance);
   }
 
   function modelReveal(body, modelText, listenSrc){
@@ -2684,9 +2666,12 @@
     var wrap = document.createElement("div"); wrap.className = "vn-inline";
     var h = document.createElement("h3"); h.textContent = "Rekam VN jawabanmu";
     var sub = document.createElement("p"); sub.className = "sub";
-    sub.textContent = "Rekam dulu jawabanmu seperti VN. Yang terdengar dari suaramu langsung ditulis di sini, jadi kamu bisa cek sendiri kata mana yang sudah tertangkap jelas — baru buka contoh jawabannya di bawah.";
+    sub.textContent = "Rekam jawabanmu seperti VN. Nilai Sprechen dihitung otomatis dari transkrip yang ditangkap pengenal suara browser, jadi ucapkan keras dan jelas. Tanpa rekaman/transkrip, bagian ini nilainya 0 — paling jalan di Chrome.";
+    var stepIndex = sim.step;
     wrap.appendChild(h); wrap.appendChild(sub);
-    wrap.appendChild(createRecorder({filename: filename}));
+    wrap.appendChild(createRecorder({filename: filename, onTranscript:function(cands, secs){
+      sim.speakData[stepIndex] = {candidates:cands || [], secs:secs || 0};
+    }}));
     body.appendChild(wrap);
   }
   function renderSpeak1(body, step, isLast){
@@ -2718,11 +2703,109 @@
     modelReveal(body, "Kamu: "+step.item.model+"\nPasangan: "+step.item.react, "assets/audio/sprechen-t3-"+(step.idx+1)+".mp3");
     setNext(isLast ? "Selesai →" : "Situasi berikutnya →", true, advance);
   }
-  function renderSpeakCheck(body){
-    body.appendChild(labelEl("Sprechen · Nilai sendiri"));
-    body.appendChild(textEl("Penguji Goethe menilai: isi lengkap, bisa dipahami, dan berani bicara. Nilai dirimu jujur — ketuk yang sudah terpenuhi.", "sub"));
-    body.appendChild(checkList(SIM_SPRECHEN.checks, "speak"));
-    setNext("Selesai — lihat nilai Sprechen →", true, advance);
+
+  /* ===== Nilai otomatis Schreiben Teil 2 & Sprechen =====
+     Heuristik lokal (tanpa server/API): Schreiben dicek dari isi
+     wajib, sapaan/penutup, panjang, dan kosakata Jerman; Sprechen
+     dari transkrip pengenal suara browser. Ini penilaian latihan,
+     bukan pengganti penguji manusia Goethe. */
+  function autoNorm(text){
+    return " " + normWords(text).join(" ") + " ";
+  }
+  function hasAny(norm, words){
+    return words.some(function(w){ return norm.indexOf(" " + w + " ") > -1 || norm.indexOf(" " + w) > -1; });
+  }
+  function gradeSchreibenMsg(text){
+    var raw = String(text || "");
+    var words = raw.trim() ? raw.trim().split(/\s+/) : [];
+    var n = words.length;
+    var norm = autoNorm(raw);
+    var parts = [];
+    function add(label, score, max, tip){ parts.push({label:label, score:Math.round(score*10)/10, max:max, ok:score>=max*0.99, tip:tip||""}); }
+    var greet = hasAny(norm,["liebe","lieber","hallo","guten"]) && norm.indexOf("sarah") > -1;
+    add("Sapaan untuk Sarah", greet ? 1.5 : (norm.indexOf("sarah")>-1 ? 0.5 : 0), 1.5, greet ? "" : "Mulai misalnya: Liebe Sarah,");
+    var thanks = hasAny(norm,["danke","dank","einladung","eingeladen"]);
+    add("Terima kasih atas undangan", thanks ? 3 : 0, 3, thanks ? "" : "Tambahkan: Vielen Dank für deine Einladung!");
+    var time = (norm.indexOf("19")>-1 || norm.indexOf("neunzehn")>-1) && hasAny(norm,["komme","kommen","samstag","uhr","gern"]);
+    var timePart = time ? 3 : ((norm.indexOf("19")>-1 || norm.indexOf("neunzehn")>-1 || hasAny(norm,["samstag"])) ? 1.5 : 0);
+    add("Bisa datang Sabtu jam 19.00", timePart, 3, time ? "" : "Tulis misalnya: Ich komme gern am Samstag um 19 Uhr.");
+    var ask = (raw.indexOf("?")>-1) && hasAny(norm,["mitbringen","bringen","kuchen","getraenke","getranke","soll"]);
+    var askPart = ask ? 3 : (hasAny(norm,["mitbringen","kuchen","getraenke"]) ? 1.5 : 0);
+    add("Tanya perlu bawa apa", askPart, 3, ask ? "" : "Tanya misalnya: Soll ich etwas mitbringen?");
+    var close = hasAny(norm,["gruesse","grusse","gruess","bis","liebe"]) && norm.indexOf("sari") > -1;
+    add("Penutup + nama", close ? 1.5 : (norm.indexOf("sari")>-1 ? 0.5 : 0), 1.5, close ? "" : "Tutup misalnya: Viele Grüße, Sari");
+    var lenScore = (n>=25 && n<=40) ? 1.5 : (n>=18 && n<=50) ? 1 : (n>=12 ? 0.5 : 0);
+    add("Panjang sekitar 30 kata ("+n+" kata)", lenScore, 1.5, lenScore>=1.5 ? "" : "Target 25–40 kata.");
+    var germanHits = ["ich","und","am","um","zu","dir","bitte","gern","viele","dank","fuer","deine","etwas","vielleicht","schreib","mir"].filter(function(w){ return norm.indexOf(" "+w+" ")>-1; }).length;
+    var sentences = (raw.match(/[.!?]/g) || []).length;
+    var clearScore = Math.min(1.5, germanHits/8*1 + Math.min(sentences,3)/3*0.5);
+    add("Bahasa Jerman bisa dipahami", clearScore, 1.5, clearScore>=1.2 ? "" : "Pakai kalimat Jerman sederhana dan tanda titik.");
+    var total = parts.reduce(function(a,p){ return a+p.score; },0);
+    return {score:Math.round(Math.min(15,total)*10)/10, parts:parts, words:n};
+  }
+  var SPEAK_KEYS = {
+    teil2:[["fruehstueck","fruehstuecke","brot","kaese","kaffee"],["wohnung","wohne","wohnen","klein","gemuetlich"],["wochenende","schlafe","freunde","treffe"],["beruf","arbeit","buero","wirtschaft","studiert"],["urlaub","meer","bali","fahre","reisen"],["winter","kalt","schneit","wetter"]],
+    teil3:[["stift","vergessen","hast"],["rechnung","zahlen","moechten"],["verstehe","wiederholen","langsam","koennen"],["buch","leihen","brauche","wochenende"],["zug","berlin","wann","faehrt","gleis"],["fenster","schliessen","kalt","kannst"]]
+  };
+  function gradeSpeakStep(step, data){
+    var cands = (data && data.candidates && data.candidates.length) ? data.candidates : [""];
+    var best = null;
+    cands.forEach(function(cand){
+      var norm = autoNorm(cand);
+      var wc = normWords(cand).length;
+      var score = 0, max = 2, note = "";
+      if(step.type==="speak1" && step.idx===0){
+        max = 3;
+        var groups = [
+          ["heiße/heisse", hasAny(norm,["heisse","heise"])],
+          ["umur (Jahre alt)", norm.indexOf("jahre")>-1 && norm.indexOf("alt")>-1],
+          ["negara (komme aus)", norm.indexOf("komme aus")>-1],
+          ["tempat tinggal (wohne)", hasAny(norm,["wohne","wohnen"])],
+          ["bahasa (spreche)", hasAny(norm,["spreche","sprichst","indonesisch","deutsch"])],
+          ["studi/pekerjaan", hasAny(norm,["studiert","arbeit","beruf","wirtschaft","informatik","buero"])],
+          ["hobi", hasAny(norm,["freizeit","gern","musik","kaffee","hobby","lese","sport"])]
+        ];
+        var hit = groups.filter(function(g){ return g[1]; });
+        score = hit.length/groups.length*max;
+        note = hit.length+"/"+groups.length+" isi perkenalan tertangkap" + (hit.length<groups.length ? "; belum: "+groups.filter(function(g){return !g[1];}).map(function(g){return g[0];}).join(", ") : "");
+      } else if(step.type==="speak1" && step.idx===1){
+        max = 3;
+        var letters = normWords(cand).join("").replace(/[^a-z]/g,"");
+        var target = "wulandari", ti = 0;
+        for(var i=0;i<letters.length && ti<target.length;i++) if(letters[i]===target[ti]) ti++;
+        if(letters.indexOf(target)>-1) ti = target.length;
+        score = ti/target.length*max;
+        note = ti+"/"+target.length+" huruf ejaan Wulandari tertangkap berurutan";
+      } else if(step.type==="speak1" && step.idx===2){
+        max = 3;
+        var digitWords = ["null","eins","ein","sieben","zwei","drei","vier","fuenf","sechs","acht","neun"];
+        var found = normWords(cand).filter(function(w){ return digitWords.indexOf(w)>-1 || /^\d+$/.test(w); }).length;
+        score = Math.min(1, found/11)*max;
+        note = Math.min(found,11)+"/11 angka nomor telepon tertangkap";
+      } else if(step.type==="speak2"){
+        max = 2;
+        var q = hasAny(norm,["was","wo","wie","wann","wohin","wer","welche"]);
+        var keys = SPEAK_KEYS.teil2[step.idx] || [];
+        var kh = keys.filter(function(k){ return norm.indexOf(k)>-1; }).length;
+        score = (q?0.7:0) + Math.min(0.8, kh/2*0.8) + (wc>=7?0.5:(wc>=4?0.25:0));
+        note = (q?"kata tanya ada":"kata tanya belum tertangkap")+", "+kh+" kata kunci nyambung, "+wc+" kata";
+      } else if(step.type==="speak3"){
+        max = 2;
+        var polite = hasAny(norm,["bitte","entschuldigung","kannst","koennen","koennten","darf"]);
+        var keys3 = SPEAK_KEYS.teil3[step.idx] || [];
+        var kh3 = keys3.filter(function(k){ return norm.indexOf(k)>-1; }).length;
+        score = (polite?0.7:0) + Math.min(0.8, kh3/2*0.8) + (wc>=5?0.5:(wc>=3?0.25:0));
+        note = (polite?"sopan (bitte/Entschuldigung)":"belum ada bitte/Entschuldigung")+", "+kh3+" kata kunci situasi, "+wc+" kata";
+      }
+      score = Math.round(Math.min(max,score)*10)/10;
+      if(!best || score > best.score) best = {score:score, max:max, note:note, heard:cand};
+    });
+    return best;
+  }
+  function speakStepLabel(step){
+    if(step.type==="speak1") return "Teil 1 · "+["Perkenalan diri","Eja nama keluarga","Nomor telepon"][step.idx];
+    if(step.type==="speak2") return "Teil 2 · Kartu "+step.item.word;
+    return "Teil 3 · "+step.item.situation;
   }
 
   /* Formulir Schreiben dinilai dari data lengkapnya, bukan potongan:
@@ -2773,11 +2856,26 @@
       SIM_SCHREIBEN.fields.forEach(function(f,i){
         if(fieldOk(f, sim.formValues[i])) formOk++;
       });
-      var msgOk = countChecks("msg", SIM_SCHREIBEN.checks.length);
-      score = Math.round((formOk/SIM_SCHREIBEN.fields.length*10 + msgOk/SIM_SCHREIBEN.checks.length*15)*10)/10;
+      var msgGrade = gradeSchreibenMsg(sim.msgValue);
+      score = Math.round((formOk/SIM_SCHREIBEN.fields.length*10 + msgGrade.score)*10)/10;
       body.appendChild(labelEl("Schreiben selesai"));
       body.appendChild(textEl(fmtScore(score)+" / 25", "q-text"));
-      body.appendChild(textEl("Formulir: "+formOk+" dari "+SIM_SCHREIBEN.fields.length+" kolom tepat (maks 10). Pesan: "+msgOk+" dari "+SIM_SCHREIBEN.checks.length+" kriteria terpenuhi (maks 15).", "sub"));
+      body.appendChild(textEl("Dinilai otomatis: formulir "+formOk+" dari "+SIM_SCHREIBEN.fields.length+" kolom tepat (maks 10), pesan "+fmtScore(msgGrade.score)+" dari 15. Rinciannya di bawah.", "sub"));
+      msgGrade.parts.forEach(function(part){
+        var fb2 = document.createElement("div");
+        fb2.className = "feedback show " + (part.ok ? "ok" : "no");
+        fb2.style.marginTop = "10px";
+        var b2 = document.createElement("b");
+        b2.textContent = (part.ok ? "✓ " : "✗ ") + part.label + " — " + fmtScore(part.score) + "/" + fmtScore(part.max);
+        fb2.appendChild(b2);
+        if(part.tip){ var p2 = document.createElement("p"); p2.textContent = "Solusinya, Schatz: " + part.tip; fb2.appendChild(p2); }
+        body.appendChild(fb2);
+      });
+      var modelFb = document.createElement("div");
+      modelFb.className = "feedback show info"; modelFb.style.marginTop = "10px";
+      var mb = document.createElement("b"); mb.textContent = "Contoh jawaban:";
+      var mp = document.createElement("p"); mp.textContent = SIM_SCHREIBEN.model;
+      modelFb.appendChild(mb); modelFb.appendChild(mp); body.appendChild(modelFb);
       SIM_SCHREIBEN.fields.forEach(function(f,i){
         var ok = fieldOk(f, sim.formValues[i]);
         var fb = document.createElement("div");
@@ -2792,11 +2890,22 @@
         body.appendChild(fb);
       });
     } else if(sim.key==="sprechen"){
-      var n = countChecks("speak", SIM_SPRECHEN.checks.length);
-      score = Math.round(n/SIM_SPRECHEN.checks.length*25*10)/10;
+      var speakParts = sim.steps.map(function(step, i){ return {step:step, grade:gradeSpeakStep(step, sim.speakData[i])}; });
+      score = Math.round(speakParts.reduce(function(a,x){ return a+x.grade.score; },0)*10)/10;
       body.appendChild(labelEl("Sprechen selesai"));
       body.appendChild(textEl(fmtScore(score)+" / 25", "q-text"));
-      body.appendChild(textEl(n+" dari "+SIM_SPRECHEN.checks.length+" kriteria terpenuhi. Di ujian asli kamu berpasangan dengan peserta lain dan dinilai dua penguji — kuncinya berani bicara walau sederhana.", "sub"));
+      body.appendChild(textEl("Dinilai otomatis dari transkrip VN tiap bagian (Teil 1 maks 9, Teil 2 maks 8, Teil 3 maks 8). Bagian tanpa rekaman/transkrip nilainya 0. Ini nilai latihan dari mesin, bukan penguji manusia — di ujian asli kamu berpasangan dan dinilai dua penguji.", "sub"));
+      speakParts.forEach(function(x){
+        var fb = document.createElement("div");
+        fb.className = "feedback show " + (x.grade.score >= x.grade.max*0.7 ? "ok" : "no");
+        fb.style.marginTop = "10px";
+        var b = document.createElement("b");
+        b.textContent = speakStepLabel(x.step) + " — " + fmtScore(x.grade.score) + "/" + fmtScore(x.grade.max);
+        var p = document.createElement("p");
+        p.textContent = x.grade.note + (x.grade.heard ? "\nYang terdengar: “"+x.grade.heard+"”" : "\nBelum ada transkrip — rekam VN di Chrome supaya bisa dinilai otomatis.");
+        fb.appendChild(b); fb.appendChild(p);
+        body.appendChild(fb);
+      });
     }
     simScores[sim.key] = score;
     saveProgress();
