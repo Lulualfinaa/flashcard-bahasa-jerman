@@ -557,7 +557,7 @@
       "Teil 1: perkenalan, ejaan nama, dan nomor telepon tertangkap dari transkrip VN",
       "Teil 2: ada kata tanya dan jawaban yang nyambung dengan kartu kata",
       "Teil 3: permintaan sopan (bitte/Entschuldigung) dan kata kuncinya tertangkap",
-      "Semua dinilai otomatis dari transkrip pengenal suara browser"
+      "Semua dinilai otomatis dari transkrip VN yang dibuat di HP kamu"
     ]
   };
 
@@ -744,6 +744,30 @@
      merekam VN seperti biasa, cuma tanpa koreksi otomatis. */
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
+  /* Transkrip on-device: pengenal suara browser (Web Speech API) di
+     Android sering kosong sama sekali — suaranya masuk ke VN tapi
+     transkripnya nggak ada, apalagi buat penutur Indonesia yang baru
+     belajar bahasa Jerman. Jadi VN yang sudah terekam ditranskrip
+     ulang DI HP INI pakai Whisper tiny (Transformers.js): modelnya
+     diunduh sekali (~40 MB) lalu tersimpan di cache browser, sesudah
+     itu transkrip jalan tanpa server dan tanpa kirim suara ke mana
+     pun. Hasilnya digabung sebagai kandidat transkrip tambahan,
+     jadi yang dipakai buat koreksi/nilai adalah yang paling cocok. */
+  var whisperPromise = null, whisperProgressCb = null;
+  function loadWhisper(onProgress){
+    if(onProgress) whisperProgressCb = onProgress;
+    if(whisperPromise) return whisperPromise;
+    whisperPromise = import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2").then(function(mod){
+      mod.env.allowLocalModels = false;
+      mod.env.useBrowserCache = true;
+      return mod.pipeline("automatic-speech-recognition", "Xenova/whisper-tiny", {
+        quantized: true,
+        progress_callback: function(pr){ if(whisperProgressCb) whisperProgressCb(pr); }
+      });
+    }).catch(function(e){ whisperPromise = null; throw e; });
+    return whisperPromise;
+  }
+
   function germanNumber(n){
     var ones = ["null","eins","zwei","drei","vier","fuenf","sechs","sieben","acht","neun","zehn",
       "elf","zwoelf","dreizehn","vierzehn","fuenfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
@@ -929,6 +953,7 @@
     /* Pengenal suara jalan barengan dengan perekam VN. */
     var recog = null, recogWanted = false, recogError = "", recogNetErrors = 0, finalSegments = [], interimText = "";
     var recordingDone = false, recogDone = true, finishShown = false;
+    var whisperText = "", whisperState = "", whisperRun = 0, whisperStatusText = "";
 
     function setMsg(text, isErr){
       msg.textContent = text || "";
@@ -939,12 +964,10 @@
     function idleMsg(){
       if(!canRecord && !canRecognize){
         setMsg("Perekam VN tidak tersedia di browser ini. Buka flashcard ini di Chrome untuk merekam dan dikoreksi langsung, atau kirim VN lewat chat seperti biasa.", true);
-      } else if(targetText && canRecognize){
-        setMsg("Ketuk Rekam VN, ucapkan " + targetThis + " keras-keras, lalu ketuk Selesai. Pengucapanmu langsung dikoreksi di sini.");
-      } else if(targetText && !canRecognize){
-        setMsg("Ketuk Rekam VN, ucapkan " + targetThis + " keras-keras, lalu ketuk Selesai. Browser ini belum bisa koreksi otomatis — untuk dikoreksi langsung, buka halaman ini di Chrome. Di sini VN-nya tetap bisa diputar ulang dan dibandingkan dengan contohnya.");
-      } else if(canRecognize){
-        setMsg("Ketuk Rekam VN, ucapkan jawabanmu keras-keras, lalu ketuk Selesai. Yang terdengar langsung ditulis di sini.");
+      } else if(targetText){
+        setMsg("Ketuk Rekam VN, ucapkan " + targetThis + " keras-keras, lalu ketuk Selesai. Pengucapanmu langsung dikoreksi di sini — transkripnya dibuat di HP kamu sendiri.");
+      } else if(canRecord || canRecognize){
+        setMsg("Ketuk Rekam VN, ucapkan jawabanmu keras-keras, lalu ketuk Selesai. Yang terdengar ditulis di sini, transkripnya dibuat di HP kamu sendiri.");
       } else {
         setMsg("Ketuk Rekam VN, ucapkan bahasa Jermannya keras-keras, lalu ketuk Selesai. Maksimal 2 menit.");
       }
@@ -1036,6 +1059,76 @@
       for(var i=0;i<outLen;i++) view.setInt16(44 + i*2, pcm.samples[i], true);
       return new Blob([buffer], {type:"audio/wav"});
     }
+    /* PCM yang sama, versi float 16 kHz buat Whisper: hening di
+       awal/akhir dipotong dan volume dinormalkan, karena VN pendek
+       yang pelan gampang dianggap hening oleh modelnya. */
+    function pcmFloat16k(){
+      if(!pcmChunks.length || !pcmRate) return null;
+      var total = 0;
+      pcmChunks.forEach(function(c){ total += c.length; });
+      var pcm = new Float32Array(total), off = 0;
+      pcmChunks.forEach(function(c){ pcm.set(c, off); off += c.length; });
+      var ratio = pcmRate / 16000;
+      var outLen = Math.max(1, Math.floor(total / ratio));
+      var out = new Float32Array(outLen);
+      for(var i=0;i<outLen;i++){
+        var start = Math.floor(i*ratio), end = Math.min(total, Math.floor((i+1)*ratio));
+        var sum = 0, n = 0;
+        for(var j=start;j<end;j++){ sum += pcm[j]; n++; }
+        out[i] = n ? sum/n : 0;
+      }
+      var peak = 0;
+      for(var k=0;k<outLen;k++){ var a = Math.abs(out[k]); if(a > peak) peak = a; }
+      if(peak < 0.008) return null;
+      var thr = Math.max(0.01, peak * 0.08), first = 0, last = outLen - 1;
+      while(first < outLen && Math.abs(out[first]) < thr) first++;
+      while(last > first && Math.abs(out[last]) < thr) last--;
+      first = Math.max(0, first - 2400);
+      last = Math.min(outLen - 1, last + 2400);
+      var sliced = out.slice(first, last + 1);
+      var gain = Math.min(20, 0.9 / peak);
+      if(gain > 1) for(var m=0;m<sliced.length;m++) sliced[m] *= gain;
+      return sliced;
+    }
+    function setWhisperStatus(text){
+      whisperStatusText = text;
+      var el = correction.querySelector(".vn-whisper-status");
+      if(el) el.textContent = text;
+    }
+    function startWhisper(){
+      var audio = pcmFloat16k();
+      if(!audio || audio.length < 6400) return;
+      whisperState = "loading";
+      var run = ++whisperRun;
+      setWhisperStatus("Mentranskrip suaramu di HP ini…");
+      loadWhisper(function(pr){
+        if(pr && pr.status === "progress" && pr.progress != null && pr.file && /\.onnx$/.test(pr.file)){
+          setWhisperStatus("Mengunduh model transkrip sekali saja (" + Math.round(pr.progress) + "%)… sesudah ini tersimpan di HP kamu dan transkripnya jalan di HP, tanpa server.");
+        }
+      }).then(function(transcriber){
+        setWhisperStatus("Mentranskrip suaramu di HP ini…");
+        return transcriber(audio, {language:"german", task:"transcribe", chunk_length_s:30, stride_length_s:5});
+      }).then(function(out){
+        if(destroyed || run !== whisperRun) return;
+        whisperText = ((out && out.text) || "").trim();
+        whisperState = "done";
+        if(finishShown){
+          showCorrection();
+          if(opts.onTranscript){
+            try { opts.onTranscript(heardCandidates(), startedAt ? (Date.now()-startedAt)/1000 : 0); } catch(e){}
+          }
+          if(bestHeard()){
+            setMsg(targetText
+              ? "Selesai — koreksinya di bawah ini. Putar VN-mu buat dengar sendiri, atau rekam ulang kalau mau skor lebih bagus."
+              : "Selesai. Jawabanmu sudah dinilai otomatis dari yang terdengar di bawah.");
+          }
+        }
+      }).catch(function(e){
+        if(destroyed || run !== whisperRun) return;
+        whisperState = "error";
+        if(finishShown) showCorrection();
+      });
+    }
     function vnFilename(){
       return (opts.filename || "vn-latihan") + extFor(blob ? (blob.type || "") : "");
     }
@@ -1061,7 +1154,11 @@
          pengenal suara; pilih gabungan yang paling cocok dengan
          target, biar tebakan pertama yang meleset nggak langsung
          menghukum pengucapan yang sebenarnya sudah benar. */
-      if(!finalSegments.length) return interimText ? [interimText] : [];
+      if(!finalSegments.length){
+        var base = interimText ? [interimText] : [];
+        if(whisperText && base.indexOf(whisperText) < 0) base.push(whisperText);
+        return base;
+      }
       var combos = [""];
       finalSegments.forEach(function(alts){
         var next = [];
@@ -1072,6 +1169,7 @@
         });
         combos = next;
       });
+      if(whisperText && combos.indexOf(whisperText) < 0) combos.push(whisperText);
       return combos;
     }
     function bestHeard(){
@@ -1091,8 +1189,21 @@
     }
     function showCorrection(){
       correction.innerHTML = "";
-      if(!canRecognize) return;
       var heard = bestHeard();
+      if(!heard && whisperState === "loading"){
+        var pend = document.createElement("div");
+        pend.className = "vn-correction mid";
+        var pb = document.createElement("b");
+        pb.textContent = "Sebentar ya, Schatz ♥";
+        var pp = document.createElement("p");
+        pp.className = "vn-whisper-status";
+        pp.style.margin = "4px 0 0";
+        pp.textContent = whisperStatusText || "Mentranskrip suaramu di HP ini…";
+        pend.appendChild(pb); pend.appendChild(pp);
+        correction.appendChild(pend);
+        return;
+      }
+      if(!canRecognize && whisperState !== "done" && whisperState !== "error") return;
       if(!heard){
         var none = document.createElement("div");
         none.className = "vn-correction low";
@@ -1102,9 +1213,9 @@
         np.style.margin = "4px 0 0";
         np.textContent = recogError === "not-allowed" || recogError === "service-not-allowed"
           ? "Izin pengenal suaranya ditolak browser, jadi koreksi otomatisnya belum jalan. VN-mu tetap jadi — putar ulang dan bandingkan dengan contohnya, atau izinkan mikrofon lalu coba lagi di Chrome."
-          : recogError === "network"
-          ? "Pengenal suaranya butuh koneksi internet dan tadi nggak tersambung, jadi koreksinya belum jalan. VN-mu tetap jadi — cek koneksimu, lalu rekam ulang."
-          : "Pengenal suaranya nggak menangkap kata apa pun. Coba lagi ya: dekatkan HP, ucapkan lebih keras dan pelan, di tempat yang lebih sepi. VN-mu tetap bisa diputar ulang buat dibandingkan dengan contohnya.";
+          : whisperState === "error"
+          ? "Transkrip di HP-nya belum bisa jalan — modelnya perlu diunduh sekali dan tadi gagal (cek koneksi internetmu). VN-mu tetap jadi — putar ulang dan bandingkan dengan contohnya, lalu rekam ulang."
+          : "Transkripnya nggak menangkap kata apa pun. Coba lagi ya: dekatkan HP, ucapkan lebih keras dan pelan, di tempat yang lebih sepi. VN-mu tetap bisa diputar ulang buat dibandingkan dengan contohnya.";
         none.appendChild(nb); none.appendChild(np);
         correction.appendChild(none);
         return;
@@ -1206,7 +1317,7 @@
         panel.appendChild(bacaP);
       }
       var note2 = document.createElement("p"); note2.className = "vn-corr-note";
-      note2.textContent = "Dinilai dari yang ditangkap pengenal suara bahasa Jerman di browsermu, jadi kadang mesinnya yang meleset dengar. Kalau ragu, putar VN-mu dan contohnya bergantian.";
+      note2.textContent = "Dinilai dari transkrip suaramu yang dibuat di HP ini, jadi kadang mesinnya yang meleset dengar — apalagi aksen kita orang Indonesia. Kalau ragu, putar VN-mu dan contohnya bergantian.";
       panel.appendChild(note2);
       correction.appendChild(panel);
     }
@@ -1292,7 +1403,7 @@
         try { opts.onTranscript(heardCandidates(), startedAt ? (Date.now()-startedAt)/1000 : 0); } catch(e){}
       }
       buildActions();
-      if(canRecognize && bestHeard()){
+      if(bestHeard()){
         setMsg(targetText
           ? "Selesai — koreksinya di bawah ini. Putar VN-mu buat dengar sendiri, atau rekam ulang kalau mau skor lebih bagus."
           : "Selesai. Jawabanmu sudah dinilai otomatis dari yang terdengar di bawah.");
@@ -1324,6 +1435,7 @@
         finishShown = true;
         return;
       }
+      startWhisper();
       maybeFinish();
     }
     function startRecognition(){
@@ -1469,6 +1581,10 @@
       stopSpeaking();
       player.pause();
       finalSegments = []; interimText = ""; recogError = ""; recogNetErrors = 0;
+      whisperText = ""; whisperState = ""; whisperRun++; whisperStatusText = "";
+      /* Model transkrip mulai disiapkan selagi kamu bicara, biar
+         pas Selesai transkripnya nggak nunggu lama. */
+      if(canRecord) loadWhisper().catch(function(){});
       recordingDone = false; finishShown = false; blob = null; pcmChunks = []; pcmRate = 0;
       if(url){ URL.revokeObjectURL(url); url = null; }
       if(!canRecord){
@@ -2839,7 +2955,7 @@
     var wrap = document.createElement("div"); wrap.className = "vn-inline";
     var h = document.createElement("h3"); h.textContent = "Rekam VN jawabanmu";
     var sub = document.createElement("p"); sub.className = "sub";
-    sub.textContent = "Rekam jawabanmu seperti VN. Nilai Sprechen dihitung otomatis dari transkrip yang ditangkap pengenal suara browser, jadi ucapkan keras dan jelas. Tanpa rekaman/transkrip, bagian ini nilainya 0 — paling jalan di Chrome.";
+    sub.textContent = "Rekam jawabanmu seperti VN. Nilai Sprechen dihitung otomatis dari transkrip yang dibuat di HP kamu sendiri, jadi ucapkan keras dan jelas. Tanpa rekaman/transkrip, bagian ini nilainya 0.";
     var stepIndex = sim.step;
     wrap.appendChild(h); wrap.appendChild(sub);
     wrap.appendChild(createRecorder({filename: filename, onTranscript:function(cands, secs){
@@ -3075,7 +3191,7 @@
         var b = document.createElement("b");
         b.textContent = speakStepLabel(x.step) + " — " + fmtScore(x.grade.score) + "/" + fmtScore(x.grade.max);
         var p = document.createElement("p");
-        p.textContent = x.grade.note + (x.grade.heard ? "\nYang terdengar: “"+x.grade.heard+"”" : "\nBelum ada transkrip — rekam VN di Chrome supaya bisa dinilai otomatis.");
+        p.textContent = x.grade.note + (x.grade.heard ? "\nYang terdengar: “"+x.grade.heard+"”" : "\nBelum ada transkrip — rekam VN-nya dan tunggu transkrip di HP selesai supaya bisa dinilai otomatis.");
         fb.appendChild(b); fb.appendChild(p);
         body.appendChild(fb);
       });
