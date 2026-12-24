@@ -913,6 +913,7 @@
     live.appendChild(liveLabel); live.appendChild(liveText);
     var result = document.createElement("div"); result.className = "vn-result"; result.hidden = true;
     var player = document.createElement("audio"); player.controls = true; player.preload = "metadata";
+    player.setAttribute("controlsList","nodownload");
     player.setAttribute("aria-label","Putar ulang VN kamu");
     var correction = document.createElement("div");
     correction.setAttribute("aria-live","polite");
@@ -920,10 +921,11 @@
     result.appendChild(player); result.appendChild(correction); result.appendChild(actions);
     root.appendChild(row); root.appendChild(msg); root.appendChild(live); root.appendChild(result);
 
-    var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     var canRecognize = !!SpeechRec;
     var stream = null, recorder = null, chunks = [], blob = null, url = null, starting = false, cancelled = false;
     var startedAt = 0, tickId = null, rafId = null, audioCtx = null, destroyed = false;
+    var pcmChunks = [], pcmRate = 0, pcmNode = null, pcmSource = null;
     /* Pengenal suara jalan barengan dengan perekam VN. */
     var recog = null, recogWanted = false, recogError = "", recogNetErrors = 0, finalSegments = [], interimText = "";
     var recordingDone = false, recogDone = true, finishShown = false;
@@ -951,6 +953,8 @@
     idleMsg();
     function fmt(s){ var m = Math.floor(s/60), r = s%60; return m + ":" + (r<10?"0":"") + r; }
     function stopTracks(){
+      if(pcmNode){ try { pcmNode.disconnect(); } catch(e){} pcmNode.onaudioprocess = null; pcmNode = null; }
+      if(pcmSource){ try { pcmSource.disconnect(); } catch(e){} pcmSource = null; }
       if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
       if(tickId){ clearInterval(tickId); tickId = null; }
       if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
@@ -965,9 +969,64 @@
       return "";
     }
     function extFor(mime){
+      if(mime.indexOf("wav") > -1) return ".wav";
       if(mime.indexOf("mp4") > -1) return ".m4a";
       if(mime.indexOf("ogg") > -1) return ".ogg";
       return ".webm";
+    }
+    /* VN direkam sebagai PCM lalu dijadikan WAV 16 kHz mono.
+       Alasannya dua: (1) di Chrome Android MediaRecorder yang jalan
+       barengan bikin pengenal suara nggak dapat mikrofon sama sekali
+       (transkrip kosong), sedangkan tangkapan PCM lewat WebAudio
+       berbagi stream yang sama; (2) WAV bisa diunduh/dibagikan di
+       semua HP, beda dengan .m4a/.webm hasil MediaRecorder yang di
+       sebagian browser Android gagal diunduh dan ditolak share. */
+    function encodeWav(){
+      if(!pcmChunks.length || !pcmRate) return null;
+      var total = 0, i;
+      pcmChunks.forEach(function(c){ total += c.length; });
+      var pcm = new Float32Array(total), off = 0;
+      pcmChunks.forEach(function(c){ pcm.set(c, off); off += c.length; });
+      var targetRate = 16000;
+      var ratio = pcmRate / targetRate;
+      var outLen = Math.max(1, Math.floor(total / ratio));
+      var buffer = new ArrayBuffer(44 + outLen * 2);
+      var view = new DataView(buffer);
+      function wstr(o, t){ for(var k=0;k<t.length;k++) view.setUint8(o+k, t.charCodeAt(k)); }
+      wstr(0,"RIFF"); view.setUint32(4, 36 + outLen*2, true); wstr(8,"WAVE");
+      wstr(12,"fmt "); view.setUint32(16,16,true); view.setUint16(20,1,true);
+      view.setUint16(22,1,true); view.setUint32(24,targetRate,true);
+      view.setUint32(28,targetRate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
+      wstr(36,"data"); view.setUint32(40,outLen*2,true);
+      for(i=0;i<outLen;i++){
+        var start = Math.floor(i*ratio), end = Math.min(total, Math.floor((i+1)*ratio));
+        var sum = 0, n = 0;
+        for(var j=start;j<end;j++){ sum += pcm[j]; n++; }
+        var v = n ? sum/n : 0;
+        v = Math.max(-1, Math.min(1, v));
+        view.setInt16(44 + i*2, v < 0 ? v*0x8000 : v*0x7FFF, true);
+      }
+      return new Blob([buffer], {type:"audio/wav"});
+    }
+    function vnFilename(){
+      return (opts.filename || "vn-latihan") + extFor(blob ? (blob.type || "") : "");
+    }
+    function downloadVn(){
+      if(!blob) return false;
+      try {
+        var a = document.createElement("a");
+        var dlUrl = URL.createObjectURL(blob);
+        a.href = dlUrl; a.download = vnFilename();
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ a.remove(); URL.revokeObjectURL(dlUrl); }, 4000);
+        setMsg("VN diunduh sebagai " + vnFilename() + ". Cek folder Download di HP kamu ya.");
+        return true;
+      } catch(e){
+        setMsg("Unduh VN gagal di browser ini. Coba tombol Bagikan VN, atau buka halaman ini di Chrome.", true);
+        return false;
+      }
     }
     function heardCandidates(){
       /* Tiap potongan ucapan bisa punya beberapa tebakan dari
@@ -1140,21 +1199,30 @@
       });
       actions.appendChild(again);
       if(blob && url){
-        var dl = document.createElement("a");
-        dl.className = "chip-btn"; dl.textContent = "Unduh VN";
-        dl.href = url; dl.download = (opts.filename || "vn-latihan") + extFor(blob.type || "");
+        var dl = document.createElement("button");
+        dl.type = "button"; dl.className = "chip-btn"; dl.textContent = "Unduh VN";
+        dl.addEventListener("click", downloadVn);
         actions.appendChild(dl);
-        try {
-          var file = new File([blob], dl.download, {type: blob.type || "audio/webm"});
-          if(navigator.canShare && navigator.canShare({files:[file]})){
-            var sh = document.createElement("button");
-            sh.type = "button"; sh.className = "chip-btn"; sh.textContent = "Bagikan VN";
-            sh.addEventListener("click", function(){
-              navigator.share({files:[file], title:"VN latihan bahasa Jerman"}).catch(function(){});
-            });
-            actions.appendChild(sh);
-          }
-        } catch(e){}
+        if(navigator.share){
+          var sh = document.createElement("button");
+          sh.type = "button"; sh.className = "chip-btn"; sh.textContent = "Bagikan VN";
+          sh.addEventListener("click", function(){
+            var cleanType = (blob.type || "audio/wav").split(";")[0];
+            var file = null;
+            try { file = new File([blob], vnFilename(), {type: cleanType}); } catch(e){}
+            function fallback(){
+              setMsg("Bagikan langsung nggak jalan di browser ini, jadi VN-nya kuunduh saja — dari folder Download bisa kamu kirim ke mana pun.");
+              downloadVn();
+            }
+            if(file && (!navigator.canShare || navigator.canShare({files:[file]}))){
+              navigator.share({files:[file], title:"VN latihan bahasa Jerman"}).catch(function(err){
+                if(err && err.name === "AbortError") return;
+                fallback();
+              });
+            } else fallback();
+          });
+          actions.appendChild(sh);
+        }
       }
     }
     function maybeFinish(){
@@ -1192,8 +1260,13 @@
       recorder = null;
       recordingDone = true;
       if(destroyed) return;
-      if(chunks.length){
-        blob = new Blob(chunks, {type: chunks[0].type || "audio/webm"});
+      var wav = encodeWav();
+      if(wav){
+        blob = wav;
+        if(url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(blob);
+      } else if(chunks.length){
+        blob = new Blob(chunks, {type: (chunks[0].type || "audio/webm").split(";")[0]});
         if(url) URL.revokeObjectURL(url);
         url = URL.createObjectURL(blob);
       } else if(canRecord && !canRecognize){
@@ -1210,7 +1283,9 @@
         recog = new SpeechRec();
       } catch(e){ recog = null; return; }
       recog.lang = "de-DE";
-      recog.continuous = true;
+      /* Chrome Android: mode continuous nggak andal (sesi mati tanpa
+         hasil). Pakai sesi pendek yang dinyalakan lagi tiap selesai. */
+      recog.continuous = !/Android/i.test(navigator.userAgent || "");
       recog.interimResults = true;
       recog.maxAlternatives = 3;
       recogWanted = true;
@@ -1242,15 +1317,37 @@
         }
       };
       recog.onend = function(){
-        /* Chrome kadang berhenti sendiri di tengah kalimat panjang;
-           selama tombol Selesai belum diketuk, nyalakan lagi. */
+        /* Kata interim yang belum sempat final jangan dibuang:
+           di Android hasil sering cuma interim lalu sesi berakhir. */
+        if(interimText.trim()){
+          finalSegments.push([interimText.trim()]);
+          interimText = "";
+          updateLive();
+        }
         if(recogWanted && !destroyed){
-          try { recog.start(); return; } catch(e){}
+          setTimeout(function(){
+            if(!recogWanted || destroyed){ recogDone = true; maybeFinish(); return; }
+            try { startRecogSession(); }
+            catch(e){ recogDone = true; maybeFinish(); }
+          }, 250);
+          return;
         }
         recogDone = true;
         maybeFinish();
       };
-      try { recog.start(); }
+      function startRecogSession(){
+        /* Beri track mikrofon yang sama dengan perekam VN supaya
+           pengenal suara nggak berebut mikrofon (penyebab transkrip
+           kosong di Android). Browser yang nggak mendukung argumen
+           ini mengabaikannya dan memakai mikrofon bawaan. */
+        var track = stream && stream.getAudioTracks ? stream.getAudioTracks()[0] : null;
+        if(track){
+          try { recog.start(track); return; } catch(e){}
+        }
+        recog.start();
+      }
+      recog._startSession = startRecogSession;
+      try { startRecogSession(); }
       catch(e){ recogDone = true; recog = null; }
     }
     function stopRecognition(){
@@ -1260,6 +1357,7 @@
       catch(e){ recogDone = true; maybeFinish(); return; }
       /* Kalau onend nggak datang-datang, jangan gantung koreksinya. */
       setTimeout(function(){
+        if(interimText.trim()){ finalSegments.push([interimText.trim()]); interimText = ""; }
         if(!recogDone){ recogDone = true; maybeFinish(); }
       }, 2500);
     }
@@ -1270,6 +1368,15 @@
         audioCtx = new AC();
         if(audioCtx.resume) audioCtx.resume();
         var src = audioCtx.createMediaStreamSource(stream);
+        pcmSource = src; pcmRate = audioCtx.sampleRate;
+        try {
+          pcmNode = audioCtx.createScriptProcessor(4096, 1, 1);
+          pcmNode.onaudioprocess = function(ev){
+            pcmChunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+          };
+          var mute = audioCtx.createGain(); mute.gain.value = 0;
+          src.connect(pcmNode); pcmNode.connect(mute); mute.connect(audioCtx.destination);
+        } catch(e){ pcmNode = null; }
         var analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
         src.connect(analyser);
@@ -1312,7 +1419,7 @@
       stopSpeaking();
       player.pause();
       finalSegments = []; interimText = ""; recogError = ""; recogNetErrors = 0;
-      recordingDone = false; finishShown = false; blob = null;
+      recordingDone = false; finishShown = false; blob = null; pcmChunks = []; pcmRate = 0;
       if(url){ URL.revokeObjectURL(url); url = null; }
       if(!canRecord){
         /* Browser tanpa perekam tapi punya pengenal suara: tetap
@@ -1328,20 +1435,25 @@
         starting = false;
         if(destroyed || cancelled){ s.getTracks().forEach(function(t){ t.stop(); }); return; }
         stream = s; chunks = [];
-        var mime = pickMime();
-        try { recorder = mime ? new MediaRecorder(s, {mimeType:mime}) : new MediaRecorder(s); }
-        catch(e){ recorder = new MediaRecorder(s); }
-        recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
-        recorder.onstop = finishRecording;
-        recorder.onerror = function(){
-          setMsg("Rekaman berhenti karena error. Coba lagi ya.", true);
-          stopRecognition();
-          finishRecording();
-        };
-        recorder.start(250);
         beginUi();
-        startRecognition();
         startLevelMeter();
+        if(!pcmNode && window.MediaRecorder){
+          /* Cadangan kalau WebAudio nggak jalan: MediaRecorder lama.
+             Di Android ini bisa bikin transkrip kosong, jadi hanya
+             dipakai bila tangkapan PCM gagal total. */
+          var mime = pickMime();
+          try { recorder = mime ? new MediaRecorder(s, {mimeType:mime}) : new MediaRecorder(s); }
+          catch(e){ recorder = new MediaRecorder(s); }
+          recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+          recorder.onstop = finishRecording;
+          recorder.onerror = function(){
+            setMsg("Rekaman berhenti karena error. Coba lagi ya.", true);
+            stopRecognition();
+            finishRecording();
+          };
+          recorder.start(250);
+        }
+        startRecognition();
       }).catch(function(err){
         starting = false;
         var name = err && err.name;
@@ -1358,6 +1470,8 @@
       stopRecognition();
       if(recorder && recorder.state !== "inactive"){
         try { recorder.stop(); } catch(e){ finishRecording(); }
+      } else if(stream || pcmChunks.length){
+        finishRecording();
       } else if(!canRecord){
         finishRecording();
       } else if(recordingDone){
