@@ -953,6 +953,10 @@
     /* Pengenal suara jalan barengan dengan perekam VN. */
     var recog = null, recogWanted = false, recogError = "", recogNetErrors = 0, finalSegments = [], interimText = "";
     var recordingDone = false, recogDone = true, finishShown = false;
+    /* Fase tombol eksplisit (idle/starting/recording/stopping):
+       ketukan Selesai tidak lagi bergantung pada class CSS, dan
+       setiap fase punya jalan keluar kalau ada yang macet. */
+    var phase = "idle", finishCalled = false, stopWatchdog = null, recogRestarts = 0;
     var whisperText = "", whisperState = "", whisperRun = 0, whisperStatusText = "";
 
     function setMsg(text, isErr){
@@ -1414,14 +1418,22 @@
       }
     }
     function finishRecording(){
-      stopTracks();
+      if(finishCalled) return;
+      finishCalled = true;
+      if(stopWatchdog){ clearTimeout(stopWatchdog); stopWatchdog = null; }
+      /* UI dibalikin DULU sebelum encode/transkrip apa pun, supaya
+         tombol nggak pernah kelihatan macet di "Selesai". */
+      phase = "idle";
       recBtn.classList.remove("recording");
+      recBtn.disabled = false;
       recLabel.textContent = "Rekam VN";
       timerEl.hidden = true;
+      try { stopTracks(); } catch(e){}
       recorder = null;
       recordingDone = true;
       if(destroyed) return;
-      var encoded = encodeMp3() || encodeWav();
+      var encoded = null;
+      try { encoded = encodeMp3() || encodeWav(); } catch(e){ encoded = null; }
       if(encoded){
         blob = encoded;
         if(url) URL.revokeObjectURL(url);
@@ -1435,7 +1447,7 @@
         finishShown = true;
         return;
       }
-      startWhisper();
+      try { startWhisper(); } catch(e){}
       maybeFinish();
     }
     function startRecognition(){
@@ -1486,7 +1498,8 @@
           interimText = "";
           updateLive();
         }
-        if(recogWanted && !destroyed){
+        if(recogWanted && !destroyed && recogRestarts < 60){
+          recogRestarts++;
           setTimeout(function(){
             if(!recogWanted || destroyed){ recogDone = true; maybeFinish(); return; }
             try { startRecogSession(); }
@@ -1555,6 +1568,7 @@
       } catch(e){ level.hidden = true; }
     }
     function beginUi(){
+      phase = "recording";
       result.hidden = true;
       correction.innerHTML = "";
       recBtn.classList.add("recording");
@@ -1575,16 +1589,28 @@
       }, 250);
     }
     function start(){
-      if(starting) return;
+      if(phase === "starting"){
+        /* Ketukan kedua selagi nunggu izin mikrofon = batalkan,
+           jangan sampai tombolnya terasa mati. */
+        cancelled = true; starting = false; phase = "idle";
+        recLabel.textContent = "Rekam VN";
+        idleMsg();
+        return;
+      }
+      if(phase !== "idle") return;
+      phase = "starting";
       starting = true;
       cancelled = false;
+      finishCalled = false;
+      recogRestarts = 0;
       stopSpeaking();
       player.pause();
       finalSegments = []; interimText = ""; recogError = ""; recogNetErrors = 0;
       whisperText = ""; whisperState = ""; whisperRun++; whisperStatusText = "";
-      /* Model transkrip mulai disiapkan selagi kamu bicara, biar
-         pas Selesai transkripnya nggak nunggu lama. */
-      if(canRecord) loadWhisper().catch(function(){});
+      /* Model transkrip SENGAJA tidak dimuat selagi merekam:
+         compile WASM-nya di HP bisa membekukan halaman sesaat dan
+         ketukan Selesai jadi nggak terasa. Model dimuat sesudah
+         Selesai ditekan (startWhisper), progresnya ditampilkan. */
       recordingDone = false; finishShown = false; blob = null; pcmChunks = []; pcmRate = 0;
       if(url){ URL.revokeObjectURL(url); url = null; }
       if(!canRecord){
@@ -1592,14 +1618,16 @@
            bisa dikoreksi, cuma VN-nya nggak bisa diputar ulang. */
         starting = false;
         recordingDone = true;
+        finishCalled = false;
         beginUi();
         startRecognition();
         return;
       }
+      recLabel.textContent = "Minta izin… (ketuk lagi buat batal)";
       setMsg("Minta izin mikrofon…");
       navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
         starting = false;
-        if(destroyed || cancelled){ s.getTracks().forEach(function(t){ t.stop(); }); return; }
+        if(destroyed || cancelled){ s.getTracks().forEach(function(t){ t.stop(); }); if(!destroyed){ phase = "idle"; recLabel.textContent = "Rekam VN"; } return; }
         stream = s; chunks = [];
         beginUi();
         startLevelMeter();
@@ -1622,6 +1650,8 @@
         startRecognition();
       }).catch(function(err){
         starting = false;
+        phase = "idle";
+        recLabel.textContent = "Rekam VN";
         var name = err && err.name;
         if(name === "NotAllowedError" || name === "SecurityError"){
           setMsg("Izin mikrofon ditolak, jadi VN belum bisa direkam dan pengucapan belum bisa dikoreksi. Izinkan mikrofon untuk halaman ini di pengaturan browser, lalu coba lagi. Kalau dibuka di dalam WhatsApp dan tetap ditolak, buka flashcard ini di Chrome.", true);
@@ -1633,19 +1663,31 @@
       });
     }
     function stop(){
-      stopRecognition();
+      if(phase === "stopping"){
+        /* Ketukan Selesai kedua = paksa selesai sekarang juga. */
+        finishRecording();
+        return;
+      }
+      if(phase !== "recording") return;
+      phase = "stopping";
+      /* Umpan balik seketika: ketukanmu terdaftar. */
+      recLabel.textContent = "Sebentar…";
+      try { stopRecognition(); } catch(e){ recogDone = true; }
       if(recorder && recorder.state !== "inactive"){
-        try { recorder.stop(); } catch(e){ finishRecording(); }
-      } else if(stream || pcmChunks.length){
+        try { recorder.stop(); } catch(e){ finishRecording(); return; }
+        /* Kalau onstop nggak datang-datang (bug MediaRecorder di
+           sebagian Android), paksa selesai — tombol Selesai nggak
+           boleh macet. */
+        stopWatchdog = setTimeout(finishRecording, 800);
+      } else {
+        /* Jalur PCM maupun keadaan aneh apa pun: selalu selesai,
+           tidak ada cabang yang diam saja. */
         finishRecording();
-      } else if(!canRecord){
-        finishRecording();
-      } else if(recordingDone){
-        maybeFinish();
       }
     }
     recBtn.addEventListener("click", function(){
-      if(recBtn.classList.contains("recording")) stop(); else start();
+      if(phase === "recording" || phase === "stopping") stop();
+      else start();
     });
     root._stopRecording = function(){
       cancelled = true;
@@ -1655,6 +1697,7 @@
     };
     root._destroy = function(){
       destroyed = true;
+      if(stopWatchdog){ clearTimeout(stopWatchdog); stopWatchdog = null; }
       recogWanted = false;
       if(recog){ try { recog.abort(); } catch(e){} recog = null; }
       if(recorder && recorder.state !== "inactive"){ try { recorder.stop(); } catch(e){} }

@@ -380,7 +380,9 @@
   .vn-inline{border:1.5px dashed var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px;background:var(--bg)}
   .vn-inline h3{margin:0 0 4px;font-size:16px}
   .vn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .rec-btn{border:1px solid var(--red);background:var(--red-soft);color:var(--ink);border-radius:16px;padding:11px 18px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:9px;box-shadow:0 3px 0 rgba(201,42,42,.35)}
+  .rec-btn{border:1px solid var(--red);background:var(--red-soft);color:var(--ink);border-radius:16px;padding:11px 18px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:9px;box-shadow:0 3px 0 rgba(201,42,42,.35);min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:2;pointer-events:auto}
+  /* Timer + level meter jangan pernah menelan ketukan Selesai */
+  .vn-timer,.vn-level{pointer-events:none}
   .rec-btn .rec-dot{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
   .rec-btn.recording{background:var(--red);color:var(--red-ink);box-shadow:0 1px 0 rgba(201,42,42,.35)}
   .rec-btn.recording .rec-dot{background:#fff;animation:recPulse 1s ease-in-out infinite}
