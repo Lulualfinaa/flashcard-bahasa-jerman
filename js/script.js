@@ -1667,19 +1667,25 @@
   });
   $("btnArtikelGuide").addEventListener("click", function(){ toggleGuide("artikel", "artikelGuide"); });
   $("btnVerbGuide").addEventListener("click", function(){ toggleGuide("verb", "verbGuide"); });
-  /* Tombol "Tutup ✕" di pojok tiap panel panduan. Dulu tombolnya ada
-     di HTML tapi handler kliknya nggak pernah dipasang, jadi panel
-     nggak bisa ditutup dari situ. Menutup hanya panduan itu di tab
-     yang sedang aktif; status tab lain tidak ikut berubah. */
+  /* Tombol "Tutup ✕" di pojok tiap panel panduan. Handlernya delegasi
+     di document dan tanpa syarat: ketukan selalu menutup panel itu di
+     semua tab, panel disembunyikan langsung, suara ikut berhenti.
+     (Versi per-tombol sebelumnya tidak sampai ke HP karena script.js
+     lama masih tersimpan di cache browser — makanya URL asset di
+     index.html sekarang memakai penanda versi ?v=...) */
   var guideToggleBtn = { abjad:"btnAbjadGuide", baca:"btnBacaGuide", verb:"btnVerbGuide", artikel:"btnArtikelGuide" };
-  document.querySelectorAll("[data-close-guide]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var key = btn.getAttribute("data-close-guide");
-      guidesFor(mode)[key] = false;
-      syncGuides();
-      var toggle = guideToggleBtn[key] && $(guideToggleBtn[key]);
-      if(toggle) toggle.focus({ preventScroll:true });
-    });
+  var guidePanelId = { abjad:"abjadGuide", baca:"bacaGuide", verb:"verbGuide", artikel:"artikelGuide" };
+  document.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest("[data-close-guide]") : null;
+    if(!btn) return;
+    var key = btn.getAttribute("data-close-guide");
+    Object.keys(guideOpenByMode).forEach(function(m){ guideOpenByMode[m][key] = false; });
+    var panel = guidePanelId[key] && $(guidePanelId[key]);
+    if(panel) panel.hidden = true;
+    stopSpeaking();
+    syncGuides();
+    var toggle = guideToggleBtn[key] && $(guideToggleBtn[key]);
+    if(toggle){ try { toggle.focus({ preventScroll:true }); } catch(err){ toggle.focus(); } }
   });
 
   /* ================= READING: LOGIKA ================= */

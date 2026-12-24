@@ -746,7 +746,8 @@
   .guide-btns .chip-btn[aria-expanded="true"]::after{transform:rotate(180deg)}
   /* Umpan balik pas baru dipencet, sebelum panelnya kebuka/ketutup */
   .guide-btns .chip-btn:active{background:var(--welcome-btn-bg);border-color:var(--welcome-btn-bg);color:var(--welcome-btn-ink)}
-  .guide-close{position:absolute;top:14px;right:14px;z-index:1;padding:6px 12px;font-size:12.5px;min-height:38px}
+  .guide-close{position:absolute;top:14px;right:14px;z-index:5;padding:6px 12px;font-size:12.5px;min-height:44px;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+  .guide-close:active{transform:none}
   .artikel-guide h2{padding-right:96px}
   @media (prefers-reduced-motion:reduce){ .guide-btns .chip-btn[aria-expanded]::after{transition:none} }
   .artikel-guide h2{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(23px,5.4vw,30px);margin:0 0 8px;font-weight:600;line-height:1.25}
