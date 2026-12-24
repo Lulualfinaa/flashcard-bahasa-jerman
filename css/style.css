@@ -974,3 +974,25 @@
   #scene{transform:none;animation:none}
   #scene::after{display:none;animation:none}
   #panel-deck .progress i{transition:none}
+
+  /* ===== Acak/Urutkan lagi: umpan balik tanpa gerak =====
+     Tombolnya tetap diam ukurannya; yang berubah warna pink sesaat
+     + tulisan status di baris yang tingginya sudah dicadangkan,
+     jadi nggak ada yang bergeser. */
+  .deck-status{min-height:1.45em;margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--love);line-height:1.45}
+  .tool-btns{position:relative;z-index:2}
+  #btnShuffle,#btnOrder{cursor:pointer;touch-action:manipulation;pointer-events:auto}
+  #btnShuffle:active,#btnOrder:active,
+  #btnShuffle.just-pressed,#btnOrder.just-pressed{
+    background:var(--welcome-btn-bg);border-color:var(--welcome-btn-bg);
+    color:var(--welcome-btn-ink);box-shadow:var(--btn-pink-shadow);
+  }
+  /* ===== Abjad jangan keluar jalur =====
+     Kolom grid dikunci minmax(0,1fr): tanpa itu lebar minimum isi
+     kotak (pil "Dengar") memaksa kolom ketiga keluar layar HP. */
+  .abjad-grid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:100%}
+  @media (min-width:560px){ .abjad-grid{grid-template-columns:repeat(5,minmax(0,1fr))} }
+  .abjad-tile{min-width:0;width:100%;max-width:100%;overflow:hidden;padding-left:4px;padding-right:4px}
+  .abjad-tile .huruf,.abjad-tile .nama,.abjad-tile .contoh{max-width:100%;overflow-wrap:anywhere}
+  .abjad-sound{max-width:100%;padding-left:8px;padding-right:8px;white-space:nowrap}
+  .artikel-guide{min-width:0;max-width:100%}
