@@ -73,7 +73,7 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{-webkit-text-size-adjust:100%}
+  html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{
     margin:0; font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
     background:radial-gradient(560px 300px at 110% -60px, var(--bg-glow), transparent 65%), radial-gradient(520px 320px at -10% 30%, var(--bg-glow-2), transparent 65%), var(--bg);
@@ -150,7 +150,7 @@
     border-radius:12px;padding:7px 13px;font-size:13px;font-weight:600;min-height:36px;
   }
   .filter button[aria-pressed="true"]{background:var(--btn-active-bg);color:var(--btn-active-ink);box-shadow:var(--btn-active-shadow)}
-  .scene{perspective:1400px}
+  .scene{perspective:1400px;touch-action:manipulation}
   .card{
     position:relative;width:100%;min-height:360px;cursor:pointer;
     display:grid;
@@ -638,6 +638,8 @@
   .theme-toggle button:active{transform:none}
   /* Tab mode diam total: nggak turun pas dipencet, nggak membesar */
   .tab:active{transform:none}
+  /* Berikutnya/Sebelumnya diam total: nggak turun/membesar pas dipencet */
+  #btnPrev:not(:disabled):active,#btnNext:not(:disabled):active{transform:none}
   .rec-btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(201,42,42,.35)}
   .dot-btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--btn-border)}
 
