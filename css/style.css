@@ -958,3 +958,19 @@
     .option:active,.filter button:active,.theme-toggle button:active,.rec-btn:active,
     .check-item:active,.welcome-btn:active,.dot-btn:active,.abjad-tile:active{transform:none}
   }
+
+  /* ===== Area kartu + tombolnya diam total =====
+     Dengarkan/Acak/Urutkan lagi, panduan, filter, Berikutnya/
+     Sebelumnya, Tandai hafal, titik kartu: nggak turun, nggak
+     membesar, nggak bergerak pas dipencet/disentuh saat scroll.
+     Yang berubah cuma warna/bayangan. Span ripple disembunyikan
+     di mana pun sebagai pengaman (tanpa styling ia ikut jadi item
+     flex dan melebarkan tombol sesaat). Kartu sendiri tetap bisa
+     dibalik dengan ketuk untuk lihat arti — itu fungsinya. */
+  #panel-deck button{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+  #panel-deck button:hover,#panel-deck button:active,#panel-deck button:focus{transform:none !important;animation:none}
+  #panel-deck .abjad-tile.playing .abjad-sound{animation:none}
+  .ripple{display:none !important}
+  #scene{transform:none;animation:none}
+  #scene::after{display:none;animation:none}
+  #panel-deck .progress i{transition:none}
