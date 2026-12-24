@@ -1667,6 +1667,20 @@
   });
   $("btnArtikelGuide").addEventListener("click", function(){ toggleGuide("artikel", "artikelGuide"); });
   $("btnVerbGuide").addEventListener("click", function(){ toggleGuide("verb", "verbGuide"); });
+  /* Tombol "Tutup ✕" di pojok tiap panel panduan. Dulu tombolnya ada
+     di HTML tapi handler kliknya nggak pernah dipasang, jadi panel
+     nggak bisa ditutup dari situ. Menutup hanya panduan itu di tab
+     yang sedang aktif; status tab lain tidak ikut berubah. */
+  var guideToggleBtn = { abjad:"btnAbjadGuide", baca:"btnBacaGuide", verb:"btnVerbGuide", artikel:"btnArtikelGuide" };
+  document.querySelectorAll("[data-close-guide]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-close-guide");
+      guidesFor(mode)[key] = false;
+      syncGuides();
+      var toggle = guideToggleBtn[key] && $(guideToggleBtn[key]);
+      if(toggle) toggle.focus({ preventScroll:true });
+    });
+  });
 
   /* ================= READING: LOGIKA ================= */
   var reading = { i:0, showBaca:false, showArti:false, recKey:null };
