@@ -310,6 +310,10 @@
     {bab:10,de:"frei",id:"bebas / kosong / libur",baca:"frai"}
   ];
 
+
+  /* Gambar lucu tiap kartu Kosakata (180 kata), urutan sama dengan KOSAKATA. */
+  var KOSAKATA_GAMBAR = ["🙋", "🏷️", "🌍", "🏠", "✨", "📅", "👴", "🎓", "❤️", "☕", "🥛", "🍭", "➕", "🌅", "☀️", "🌇", "❓", "🎒", "👍", "🙏", "🌸", "👍👎", "💬", "🗣️", "0️⃣", "🧮", "🔢", "💯", "🌱", "🌿", "🌼", "🌳", "🎉", "🛍️", "🌞", "📅", "🗓️", "🏖️", "🌙", "🎂", "🕐", "🌓", "💶", "🏷️", "👨‍👩‍👧", "👩", "👨", "👫", "👧", "👦", "🧒", "👨‍🦱", "👩‍🦱", "👨", "👩", "😊", "🤣", "🐘🐭", "🌱👴", "💍", "🕊️", "⏰", "🍳", "🥐", "🚗", "🚶‍♀️", "👩‍🍳", "📺", "😴", "🛏️", "💼", "📚", "🚀", "✅", "🔁", "1️⃣➡️", "⏰", "🍽️", "🥤", "💧", "🍵", "🍞", "🧀", "🥚", "🍎", "🍅", "🥩", "🐟", "🥦", "🍇", "🛒", "🏪", "💸🪙", "🧾", "😋", "😋🥤", "🍜", "💼", "🧑‍💼", "🏢", "👔", "👨‍💼", "👩‍💼", "🙋‍♀️", "🗓️", "📧", "✍️", "📖", "💪", "📋", "💭", "👍", "🔍", "👩‍🏫", "🧑‍🎓", "🏙️", "🏠", "🛋️", "🫕", "🛁", "🍽️", "🪑", "📕", "🚪", "🪟", "🏙️", "🛣️", "💊", "🏬", "📍", "🧸", "🎈", "🎵", "👂", "⚽", "🏊‍♀️", "✈️", "🎬", "🎞️", "🌤️", "☀️☁️", "🌧️", "❄️", "❄️🔥", "☀️🍉", "⛄", "💖", "👩‍⚕️", "🤒🌿", "🤕", "🌡️", "💊", "👤", "👕", "✋", "🦵", "🧥", "👗", "👖", "👕", "👟", "🔴🔵🟢🟡", "⚫⚪", "🎨", "🚉", "🚆", "🚌", "🚗", "🚲", "🛫", "🎫", "🚆💨", "🏠📍", "⬅️➡️", "⬆️", "🗺️", "🏫", "🏨", "💺", "🕊️"];
+
   /* ================= GRAMMATIK ================= */
   var GRAMMATIK = [
     {bab:1,de:"ich bin · du bist · er/sie ist",id:"Kata kerja sein (adalah/berada)",baca:"ikh bin, du bist, er/zi ist",note:"wir sind · ihr seid · sie/Sie sind\nIch bin Sari. Du bist nett. Sie ist Lehrerin."},
@@ -1529,6 +1533,11 @@
     $("progressBar").style.width = ((pos[mode]+1)/vis.length*100) + "%";
     $("frontTag").textContent = BAB[c.bab] || "";
     var ft = $("frontText");
+    var gambar = $("frontGambar");
+    if(mode==="kosakata" && KOSAKATA_GAMBAR[idx]){
+      gambar.querySelector(".gambar-emoji").textContent = KOSAKATA_GAMBAR[idx];
+      gambar.hidden = false;
+    } else { gambar.hidden = true; }
     highlightArticles(ft, c.de);
     ft.className = "de" + (mode==="kosakata" ? " word" : "");
     $("backArti").textContent = c.id;
