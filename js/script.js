@@ -969,27 +969,62 @@
       return "";
     }
     function extFor(mime){
+      if(mime.indexOf("mpeg") > -1 || mime.indexOf("mp3") > -1) return ".mp3";
       if(mime.indexOf("wav") > -1) return ".wav";
       if(mime.indexOf("mp4") > -1) return ".m4a";
       if(mime.indexOf("ogg") > -1) return ".ogg";
       return ".webm";
     }
-    /* VN direkam sebagai PCM lalu dijadikan WAV 16 kHz mono.
-       Alasannya dua: (1) di Chrome Android MediaRecorder yang jalan
+    /* VN direkam sebagai PCM lalu dijadikan MP3 16 kHz mono 64 kbps
+       (encoder LAME lewat js/lame.min.js, dimuat sebelum script ini).
+       Alasannya: (1) di Chrome Android MediaRecorder yang jalan
        barengan bikin pengenal suara nggak dapat mikrofon sama sekali
        (transkrip kosong), sedangkan tangkapan PCM lewat WebAudio
-       berbagi stream yang sama; (2) WAV bisa diunduh/dibagikan di
-       semua HP, beda dengan .m4a/.webm hasil MediaRecorder yang di
-       sebagian browser Android gagal diunduh dan ditolak share. */
-    function encodeWav(){
+       berbagi stream yang sama; (2) MP3 bisa diunduh, dibagikan, dan
+       langsung dikirim ke WhatsApp — WAV ditolak WhatsApp ("Couldn't
+       process audio"), dan .m4a/.webm hasil MediaRecorder di sebagian
+       browser Android gagal diunduh dan ditolak share. WAV hanya
+       cadangan kalau encoder MP3 gagal dimuat. */
+    function pcmInt16(){
       if(!pcmChunks.length || !pcmRate) return null;
-      var total = 0, i;
+      var total = 0;
       pcmChunks.forEach(function(c){ total += c.length; });
       var pcm = new Float32Array(total), off = 0;
       pcmChunks.forEach(function(c){ pcm.set(c, off); off += c.length; });
       var targetRate = 16000;
       var ratio = pcmRate / targetRate;
       var outLen = Math.max(1, Math.floor(total / ratio));
+      var samples = new Int16Array(outLen);
+      for(var i=0;i<outLen;i++){
+        var start = Math.floor(i*ratio), end = Math.min(total, Math.floor((i+1)*ratio));
+        var sum = 0, n = 0;
+        for(var j=start;j<end;j++){ sum += pcm[j]; n++; }
+        var v = n ? sum/n : 0;
+        v = Math.max(-1, Math.min(1, v));
+        samples[i] = v < 0 ? v*0x8000 : v*0x7FFF;
+      }
+      return {samples:samples, rate:targetRate};
+    }
+    function encodeMp3(){
+      var pcm = pcmInt16();
+      if(!pcm || typeof lamejs === "undefined" || !lamejs.Mp3Encoder) return null;
+      try {
+        var encoder = new lamejs.Mp3Encoder(1, pcm.rate, 64);
+        var parts = [];
+        for(var i=0;i<pcm.samples.length;i+=1152){
+          var data = encoder.encodeBuffer(pcm.samples.subarray(i, i+1152));
+          if(data.length) parts.push(new Uint8Array(data));
+        }
+        var tail = encoder.flush();
+        if(tail.length) parts.push(new Uint8Array(tail));
+        if(!parts.length) return null;
+        return new Blob(parts, {type:"audio/mpeg"});
+      } catch(e){ return null; }
+    }
+    function encodeWav(){
+      var pcm = pcmInt16();
+      if(!pcm) return null;
+      var outLen = pcm.samples.length, targetRate = pcm.rate;
       var buffer = new ArrayBuffer(44 + outLen * 2);
       var view = new DataView(buffer);
       function wstr(o, t){ for(var k=0;k<t.length;k++) view.setUint8(o+k, t.charCodeAt(k)); }
@@ -998,14 +1033,7 @@
       view.setUint16(22,1,true); view.setUint32(24,targetRate,true);
       view.setUint32(28,targetRate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
       wstr(36,"data"); view.setUint32(40,outLen*2,true);
-      for(i=0;i<outLen;i++){
-        var start = Math.floor(i*ratio), end = Math.min(total, Math.floor((i+1)*ratio));
-        var sum = 0, n = 0;
-        for(var j=start;j<end;j++){ sum += pcm[j]; n++; }
-        var v = n ? sum/n : 0;
-        v = Math.max(-1, Math.min(1, v));
-        view.setInt16(44 + i*2, v < 0 ? v*0x8000 : v*0x7FFF, true);
-      }
+      for(var i=0;i<outLen;i++) view.setInt16(44 + i*2, pcm.samples[i], true);
       return new Blob([buffer], {type:"audio/wav"});
     }
     function vnFilename(){
@@ -1021,7 +1049,7 @@
         document.body.appendChild(a);
         a.click();
         setTimeout(function(){ a.remove(); URL.revokeObjectURL(dlUrl); }, 4000);
-        setMsg((prefix ? prefix + " " : "") + "VN diunduh sebagai " + vnFilename() + ". Cek folder Download di HP kamu ya, lalu kirim file itu dari sana.");
+        setMsg((prefix ? prefix + " " : "") + "VN diunduh sebagai " + vnFilename() + " (MP3, bisa langsung dikirim ke WhatsApp). Cek folder Download di HP kamu ya, lalu kirim file itu dari sana.");
         return true;
       } catch(e){
         setMsg("Unduh VN gagal di browser ini. Coba tombol Bagikan VN, atau buka halaman ini di Chrome.", true);
@@ -1207,11 +1235,12 @@
            berhasil, dibatalkan, atau gagal lalu diunduh sebagai
            cadangan. Payload-nya files saja (tanpa title/text) —
            campuran title+files ditolak sebagian browser Android.
-           File WAV dibuat sekali di sini, bukan pas klik, supaya
+           File MP3 dibuat sekali di sini, bukan pas klik, supaya
            ketukan pengguna langsung membuka menu bagikan. */
         var shareFile = null;
         try {
-          var cleanType = (blob.type || "audio/wav").split(";")[0].trim().toLowerCase();
+          var cleanType = (blob.type || "audio/mpeg").split(";")[0].trim().toLowerCase();
+          if(cleanType === "audio/mp3") cleanType = "audio/mpeg";
           if(cleanType === "audio/x-wav" || cleanType === "audio/wave") cleanType = "audio/wav";
           shareFile = new File([blob], vnFilename(), {type: cleanType, lastModified: Date.now()});
         } catch(e){ shareFile = null; }
@@ -1281,9 +1310,9 @@
       recorder = null;
       recordingDone = true;
       if(destroyed) return;
-      var wav = encodeWav();
-      if(wav){
-        blob = wav;
+      var encoded = encodeMp3() || encodeWav();
+      if(encoded){
+        blob = encoded;
         if(url) URL.revokeObjectURL(url);
         url = URL.createObjectURL(blob);
       } else if(chunks.length){
