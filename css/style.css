@@ -1032,3 +1032,21 @@
   .face.front .card-sound.playing{background:#ffffff;color:#10264d}
   .face.back .card-sound.playing{background:#10264d;color:#ffd9e2}
   .card-sound:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+
+  /* ===== Kotak latihan gaya Goethe A1 (di bawah kartu Grammatik) =====
+     Palet sama: benar pink tulisan navy, salah navy tulisan cream,
+     label ✓ Benar / ✕ Salah dari .option.romantic yang sudah ada.
+     Tombol pilihannya diam total: tanpa animasi masuk, tanpa
+     membesar/bergerak pas dipencet, ukurannya tetap — ruang label
+     kanan sudah dicadangkan dari awal biar teksnya nggak geser. */
+  .latihan-box{margin-top:18px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .latihan-box h2{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(20px,5vw,25px);margin:0 0 6px;font-weight:600;line-height:1.25}
+  .latihan-box .sub{color:var(--muted);line-height:1.6;margin:0 0 14px;font-size:14.5px}
+  .latihan-text{white-space:pre-line;background:var(--sky-soft);border:1.5px dashed var(--line);border-radius:16px;padding:16px 18px;line-height:1.65;font-size:15.5px;font-weight:600;overflow-wrap:break-word}
+  .latihan-q{font-size:16px;font-weight:700;line-height:1.5;margin:16px 0 12px}
+  .options.latihan-options{grid-template-columns:1fr}
+  .option.latihan-opt{animation:none;transform:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease;padding-right:104px}
+  .option.latihan-opt:hover,.option.latihan-opt:active{transform:none}
+  .option.latihan-opt:not(:disabled):active{transform:none;box-shadow:var(--btn-shadow)}
+  .feedback.latihan-feedback{animation:none}
