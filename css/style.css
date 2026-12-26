@@ -1012,3 +1012,23 @@
   .gambar-sparkle{position:absolute;color:#ffb3c6;font-size:18px}
   .gambar-sparkle.s1{top:12px;left:20px}.gambar-sparkle.s2{right:18px;bottom:16px;font-size:14px}
   @media (max-width:640px){.kosakata-gambar{width:136px;height:120px;margin-bottom:14px}.gambar-emoji{font-size:68px}}
+
+  /* Pil "Dengar" di dalam kartu flashcard, sama kayak pil di kotak
+     abjad: pink tulisan navy, pas bunyi tulisannya jadi "Bunyi…".
+     Diam total — nggak membesar/bergerak pas dipencet. */
+  .card-sound{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    margin-top:18px;min-height:44px;padding:9px 16px;border:0;cursor:pointer;
+    background:var(--welcome-btn-bg);color:var(--welcome-btn-ink);
+    border-radius:99px;font:inherit;font-size:13.5px;font-weight:800;line-height:1.3;
+    box-shadow:var(--btn-pink-shadow);transform:none;animation:none;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    position:relative;z-index:2;
+  }
+  .card-sound svg{width:16px;height:16px;flex:none}
+  .card-sound .sound-playing{display:none}
+  .card-sound.playing .sound-idle{display:none}
+  .card-sound.playing .sound-playing{display:inline}
+  .face.front .card-sound.playing{background:#ffffff;color:#10264d}
+  .face.back .card-sound.playing{background:#10264d;color:#ffd9e2}
+  .card-sound:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
