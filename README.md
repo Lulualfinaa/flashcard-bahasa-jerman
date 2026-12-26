@@ -8,7 +8,8 @@ Bisa dibuka di HP atau laptop, nggak perlu akun. Progres belajar kesimpan di bro
 
 ## Fitur
 
-- 300 flashcard (84 kalimat, 180 kosakata, 36 grammatik) dalam 10 bab
+- 324 flashcard (84 kalimat, 180 kosakata, 60 grammatik) dalam 10 bab
+- 24 kartu grammatik terbaru ada latihan gaya Goethe A1: teks pendek + soal 3 pilihan yang langsung dinilai
 - Tombol Dengarkan buat dengar pengucapan tiap kartu
 - Latihan VN: rekam suara sendiri, putar ulang, bandingkan sama contohnya
 - Kuis pilih arti dan mode Tulis buat latihan nulis jawaban
@@ -42,5 +43,5 @@ flashcard-bahasa-jerman/
 │   ├── theme.js
 │   ├── script.js
 │   └── animation.js
-└── assets/audio/   # 328 file MP3 pengucapan
+└── assets/audio/   # 393 file MP3 pengucapan
 ```
