@@ -685,7 +685,7 @@
       if(failed) return;
       failed = true;
       if(playingSrc === src){ playingSrc = null; restoreSpeakBtn(); }
-      showAudioStatus("Audionya gagal dimuat. Cek koneksi internetmu, lalu ketuk Dengarkan sekali lagi ya. Sementara itu panduan \u201cCara baca\u201d di balik kartu tetap bisa dipakai.", "err");
+      showAudioStatus("Audionya gagal dimuat. Cek koneksi internetmu, lalu ketuk Dengar sekali lagi ya. Sementara itu panduan \u201cCara baca\u201d di balik kartu tetap bisa dipakai.", "err");
       if(onFail) onFail();
     }
     voicePlayer.onerror = fail;
@@ -1835,7 +1835,6 @@
     $("deckControls").hidden = !has;
     $("deckEmpty").hidden = has;
     $("dots").hidden = !has;
-    $("btnListen").disabled = !has;
     $("vnBox").hidden = !has;
     if(!has){
       clearDeckRecorder();
@@ -1884,6 +1883,8 @@
     flipped = false;
     cardEl.classList.remove("flipped");
     cardEl.setAttribute("aria-label", "Kartu: " + c.de + ". Ketuk untuk melihat arti dan cara bacanya.");
+    $("btnCardListenFront").setAttribute("aria-label", "Dengar bunyi: " + c.de);
+    $("btnCardListenBack").setAttribute("aria-label", "Dengar bunyi: " + c.de);
     var mark = $("btnMark");
     mark.setAttribute("aria-pressed", isHafal ? "true" : "false");
     mark.textContent = isHafal ? "★ Sudah hafal" : "☆ Tandai hafal";
@@ -1965,9 +1966,17 @@
       pos[mode] = 0; renderDeck();
     });
   });
-  $("btnListen").addEventListener("click", function(){
-    var vis = visibleIndices(); if(!vis.length) return;
-    playVoice(cardAudioSrc(mode, vis[pos[mode]]), this);
+  /* Pil "Dengar" nempel di dalam kartu (muka + balik), kayak pil di
+     kotak abjad — nggak perlu naik ke toolbar lagi buat dengar bunyi.
+     Ketukannya jangan ikut membalik kartu. */
+  ["btnCardListenFront","btnCardListenBack"].forEach(function(id){
+    var b = $(id); if(!b) return;
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      var vis = visibleIndices(); if(!vis.length) return;
+      playVoice(cardAudioSrc(mode, vis[pos[mode]]), this);
+    });
+    b.addEventListener("keydown", function(e){ e.stopPropagation(); });
   });
   function scrollToGuide(id){
     var guide = $(id);
