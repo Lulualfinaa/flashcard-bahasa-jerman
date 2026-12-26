@@ -222,6 +222,9 @@
   .q-text.sans{font-family:"Poppins",sans-serif;font-weight:700;font-size:clamp(21px,5.6vw,29px)}
   .options{display:grid;gap:10px}
   @media (min-width:600px){ .options{grid-template-columns:1fr 1fr} .options.single-col{grid-template-columns:1fr} }
+  /* Dua pilihan pendek (Richtig/Falsch) berdampingan, badge R/F sejajar tengah */
+  .options.two-col{grid-template-columns:1fr 1fr}
+  .options.two-col .option{justify-content:flex-start}
   /* Flex biar badge huruf (A/B/C/D) dan teks pilihannya sejajar tengah
      persis — jangan pakai vertical-align, badge-nya jadi turun dan
      teksnya kelihatan naik kayak atas-bawah */

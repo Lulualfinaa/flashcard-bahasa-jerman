@@ -14,7 +14,7 @@ Bisa dibuka di HP atau laptop, nggak perlu akun. Progres belajar kesimpan di bro
 - Latihan VN: rekam suara sendiri, putar ulang, bandingkan sama contohnya
 - Kuis pilih arti dan mode Tulis buat latihan nulis jawaban
 - Panduan dan kuis artikel der/die/das
-- Simulasi Goethe A1: Hören, Lesen, Schreiben, Sprechen, lengkap sama timer dan penilaian
+- Simulasi Goethe A1 gaya Modellsatz Start Deutsch 1 (soal dibuat sendiri): Hören 6 dialog + 4 pengumuman Richtig/Falsch sekali putar + 5 pesan telepon, Lesen 5+5+5, Schreiben formulir 5 kolom hilang + pesan ±30 kata, Sprechen 2 tema tanya-jawab + permintaan & reaksi, lengkap sama timer dan penilaian
 - Progres tersimpan (tanda sudah hafal, posisi terakhir, skor terbaik)
 - Dark mode navy dan light mode cream, font Poppins
 - Animasi pakai GSAP dan Lenis

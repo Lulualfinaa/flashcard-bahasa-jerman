@@ -495,56 +495,60 @@
   ];
 
   /* ================= SIMULASI: DATA ================= */
+  /* Struktur gaya Modellsatz Start Deutsch 1: Teil 1 = 6 dialog
+     pendek a/b/c (audio 2 kali), Teil 2 = 4 pengumuman
+     Richtig/Falsch (audio cuma 1 kali), Teil 3 = 5 pesan telepon
+     a/b/c (audio 2 kali). Semua soal dibuat sendiri, bukan salinan
+     soal resmi — yang ditiru cuma formatnya. */
   var SIM_HOEREN = [
-    {teil:"Teil 1 · Dialog pendek",audio:"Guten Tag, ich möchte einen Termin beim Arzt. Geht es am Donnerstag um zehn Uhr? Ja, Donnerstag um zehn ist gut. Bringen Sie bitte Ihre Versicherungskarte mit.",q:"Wann ist der Termin beim Arzt?",opts:["Am Mittwoch um zehn Uhr","Am Donnerstag um zehn Uhr","Am Donnerstag um zwölf Uhr"],a:1,ex:"Janji dokternya Kamis jam 10. Jangan lupa bawa kartu asuransi."},
-    {teil:"Teil 1 · Dialog pendek",audio:"Entschuldigung, wie komme ich zum Bahnhof? Gehen Sie geradeaus und dann links. Der Bahnhof ist neben dem Hotel.",q:"Wo ist der Bahnhof?",opts:["Neben dem Hotel","Neben der Schule","Im Hotel"],a:0,ex:"Stasiunnya di samping hotel, jalan lurus lalu belok kiri."},
-    {teil:"Teil 1 · Dialog pendek",audio:"Was möchten Sie trinken? Einen Kaffee mit Milch, bitte. Und ein Wasser. Gern. Möchten Sie auch etwas essen? Nein, danke.",q:"Was möchte die Person trinken?",opts:["Nur einen Kaffee","Einen Tee und ein Wasser","Einen Kaffee mit Milch und ein Wasser"],a:2,ex:"Dia pesan kopi susu dan air putih, tidak makan."},
-    {teil:"Teil 1 · Dialog pendek",audio:"Hallo Anna, hast du am Samstag Zeit? Wir gehen ins Kino. Am Samstag arbeite ich. Aber am Sonntag habe ich frei. Gut, dann gehen wir am Sonntag.",q:"Wann gehen sie ins Kino?",opts:["Am Samstag","Am Sonntag","Am Freitag"],a:1,ex:"Sabtu Anna kerja, jadi bioskopnya Minggu."},
-    {teil:"Teil 1 · Dialog pendek",audio:"Wie viel kostet die Hose? Sie kostet neunundvierzig Euro. Das ist teuer. Haben Sie eine billigere? Ja, diese hier kostet fünfunddreißig Euro.",q:"Wie viel kostet die billigere Hose?",opts:["49 Euro","45 Euro","35 Euro"],a:2,ex:"Celana yang lebih murah 35 euro. Ingat angka dibaca terbalik: fünfunddreißig."},
-    {teil:"Teil 2 · Pengumuman",audio:"Achtung, eine Durchsage. Der Zug nach München fährt heute nicht um acht Uhr, sondern um acht Uhr zwanzig von Gleis fünf ab.",q:"Wann fährt der Zug nach München ab?",opts:["Um 8.00 Uhr","Um 8.20 Uhr","Um 5.00 Uhr"],a:1,ex:"Kereta ke München berangkat 08.20 dari peron 5."},
-    {teil:"Teil 2 · Pengumuman",audio:"Liebe Kunden, unser Supermarkt ist heute bis zweiundzwanzig Uhr geöffnet. Morgen, am Sonntag, ist der Supermarkt geschlossen.",q:"Wann ist der Supermarkt geschlossen?",opts:["Heute Abend","Am Sonntag","Um 22 Uhr"],a:1,ex:"Hari ini buka sampai 22.00, Minggu tutup."},
-    {teil:"Teil 2 · Pengumuman",audio:"Das Wetter morgen: Am Vormittag ist es sonnig und warm, zwanzig Grad. Am Nachmittag regnet es.",q:"Wie ist das Wetter am Nachmittag?",opts:["Sonnig und warm","Es regnet","Es schneit"],a:1,ex:"Pagi cerah 20 derajat, sore hujan."},
-    {teil:"Teil 2 · Pengumuman",audio:"Der Deutschkurs beginnt am Montag um neun Uhr in Raum zwölf. Bitte bringen Sie ein Buch und einen Stift mit.",q:"Was müssen die Schüler mitbringen?",opts:["Ein Buch und einen Stift","Einen Kaffee","Eine Fahrkarte"],a:0,ex:"Bawa buku dan pulpen. Kursus Senin jam 9 ruang 12."},
-    {teil:"Teil 2 · Pengumuman",audio:"Achtung im Kaufhaus: Die Kinderkleidung finden Sie im zweiten Stock. Die Schuhe sind im ersten Stock.",q:"Wo ist die Kinderkleidung?",opts:["Im ersten Stock","Im zweiten Stock","Im Erdgeschoss"],a:1,ex:"Pakaian anak di zweiten Stock (setara lantai 3 di Indonesia, karena lantai dasar mereka Erdgeschoss), sepatu di ersten Stock (lantai 2)."},
-    {teil:"Teil 3 · Pesan telepon",audio:"Hallo, hier ist Frau Weber von der Sprachschule. Ihr Kurs am Dienstag fällt aus. Der nächste Kurs ist am Donnerstag um achtzehn Uhr. Auf Wiederhören.",q:"Wann ist der nächste Kurs?",opts:["Am Dienstag","Am Donnerstag um 18 Uhr","Am Donnerstag um 8 Uhr"],a:1,ex:"Kursus Selasa batal, berikutnya Kamis jam 18.00."},
-    {teil:"Teil 3 · Pesan telepon",audio:"Guten Tag, hier ist die Praxis Doktor Klein. Ihr Termin am Freitag ist leider nicht möglich. Bitte rufen Sie uns an. Unsere Nummer ist null drei null, vier fünf sechs sieben acht.",q:"Was soll der Patient machen?",opts:["Am Freitag kommen","Die Praxis anrufen","Eine E-Mail schreiben"],a:1,ex:"Janji Jumat tidak bisa, pasien diminta menelepon."},
-    {teil:"Teil 3 · Pesan telepon",audio:"Hi Sari, hier ist Sarah. Ich bin krank und kann heute nicht zur Arbeit kommen. Kannst du bitte meinen Termin um elf Uhr übernehmen? Danke dir!",q:"Warum ruft Sarah an?",opts:["Sie ist krank","Sie hat Urlaub","Sie ist im Kino"],a:0,ex:"Sarah sakit, minta Sari menggantikan janji jam 11."},
-    {teil:"Teil 3 · Pesan telepon",audio:"Hallo Mama, hier ist Tom. Der Zug hat Verspätung. Ich komme erst um neunzehn Uhr an, nicht um achtzehn Uhr. Bis später!",q:"Wann kommt Tom an?",opts:["Um 18 Uhr","Um 19 Uhr","Um 9 Uhr"],a:1,ex:"Kereta terlambat, Tom tiba jam 19.00."},
-    {teil:"Teil 3 · Pesan telepon",audio:"Guten Tag, hier ist das Hotel Sonne. Ihr Zimmer ist ab vierzehn Uhr frei. Das Frühstück gibt es von sieben bis zehn Uhr. Wir freuen uns auf Sie.",q:"Ab wann ist das Zimmer frei?",opts:["Ab 7 Uhr","Ab 10 Uhr","Ab 14 Uhr"],a:2,ex:"Kamar siap mulai jam 14.00, sarapan 07.00–10.00."}
+    {teil:"Teil 1 · Dialog pendek",plays:2,audio:"Guten Tag, ich möchte einen Termin beim Arzt. Geht es am Donnerstag um zehn Uhr? Ja, Donnerstag um zehn ist gut. Bringen Sie bitte Ihre Versicherungskarte mit.",q:"Wann ist der Termin beim Arzt?",opts:["Am Mittwoch um zehn Uhr","Am Donnerstag um zehn Uhr","Am Donnerstag um zwölf Uhr"],a:1,ex:"Janji dokternya Kamis jam 10, Schatz. Jangan lupa bawa kartu asuransi."},
+    {teil:"Teil 1 · Dialog pendek",plays:2,audio:"Entschuldigung, wie komme ich zum Bahnhof? Gehen Sie geradeaus und dann links. Der Bahnhof ist neben dem Hotel.",q:"Wo ist der Bahnhof?",opts:["Neben dem Hotel","Neben der Schule","Im Hotel"],a:0,ex:"Stasiunnya di samping hotel, jalan lurus lalu belok kiri."},
+    {teil:"Teil 1 · Dialog pendek",plays:2,audio:"Was möchten Sie trinken? Einen Kaffee mit Milch, bitte. Und ein Wasser. Gern. Möchten Sie auch etwas essen? Nein, danke.",q:"Was möchte die Person trinken?",opts:["Nur einen Kaffee","Einen Tee und ein Wasser","Einen Kaffee mit Milch und ein Wasser"],a:2,ex:"Dia pesan kopi susu dan air putih, tidak makan."},
+    {teil:"Teil 1 · Dialog pendek",plays:2,audio:"Hallo Anna, hast du am Samstag Zeit? Wir gehen ins Kino. Am Samstag arbeite ich. Aber am Sonntag habe ich frei. Gut, dann gehen wir am Sonntag.",q:"Wann gehen sie ins Kino?",opts:["Am Samstag","Am Sonntag","Am Freitag"],a:1,ex:"Sabtu Anna kerja, jadi bioskopnya Minggu."},
+    {teil:"Teil 1 · Dialog pendek",plays:2,audio:"Wie viel kostet die Hose? Sie kostet neunundvierzig Euro. Das ist teuer. Haben Sie eine billigere? Ja, diese hier kostet fünfunddreißig Euro.",q:"Wie viel kostet die billigere Hose?",opts:["49 Euro","45 Euro","35 Euro"],a:2,ex:"Celana yang lebih murah 35 euro. Ingat angka dibaca terbalik: fünfunddreißig."},
+    {teil:"Teil 1 · Dialog pendek",plays:2,audio:"Entschuldigung, fährt der Bus zum Flughafen hier ab? Nein, der Bus fährt am Hauptbahnhof ab. Hier hält nur die Straßenbahn. Vielen Dank!",q:"Wo fährt der Bus zum Flughafen ab?",opts:["Hier","Am Hauptbahnhof","Am Flughafen"],a:1,ex:"Bus ke bandara berangkat dari Hauptbahnhof (stasiun utama). Di sini cuma trem yang berhenti, Schatz."},
+    {teil:"Teil 2 · Pengumuman",plays:1,audio:"Achtung, eine Durchsage. Der Zug nach München fährt heute nicht um acht Uhr, sondern um acht Uhr zwanzig von Gleis fünf ab.",q:"Der Zug nach München fährt um 8.20 Uhr ab.",opts:["Richtig","Falsch"],a:0,ex:"Betul, keretanya mundur ke 08.20 dari peron 5, bukan jam 8."},
+    {teil:"Teil 2 · Pengumuman",plays:1,audio:"Liebe Kunden, unser Supermarkt ist heute bis zweiundzwanzig Uhr geöffnet. Morgen, am Sonntag, ist der Supermarkt geschlossen.",q:"Der Supermarkt ist am Sonntag geöffnet.",opts:["Richtig","Falsch"],a:1,ex:"Salah, Schatz: hari ini buka sampai 22.00, tapi Minggu tutup."},
+    {teil:"Teil 2 · Pengumuman",plays:1,audio:"Der Deutschkurs beginnt am Montag um neun Uhr in Raum zwölf. Bitte bringen Sie ein Buch und einen Stift mit.",q:"Die Schüler müssen ein Buch und einen Stift mitbringen.",opts:["Richtig","Falsch"],a:0,ex:"Betul. Kursus Senin jam 9 di ruang 12, bawa buku dan pulpen ya."},
+    {teil:"Teil 2 · Pengumuman",plays:1,audio:"Achtung im Kaufhaus: Die Kinderkleidung finden Sie im zweiten Stock. Die Schuhe sind im ersten Stock.",q:"Die Schuhe sind im zweiten Stock.",opts:["Richtig","Falsch"],a:1,ex:"Salah: sepatu di ersten Stock (lantai 2), pakaian anak yang di zweiten Stock (lantai 3)."},
+    {teil:"Teil 3 · Pesan telepon",plays:2,audio:"Hallo, hier ist Frau Weber von der Sprachschule. Ihr Kurs am Dienstag fällt aus. Der nächste Kurs ist am Donnerstag um achtzehn Uhr. Auf Wiederhören.",q:"Wann ist der nächste Kurs?",opts:["Am Dienstag","Am Donnerstag um 18 Uhr","Am Donnerstag um 8 Uhr"],a:1,ex:"Kursus Selasa batal, berikutnya Kamis jam 18.00."},
+    {teil:"Teil 3 · Pesan telepon",plays:2,audio:"Guten Tag, hier ist die Praxis Doktor Klein. Ihr Termin am Freitag ist leider nicht möglich. Bitte rufen Sie uns an. Unsere Nummer ist null drei null, vier fünf sechs sieben acht.",q:"Was soll der Patient machen?",opts:["Am Freitag kommen","Die Praxis anrufen","Eine E-Mail schreiben"],a:1,ex:"Janji Jumat tidak bisa, pasien diminta menelepon."},
+    {teil:"Teil 3 · Pesan telepon",plays:2,audio:"Hi Sari, hier ist Sarah. Ich bin krank und kann heute nicht zur Arbeit kommen. Kannst du bitte meinen Termin um elf Uhr übernehmen? Danke dir!",q:"Warum ruft Sarah an?",opts:["Sie ist krank","Sie hat Urlaub","Sie ist im Kino"],a:0,ex:"Sarah sakit, minta Sari menggantikan janji jam 11."},
+    {teil:"Teil 3 · Pesan telepon",plays:2,audio:"Hallo Mama, hier ist Tom. Der Zug hat Verspätung. Ich komme erst um neunzehn Uhr an, nicht um achtzehn Uhr. Bis später!",q:"Wann kommt Tom an?",opts:["Um 18 Uhr","Um 19 Uhr","Um 9 Uhr"],a:1,ex:"Kereta terlambat, Tom tiba jam 19.00."},
+    {teil:"Teil 3 · Pesan telepon",plays:2,audio:"Guten Tag, hier ist das Hotel Sonne. Ihr Zimmer ist ab vierzehn Uhr frei. Das Frühstück gibt es von sieben bis zehn Uhr. Wir freuen uns auf Sie.",q:"Ab wann ist das Zimmer frei?",opts:["Ab 7 Uhr","Ab 10 Uhr","Ab 14 Uhr"],a:2,ex:"Kamar siap mulai jam 14.00, sarapan 07.00–10.00."}
   ];
 
+  /* Struktur gaya Modellsatz Start Deutsch 1: Teil 1 = 5
+     Richtig/Falsch dari 2 teks pendek, Teil 2 = 5 soal a/b
+     mencari informasi di dua situs/iklan, Teil 3 = 5
+     Richtig/Falsch dari papan tanda, pengumuman, dan jam buka. */
   var SIM_LESEN = [
-    {teil:"Teil 1 · Pesan singkat",text:"Liebe Sari,\nich bin heute krank und bleibe zu Hause. Kannst du mir bitte die Hausaufgaben schicken?\nViele Grüße\nSarah",q:"Warum schreibt Sarah?",opts:["Sie ist krank","Sie macht Urlaub","Sie hat eine Frage zum Kurs"],a:0,ex:"Sarah sakit di rumah, minta dikirimi PR."},
-    {teil:"Teil 1 · Pesan singkat",text:"Hallo Herr Müller,\nder Termin morgen um 10 Uhr ist leider nicht möglich. Geht es auch um 12 Uhr?\nMit freundlichen Grüßen\nAnna Schmidt",q:"Was möchte Anna Schmidt?",opts:["Den Termin absagen","Den Termin um 12 Uhr machen","Einen neuen Job"],a:1,ex:"Dia minta janji digeser ke jam 12."},
-    {teil:"Teil 1 · Pesan singkat",text:"Liebe Freunde,\nam Samstag feiere ich meinen Geburtstag bei mir zu Hause. Die Party beginnt um 19 Uhr. Ihr seid herzlich eingeladen!\nEure Mia",q:"Wann beginnt die Party?",opts:["Am Samstag um 19 Uhr","Am Sonntag um 19 Uhr","Am Samstag um 9 Uhr"],a:0,ex:"Pesta ulang tahun Sabtu jam 19.00 di rumah Mia."},
-    {teil:"Teil 1 · Pesan singkat",text:"Sehr geehrte Frau Wulandari,\nIhr Deutschkurs beginnt am 5. Januar um 9 Uhr in Raum 12.\nMit freundlichen Grüßen\nIhre Sprachschule",q:"Wo beginnt der Kurs?",opts:["In Raum 5","In Raum 12","Am 5. Januar zu Hause"],a:1,ex:"Kursus mulai 5 Januari jam 9 di ruang 12."},
-    {teil:"Teil 1 · Pesan singkat",text:"Hi Ben,\nich habe heute keine Zeit. Wir treffen uns morgen um 16 Uhr vor dem Kino, okay?\nBis morgen!\nJonas",q:"Wo treffen sich Ben und Jonas?",opts:["Im Kino","Vor dem Kino","Bei Jonas zu Hause"],a:1,ex:"Ketemu besok jam 16.00 di depan bioskop."},
-    {teil:"Teil 2 · Iklan",text:"Wohnung zu vermieten\n2 Zimmer, Küche und Bad, 55 m²\nruhig, in der Nähe vom Bahnhof\n450 Euro im Monat\nTel. 030 / 123456",q:"Wie viele Zimmer hat die Wohnung?",opts:["2 Zimmer","5 Zimmer","55 Zimmer"],a:0,ex:"Apartemen 2 kamar, 55 m², 450 euro/bulan, dekat stasiun."},
-    {teil:"Teil 2 · Iklan",text:"Fahrrad zu verkaufen\nfast neu, Farbe: blau\nnur 80 Euro\nBitte anrufen: 0171 / 998877",q:"Wie viel kostet das Fahrrad?",opts:["18 Euro","80 Euro","88 Euro"],a:1,ex:"Sepeda hampir baru warna biru, 80 euro."},
-    {teil:"Teil 2 · Iklan",text:"Deutsch lernen leicht gemacht!\nKurse für Anfänger (A1) am Abend\nMontag und Mittwoch, 18–20 Uhr\nErste Stunde kostenlos!",q:"Wann sind die Kurse?",opts:["Am Vormittag","Montag und Mittwoch am Abend","Am Wochenende"],a:1,ex:"Kursus A1 Senin & Rabu malam 18.00–20.00, jam pertama gratis."},
-    {teil:"Teil 2 · Iklan",text:"Restaurant Sonne\nHeute: Fisch mit Reis nur 9,50 Euro\nGeöffnet von 11 bis 22 Uhr\nSonntag geschlossen",q:"Wann ist das Restaurant geschlossen?",opts:["Um 22 Uhr","Am Sonntag","Um 11 Uhr"],a:1,ex:"Buka 11.00–22.00, Minggu tutup."},
-    {teil:"Teil 2 · Iklan",text:"Verkäuferin gesucht!\nFür unser Geschäft in der Stadtmitte\nArbeitszeit: Montag bis Freitag\nBitte E-Mail an: job@geschaeft.de",q:"Was sucht das Geschäft?",opts:["Eine Verkäuferin","Einen Koch","Eine Lehrerin"],a:0,ex:"Dicari pramuniaga perempuan, kerja Senin–Jumat."},
-    {teil:"Teil 3 · Papan tanda",text:"RAUCHEN VERBOTEN",q:"Was bedeutet das Schild?",opts:["Hier darf man rauchen","Hier darf man nicht rauchen","Hier kann man Zigaretten kaufen"],a:1,ex:"Rauchen verboten = dilarang merokok."},
-    {teil:"Teil 3 · Papan tanda",text:"AUSGANG →\nBitte hier hinausgehen",q:"Was zeigt das Schild?",opts:["Den Eingang","Den Ausgang","Die Toilette"],a:1,ex:"Ausgang = pintu keluar."},
-    {teil:"Teil 3 · Papan tanda",text:"ARZTPRAXIS\nSprechzeiten:\nMo–Fr 8–12 Uhr und 15–18 Uhr",q:"Wann kann man zum Arzt gehen?",opts:["Am Sonntag","Montag bis Freitag am Vormittag und Nachmittag","Nur um 12 Uhr"],a:1,ex:"Praktik dokter Senin–Jumat 08.00–12.00 dan 15.00–18.00."},
-    {teil:"Teil 3 · Papan tanda",text:"PARKEN NUR FÜR KUNDEN",q:"Wer darf hier parken?",opts:["Alle Leute","Nur Kunden","Niemand"],a:1,ex:"Parkir hanya untuk pelanggan."},
-    {teil:"Teil 3 · Papan tanda",text:"BIBLIOTHEK\nBitte leise sein!\nHandys ausschalten",q:"Was muss man in der Bibliothek machen?",opts:["Laut sprechen","Leise sein und das Handy ausschalten","Musik hören"],a:1,ex:"Di perpustakaan harus tenang, HP dimatikan."}
+    {teil:"Teil 1 · Teks 1 dari 2",text:"Liebe Sari,\nam Freitag habe ich Geburtstag. Ich mache eine kleine Party bei mir zu Hause. Die Party beginnt um 18 Uhr. Kannst du einen Salat mitbringen? Getränke habe ich schon.\nViele Grüße\nLena",q:"Lena feiert ihren Geburtstag am Samstag.",opts:["Richtig","Falsch"],a:1,ex:"Salah, Schatz: ulang tahun Lena hari Jumat (am Freitag), bukan Sabtu."},
+    {teil:"Teil 1 · Teks 1 dari 2",text:"Liebe Sari,\nam Freitag habe ich Geburtstag. Ich mache eine kleine Party bei mir zu Hause. Die Party beginnt um 18 Uhr. Kannst du einen Salat mitbringen? Getränke habe ich schon.\nViele Grüße\nLena",q:"Die Party beginnt um 18 Uhr.",opts:["Richtig","Falsch"],a:0,ex:"Betul, pestanya mulai jam 18.00 di rumah Lena."},
+    {teil:"Teil 1 · Teks 1 dari 2",text:"Liebe Sari,\nam Freitag habe ich Geburtstag. Ich mache eine kleine Party bei mir zu Hause. Die Party beginnt um 18 Uhr. Kannst du einen Salat mitbringen? Getränke habe ich schon.\nViele Grüße\nLena",q:"Sari soll Getränke mitbringen.",opts:["Richtig","Falsch"],a:1,ex:"Salah: Sari diminta bawa salad. Minumannya Lena sudah punya."},
+    {teil:"Teil 1 · Teks 2 dari 2",text:"Hallo Herr Braun,\nich kann morgen leider nicht zum Deutschkurs kommen. Ich bin krank. Die Hausaufgaben schicke ich Ihnen per E-Mail.\nMit freundlichen Grüßen\nSari Wulandari",q:"Sari kommt morgen zum Deutschkurs.",opts:["Richtig","Falsch"],a:1,ex:"Salah, Sari sakit jadi besok tidak bisa datang ke kursus."},
+    {teil:"Teil 1 · Teks 2 dari 2",text:"Hallo Herr Braun,\nich kann morgen leider nicht zum Deutschkurs kommen. Ich bin krank. Die Hausaufgaben schicke ich Ihnen per E-Mail.\nMit freundlichen Grüßen\nSari Wulandari",q:"Sari schickt die Hausaufgaben per E-Mail.",opts:["Richtig","Falsch"],a:0,ex:"Betul, PR-nya tetap dikirim lewat email. Rajin ya, Schatz."},
+    {teil:"Teil 2 · Cari informasi a/b",text:"a) Sprachschule Sonne\nDeutsch A1 am Abend\nMontag und Mittwoch, 18–20 Uhr\n\nb) Sprachschule Mond\nDeutsch A1 am Vormittag\nDienstag und Donnerstag, 9–11 Uhr",q:"Du suchst einen Deutschkurs am Abend. Wo ist der Kurs am Abend?",opts:["Sprachschule Sonne","Sprachschule Mond"],a:0,ex:"Yang malam Sprachschule Sonne, Senin & Rabu 18.00–20.00. Mond itu pagi."},
+    {teil:"Teil 2 · Cari informasi a/b",text:"a) Wohnung in der Parkstraße\n2 Zimmer, Küche und Bad\n480 Euro im Monat\n\nb) Wohnung am See\n3 Zimmer, Küche, Bad und Balkon\n620 Euro im Monat",q:"Du suchst eine Wohnung mit Balkon. Welche Wohnung hat einen Balkon?",opts:["Wohnung in der Parkstraße","Wohnung am See"],a:1,ex:"Yang ada balkonnya Wohnung am See, 620 euro. Yang di Parkstraße tidak disebut balkon."},
+    {teil:"Teil 2 · Cari informasi a/b",text:"a) Bäckerei Klein\nMontag bis Samstag 7–18 Uhr\nSonntag geschlossen\n\nb) Markt am Bahnhof\njeden Tag 6–22 Uhr\nauch am Sonntag geöffnet",q:"Du möchtest am Sonntag Brot kaufen. Welches Geschäft ist am Sonntag geöffnet?",opts:["Bäckerei Klein","Markt am Bahnhof"],a:1,ex:"Hari Minggu cuma Markt am Bahnhof yang buka, sampai 22.00."},
+    {teil:"Teil 2 · Cari informasi a/b",text:"a) Café Blume sucht Hilfe\nfür Samstag und Sonntag\nBitte im Café fragen\n\nb) Büro Schmidt sucht eine Sekretärin\nMontag bis Freitag\nE-Mail an: buero@schmidt.de",q:"Du suchst eine Arbeit am Wochenende. Wo kannst du am Wochenende arbeiten?",opts:["Café Blume","Büro Schmidt"],a:0,ex:"Café Blume cari bantuan Sabtu-Minggu. Büro Schmidt Senin-Jumat, Schatz."},
+    {teil:"Teil 2 · Cari informasi a/b",text:"a) Sportstudio Fit\nYoga am Dienstag um 19 Uhr\n\nb) Yogahaus Luna\nYoga am Montag und Freitag um 8 Uhr",q:"Du möchtest Yoga am Morgen machen. Wo ist Yoga am Morgen?",opts:["Sportstudio Fit","Yogahaus Luna"],a:1,ex:"Yoga pagi di Yogahaus Luna jam 8. Di Sportstudio Fit malam jam 19.00."},
+    {teil:"Teil 3 · Papan tanda & jam buka",text:"BIBLIOTHEK\nÖffnungszeiten:\nMontag bis Freitag 9–18 Uhr\nSamstag 10–14 Uhr",q:"Die Bibliothek ist am Samstag geöffnet.",opts:["Richtig","Falsch"],a:0,ex:"Betul, Sabtu buka 10.00–14.00. Minggu yang tidak disebut."},
+    {teil:"Teil 3 · Papan tanda & jam buka",text:"RAUCHEN VERBOTEN\nBitte vor dem Haus rauchen",q:"Man darf im Haus rauchen.",opts:["Richtig","Falsch"],a:1,ex:"Salah: rauchen verboten = dilarang merokok di dalam, silakan di depan rumah."},
+    {teil:"Teil 3 · Papan tanda & jam buka",text:"ARZTPRAXIS DR. SOMMER\nSprechzeiten: Mo, Di, Do 8–12 Uhr\nMittwoch und Freitag geschlossen",q:"Am Mittwoch kann man zu Dr. Sommer gehen.",opts:["Richtig","Falsch"],a:1,ex:"Salah, Schatz: Rabu dan Jumat praktiknya tutup. Datang Senin, Selasa, atau Kamis pagi."},
+    {teil:"Teil 3 · Papan tanda & jam buka",text:"PARKEN NUR FÜR KUNDEN\nMaximal 2 Stunden",q:"Kunden dürfen hier zwei Stunden parken.",opts:["Richtig","Falsch"],a:0,ex:"Betul, pelanggan boleh parkir maksimal 2 jam."},
+    {teil:"Teil 3 · Papan tanda & jam buka",text:"AUSGANG →\nBitte die Tür schließen",q:"Hier kommt man herein.",opts:["Richtig","Falsch"],a:1,ex:"Salah: Ausgang itu pintu keluar, bukan masuk. Jangan lupa tutup pintunya ya."}
   ];
 
   var SIM_SCHREIBEN = {
-    formTitle:"Teil 1 · Formulir pendaftaran kursus bahasa",
-    formIntro:"Di ujian asli, data yang harus disalin diberikan di soal. Salin data soal ini persis ke formulir pendaftaran Sprachschule Berlin: nama Sari Wulandari, lahir 18 Juni 2000 di Bandung, tinggal di Jalan Kenanga 5, 10115 Berlin, telepon 0172 3456789, email sari.wulandari@beispiel.de, profesi: Angestellte (karyawan), bahasa ibu Indonesisch.",
+    formTitle:"Teil 1 · Formulir: 5 informasi yang hilang",
+    formIntro:"Skenarionya begini, Schatz: Sari mau mendaftar kartu perpustakaan. Nama lengkapnya Sari Wulandari — Sari itu nama depannya. Dia berulang tahun ke-26 pada 18 Juni 2026, dan dia lahir di Bandung. Sejak 2024 dia tinggal di ibu kota Jerman. Emailnya memakai nama sari.wulandari di domain beispiel.de. Dari cerita itu, isi 5 kolom yang hilang di formulir ini ya.",
     fields:[
       {label:"Familienname",hint:"nama keluarga",answer:"Wulandari",exact:["wulandari"]},
-      {label:"Vorname",hint:"nama depan",answer:"Sari",exact:["sari"]},
-      {label:"Geburtsdatum",hint:"tanggal lahir",answer:"18. Juni 2000 (18.06.2000)",stripDots:true,exact:["18juni2000","18062000","1862000","20000618","2000618"]},
+      {label:"Geburtsdatum",hint:"tanggal lahir",answer:"18. Juni 2000 (18.06.2000) — ulang tahun ke-26 di 2026, jadi lahir 2026 − 26 = 2000",stripDots:true,exact:["18juni2000","18062000","1862000","20000618","2000618"]},
       {label:"Geburtsort",hint:"tempat lahir",answer:"Bandung",exact:["bandung"]},
-      {label:"Straße und Hausnummer",hint:"jalan & nomor rumah",answer:"Jalan Kenanga 5",expect:[["kenanga","5"]]},
-      {label:"Postleitzahl und Stadt",hint:"kode pos & kota",answer:"10115 Berlin",expect:[["10115","berlin"]]},
-      {label:"Telefon",hint:"nomor telepon",answer:"0172 3456789",expect:[["01723456789"]]},
-      {label:"E-Mail",hint:"email",answer:"sari.wulandari@beispiel.de",exact:["sari.wulandari@beispiel.de"]},
-      {label:"Beruf",hint:"profesi",answer:"Angestellte",exact:["angestellte","angestelltekaryawan"]},
-      {label:"Muttersprache",hint:"bahasa ibu",answer:"Indonesisch",expect:[["indonesisch"]]}
+      {label:"Wohnort",hint:"kota tempat tinggal sekarang",answer:"Berlin — ibu kota Jerman",exact:["berlin"]},
+      {label:"E-Mail",hint:"email",answer:"sari.wulandari@beispiel.de",exact:["sari.wulandari@beispiel.de"]}
     ],
     msgTitle:"Teil 2 · Tulis pesan singkat (±30 kata)",
     msgIntro:"Temanmu, Sarah, mengundangmu makan malam Sabtu ini. Tulis pesan untuk Sarah. Isi wajibnya tiga poin ini:",
@@ -565,26 +569,32 @@
       {prompt:"Buchstabieren Sie Ihren Familiennamen.",id:"Eja nama keluargamu huruf per huruf.",model:"W-U-L-A-N-D-A-R-I. (nama hurufnya dibaca: ve-u-el-a-en-de-a-er-i)"},
       {prompt:"Sagen Sie Ihre Telefonnummer.",id:"Sebutkan nomor teleponmu angka per angka.",model:"Null eins sieben zwei, drei vier fünf sechs sieben acht neun. (0172 3456789 — pakai nomor contoh ini, atau nomor aslimu sendiri)"}
     ],
+    /* Desain baru Teil 2: tepat 2 tema per run, tiap tema kamu
+       bertanya lalu menjawab. Temanya diambil acak dari kartu
+       variasi ini (Essen und Trinken, Einkaufen, Wohnen,
+       Familie, Ferien) biar nggak bosan. */
     teil2:[
       {thema:"Essen und Trinken",word:"Frühstück",wordId:"sarapan",ask:"Was frühstücken Sie gern?",answer:"Ich frühstücke gern Brot mit Käse und trinke Kaffee mit Milch.",id:"Tanya soal sarapan, lalu jawab pertanyaan contohnya."},
-      {thema:"Wohnen",word:"Wohnung",wordId:"apartemen / tempat tinggal",ask:"Wo wohnen Sie? Wie ist Ihre Wohnung?",answer:"Ich wohne in Bandung. Meine Wohnung ist klein, aber gemütlich.",id:"Tanya soal tempat tinggal, lalu jawab."},
-      {thema:"Freizeit",word:"Wochenende",wordId:"akhir pekan",ask:"Was machen Sie am Wochenende?",answer:"Am Wochenende schlafe ich lange und treffe meine Freunde.",id:"Tanya kegiatan akhir pekan, lalu jawab."},
-      {thema:"Arbeit",word:"Beruf",wordId:"profesi",ask:"Was sind Sie von Beruf?",answer:"Ich habe Wirtschaft studiert und suche eine Arbeit im Büro.",id:"Tanya profesi, lalu jawab."},
-      {thema:"Reisen",word:"Urlaub",wordId:"liburan",ask:"Wohin fahren Sie im Urlaub?",answer:"Im Urlaub fahre ich gern ans Meer, zum Beispiel nach Bali.",id:"Tanya tujuan liburan, lalu jawab."},
-      {thema:"Wetter",word:"Winter",wordId:"musim dingin",ask:"Wie ist das Wetter im Winter?",answer:"Im Winter ist es kalt und es schneit oft.",id:"Tanya cuaca musim dingin, lalu jawab."}
+      {thema:"Einkaufen",word:"Supermarkt",wordId:"supermarket",ask:"Was kaufen Sie im Supermarkt?",answer:"Ich kaufe im Supermarkt Brot, Milch und Obst. Am Samstag gehe ich auf den Markt.",id:"Tanya belanjaan di supermarket, lalu jawab."},
+      {thema:"Wohnen",word:"Wohnung",wordId:"apartemen / tempat tinggal",ask:"Wo wohnen Sie? Wie ist Ihre Wohnung?",answer:"Ich wohne in Berlin. Meine Wohnung ist klein, aber gemütlich. Sie hat ein Zimmer, eine Küche und ein Bad.",id:"Tanya soal tempat tinggal, lalu jawab."},
+      {thema:"Familie",word:"Geschwister",wordId:"saudara kandung",ask:"Haben Sie Geschwister?",answer:"Nein, ich habe keine Geschwister. Ich bin ein Einzelkind. Meine Eltern wohnen in Bandung.",id:"Tanya soal saudara kandung, lalu jawab."},
+      {thema:"Ferien",word:"Meer",wordId:"laut",ask:"Was machen Sie in den Ferien?",answer:"In den Ferien fahre ich ans Meer und besuche meine Freunde. Ich schwimme gern.",id:"Tanya kegiatan liburan, lalu jawab."}
     ],
+    /* Teil 3 desain baru: merumuskan permintaan lalu bereaksi.
+       Tanda ! = buat permintaan/perintah sopan, ? = buat
+       pertanyaan — pasanganmu yang bereaksi/menjawab. */
     teil3:[
-      {situation:"Kamu di kelas, tidak bawa pulpen. Minta tolong ke temanmu.",model:"Entschuldigung, hast du einen Stift für mich? Ich habe meinen Stift vergessen.",react:"Ja, gern. Hier, bitte. — Vielen Dank!"},
-      {situation:"Kamu di restoran, mau minta bon ke pelayan.",model:"Entschuldigung, die Rechnung, bitte. Wir möchten zahlen.",react:"Zusammen oder getrennt? — Zusammen, bitte."},
-      {situation:"Kamu tidak paham kata guru. Minta diulang pelan-pelan.",model:"Entschuldigung, ich verstehe das nicht. Können Sie das bitte langsam wiederholen?",react:"Natürlich, gern. — Vielen Dank!"},
-      {situation:"Kamu mau pinjam buku temanmu untuk akhir pekan.",model:"Kannst du mir bitte dein Buch leihen? Ich brauche es am Wochenende.",react:"Ja, klar. Hier ist es. — Danke schön!"},
-      {situation:"Kamu di stasiun, tanya jam berangkat kereta ke Berlin.",model:"Entschuldigung, wann fährt der Zug nach Berlin ab?",react:"Um acht Uhr zwanzig, Gleis fünf. — Vielen Dank!"},
-      {situation:"Jendelanya terbuka dan kamu kedinginan. Minta tolong ditutup.",model:"Mir ist kalt. Kannst du bitte das Fenster schließen?",react:"Ja, natürlich. — Danke dir!"}
+      {mark:"!",situation:"Kamu di kelas, tidak bawa pulpen. Minta tolong ke temanmu.",model:"Entschuldigung, hast du einen Stift für mich? Ich habe meinen Stift vergessen.",react:"Ja, gern. Hier, bitte. — Vielen Dank!"},
+      {mark:"!",situation:"Kamu di restoran, mau minta bon ke pelayan.",model:"Entschuldigung, die Rechnung, bitte. Wir möchten zahlen.",react:"Zusammen oder getrennt? — Zusammen, bitte."},
+      {mark:"!",situation:"Kamu tidak paham kata guru. Minta diulang pelan-pelan.",model:"Entschuldigung, ich verstehe das nicht. Können Sie das bitte langsam wiederholen?",react:"Natürlich, gern. — Vielen Dank!"},
+      {mark:"!",situation:"Kamu mau pinjam buku temanmu untuk akhir pekan.",model:"Kannst du mir bitte dein Buch leihen? Ich brauche es am Wochenende.",react:"Ja, klar. Hier ist es. — Danke schön!"},
+      {mark:"?",situation:"Kamu di stasiun, tanya jam berangkat kereta ke Berlin.",model:"Entschuldigung, wann fährt der Zug nach Berlin ab?",react:"Um acht Uhr zwanzig, Gleis fünf. — Vielen Dank!"},
+      {mark:"!",situation:"Jendelanya terbuka dan kamu kedinginan. Minta tolong ditutup.",model:"Mir ist kalt. Kannst du bitte das Fenster schließen?",react:"Ja, natürlich. — Danke dir!"}
     ],
     checks:[
       "Teil 1: perkenalan, ejaan nama, dan nomor telepon tertangkap dari transkrip VN",
-      "Teil 2: ada kata tanya dan jawaban yang nyambung dengan kartu kata",
-      "Teil 3: permintaan sopan (bitte/Entschuldigung) dan kata kuncinya tertangkap",
+      "Teil 2: dua tema, masing-masing ada pertanyaan dan jawaban yang nyambung dengan kartu kata",
+      "Teil 3: permintaan/pertanyaan sopan (bitte/Entschuldigung) dan kata kuncinya tertangkap, lalu ada reaksi",
       "Semua dinilai otomatis dari transkrip VN yang dibuat di HP kamu"
     ]
   };
@@ -2805,10 +2815,10 @@
 
   /* ================= SIMULASI: LOGIKA ================= */
   var MODULES = [
-    {key:"hoeren",name:"Hören",idName:"Mendengar",mins:20,desc:"15 soal, 3 bagian: dialog pendek, pengumuman, pesan telepon. Tiap audio boleh diputar 2 kali, seperti ujian asli."},
-    {key:"lesen",name:"Lesen",idName:"Membaca",mins:25,desc:"15 soal, 3 bagian: pesan singkat, iklan, papan tanda. Baca pelan-pelan, cari kata kuncinya."},
-    {key:"schreiben",name:"Schreiben",idName:"Menulis",mins:20,desc:"2 bagian: isi formulir pendaftaran + tulis pesan singkat sekitar 30 kata."},
-    {key:"sprechen",name:"Sprechen",idName:"Berbicara",mins:15,desc:"3 bagian: perkenalan diri, tanya-jawab dari kartu kata, dan meminta tolong dengan sopan. Ucapkan keras-keras ya."}
+    {key:"hoeren",name:"Hören",idName:"Mendengar",mins:20,desc:"15 soal gaya Modellsatz: 6 dialog pendek a/b/c (audio 2 kali), 4 pengumuman Richtig/Falsch (audio cuma 1 kali), 5 pesan telepon a/b/c (2 kali)."},
+    {key:"lesen",name:"Lesen",idName:"Membaca",mins:25,desc:"15 soal gaya Modellsatz: 5 Richtig/Falsch dari 2 teks pendek, 5 soal a/b cari informasi di dua situs/iklan, 5 Richtig/Falsch papan tanda & jam buka."},
+    {key:"schreiben",name:"Schreiben",idName:"Menulis",mins:20,desc:"Gaya Modellsatz: Teil 1 baca skenario lalu isi 5 kolom formulir yang hilang, Teil 2 tulis pesan ±30 kata dengan 3 poin wajib, sapaan + penutup."},
+    {key:"sprechen",name:"Sprechen",idName:"Berbicara",mins:15,desc:"Desain baru: perkenalan + eja nama + nomor telepon, 2 tema tanya-jawab, lalu merumuskan permintaan dan bereaksi. Ucapkan keras-keras ya."}
   ];
   var simScores = { hoeren:null, lesen:null, schreiben:null, sprechen:null };
   if(window.__savedSimScores){
@@ -2942,7 +2952,7 @@
     if(key==="sprechen"){
       sim.steps = [];
       SIM_SPRECHEN.teil1.forEach(function(t,i){ sim.steps.push({type:"speak1", item:t, idx:i}); });
-      shuffleArr(SIM_SPRECHEN.teil2).slice(0,4).forEach(function(t){ sim.steps.push({type:"speak2", item:t, idx:SIM_SPRECHEN.teil2.indexOf(t)}); });
+      shuffleArr(SIM_SPRECHEN.teil2).slice(0,2).forEach(function(t, n){ sim.steps.push({type:"speak2", item:t, idx:SIM_SPRECHEN.teil2.indexOf(t), themaNo:n+1}); });
       shuffleArr(SIM_SPRECHEN.teil3).slice(0,4).forEach(function(t){ sim.steps.push({type:"speak3", item:t, idx:SIM_SPRECHEN.teil3.indexOf(t)}); });
     }
     $("simHome").hidden = true;
@@ -2995,29 +3005,33 @@
     var q = step.q;
     body.appendChild(labelEl(q.teil+" — Soal "+(sim.step+1)+" dari "+sim.steps.length));
     if(sim.key==="hoeren"){
+      var maxPlays = q.plays || 2;
       var row = document.createElement("div"); row.className = "audio-row";
       var plays = sim.plays[step.idx] || 0;
       var btn = document.createElement("button");
       btn.type = "button"; btn.className = "nav-btn accent";
-      btn.textContent = plays===0 ? "▶ Putar audio" : "▶ Putar lagi ("+plays+"/2)";
-      btn.disabled = plays >= 2;
+      btn.textContent = plays===0 ? "▶ Putar audio" : "▶ Putar lagi ("+plays+"/"+maxPlays+")";
+      btn.disabled = plays >= maxPlays;
+      if(plays >= maxPlays) btn.textContent = maxPlays===1 ? "Audio sudah diputar 1 kali" : "Audio sudah diputar 2 kali";
       btn.addEventListener("click", function(){
         var hn0 = String(step.idx + 1); if(hn0.length < 2) hn0 = "0" + hn0;
         if(playingSrc === "assets/audio/hoeren-" + hn0 + ".mp3" && voicePlayer && !voicePlayer.paused) return;
         sim.plays[step.idx] = (sim.plays[step.idx]||0) + 1;
         var n = sim.plays[step.idx];
-        btn.textContent = n >= 2 ? "Audio sudah diputar 2 kali" : "▶ Putar lagi ("+n+"/2)";
-        btn.disabled = n >= 2;
+        btn.textContent = n >= maxPlays ? (maxPlays===1 ? "Audio sudah diputar 1 kali" : "Audio sudah diputar 2 kali") : "▶ Putar lagi ("+n+"/"+maxPlays+")";
+        btn.disabled = n >= maxPlays;
         var hn = String(step.idx + 1); if(hn.length < 2) hn = "0" + hn;
         playVoice("assets/audio/hoeren-" + hn + ".mp3", null, function(){
           sim.plays[step.idx] = Math.max(0, (sim.plays[step.idx] || 1) - 1);
           var m = sim.plays[step.idx];
           btn.disabled = false;
-          btn.textContent = m === 0 ? "▶ Putar audio" : "▶ Putar lagi (" + m + "/2)";
+          btn.textContent = m === 0 ? "▶ Putar audio" : "▶ Putar lagi (" + m + "/"+maxPlays+")";
         });
       });
       var hint = document.createElement("span"); hint.className = "hint-line"; hint.style.margin = "0";
-      hint.textContent = "Dengarkan baik-baik. Di ujian asli audio diputar 2 kali.";
+      hint.textContent = maxPlays===1
+        ? "Pengumuman ini cuma diputar 1 kali, seperti ujian aslinya — dengarkan baik-baik ya, Schatz."
+        : "Dengarkan baik-baik. Audio ini boleh diputar 2 kali.";
       row.appendChild(btn); row.appendChild(hint);
       body.appendChild(row);
     } else {
@@ -3025,8 +3039,9 @@
       body.appendChild(t);
     }
     body.appendChild(textEl(q.q, "q-text sans"));
-    var box = document.createElement("div"); box.className = "options single-col";
-    var letters = ["a","b","c"];
+    var shortOpts = q.opts.length===2 && q.opts.every(function(o){ return o.length <= 14; });
+    var box = document.createElement("div"); box.className = "options " + (shortOpts ? "two-col" : "single-col");
+    var letters = (q.opts[0]==="Richtig" && q.opts[1]==="Falsch") ? ["R","F"] : ["a","b","c"];
     q.opts.forEach(function(opt, i){
       var b = document.createElement("button");
       b.type = "button"; b.className = "option";
@@ -3065,7 +3080,7 @@
       grid.appendChild(wrap);
     });
     body.appendChild(grid);
-    body.appendChild(textEl("Di ujian asli, formulir dinilai dari kelengkapan dan ketepatan datanya. Ejaan nama dan tanggal harus persis.", "hint-line"));
+    body.appendChild(textEl("Lima kolom ini nilainya maks 10. Baca skenarionya pelan-pelan — semua jawabannya ada di cerita, tinggal disimpulkan. Ejaan nama, tanggal, dan email harus tepat ya, Schatz.", "hint-line"));
     setNext("Lanjut ke Teil 2 →", true, advance);
   }
 
@@ -3169,22 +3184,30 @@
     setNext(isLast ? "Selesai →" : "Berikutnya →", true, advance);
   }
   function renderSpeak2(body, step, isLast){
-    body.appendChild(labelEl("Sprechen Teil 2 · Tanya-jawab dari kartu kata"));
+    body.appendChild(labelEl("Sprechen Teil 2 · Thema "+(step.themaNo||1)+" dari 2 — tanya lalu jawab"));
     var card = document.createElement("div"); card.className = "speak-card";
     var th = document.createElement("p"); th.className = "thema"; th.textContent = "Thema: "+step.item.thema;
     var w = document.createElement("p"); w.className = "word"; w.textContent = step.item.word;
     var wid = document.createElement("p"); wid.className = "word-id"; wid.textContent = step.item.wordId;
     card.appendChild(th); card.appendChild(w); card.appendChild(wid);
     body.appendChild(card);
-    body.appendChild(textEl(step.item.id+" Pertama buat pertanyaanmu sendiri dari kata di kartu, ucapkan. Lalu jawab pertanyaan contoh di contoh jawaban.", "sub"));
+    body.appendChild(textEl(step.item.id+" Di desain baru, dalam satu tema kamu bertanya lalu menjawab. Buat pertanyaanmu sendiri dari kata di kartu, ucapkan, lalu langsung jawab pertanyaan contohnya — satu rekaman saja.", "sub"));
     speakRecorder(body, "vn-sprechen-" + slugify(step.item.word));
     modelReveal(body, "Pertanyaan: "+step.item.ask+"\nJawaban: "+step.item.answer, "assets/audio/sprechen-t2-"+(step.idx+1)+".mp3");
-    setNext(isLast ? "Selesai →" : "Kartu berikutnya →", true, advance);
+    setNext(isLast ? "Selesai →" : "Thema berikutnya →", true, advance);
   }
   function renderSpeak3(body, step, isLast){
-    body.appendChild(labelEl("Sprechen Teil 3 · Meminta tolong dengan sopan"));
+    body.appendChild(labelEl("Sprechen Teil 3 · Merumuskan permintaan & bereaksi"));
+    var card3 = document.createElement("div"); card3.className = "speak-card";
+    var mk = document.createElement("p"); mk.className = "word"; mk.textContent = step.item.mark || "!";
+    var mkId = document.createElement("p"); mkId.className = "word-id";
+    mkId.textContent = step.item.mark==="?" ? "tanda ? = buat pertanyaan" : "tanda ! = buat permintaan sopan";
+    card3.appendChild(mk); card3.appendChild(mkId);
+    body.appendChild(card3);
     body.appendChild(textEl(step.item.situation, "q-text sans"));
-    body.appendChild(textEl("Ucapkan permintaanmu keras-keras. Pakai Entschuldigung dan bitte biar sopan.", "sub"));
+    body.appendChild(textEl(step.item.mark==="?"
+      ? "Ucapkan pertanyaanmu keras-keras, pakai Entschuldigung biar sopan. Lalu bereaksi juga seolah pasanganmu sudah menjawab, misalnya ucapkan terima kasih."
+      : "Ucapkan permintaanmu keras-keras. Pakai Entschuldigung dan bitte biar sopan, lalu bereaksi seolah pasanganmu membantu, misalnya ucapkan terima kasih.", "sub"));
     speakRecorder(body, "vn-sprechen-teil3");
     modelReveal(body, "Kamu: "+step.item.model+"\nPasangan: "+step.item.react, "assets/audio/sprechen-t3-"+(step.idx+1)+".mp3");
     setNext(isLast ? "Selesai →" : "Situasi berikutnya →", true, advance);
@@ -3230,7 +3253,7 @@
     return {score:Math.round(Math.min(15,total)*10)/10, parts:parts, words:n};
   }
   var SPEAK_KEYS = {
-    teil2:[["fruehstueck","fruehstuecke","brot","kaese","kaffee"],["wohnung","wohne","wohnen","klein","gemuetlich"],["wochenende","schlafe","freunde","treffe"],["beruf","arbeit","buero","wirtschaft","studiert"],["urlaub","meer","bali","fahre","reisen"],["winter","kalt","schneit","wetter"]],
+    teil2:[["fruehstueck","fruehstuecke","brot","kaese","kaffee"],["supermarkt","kaufen","kaufe","markt","obst"],["wohnung","wohne","wohnen","klein","gemuetlich"],["geschwister","eltern","einzelkind","familie"],["ferien","meer","schwimme","freunde","fahre"]],
     teil3:[["stift","vergessen","hast"],["rechnung","zahlen","moechten"],["verstehe","wiederholen","langsam","koennen"],["buch","leihen","brauche","wochenende"],["zug","berlin","wann","faehrt","gleis"],["fenster","schliessen","kalt","kannst"]]
   };
   function gradeSpeakStep(step, data){
@@ -3269,11 +3292,11 @@
         score = Math.min(1, found/11)*max;
         note = Math.min(found,11)+"/11 angka nomor telepon tertangkap";
       } else if(step.type==="speak2"){
-        max = 2;
-        var q = hasAny(norm,["was","wo","wie","wann","wohin","wer","welche"]);
+        max = 4;
+        var q = hasAny(norm,["was","wo","wie","wann","wohin","wer","welche","haben"]);
         var keys = SPEAK_KEYS.teil2[step.idx] || [];
         var kh = keys.filter(function(k){ return norm.indexOf(k)>-1; }).length;
-        score = (q?0.7:0) + Math.min(0.8, kh/2*0.8) + (wc>=7?0.5:(wc>=4?0.25:0));
+        score = (q?1.4:0) + Math.min(1.6, kh/2*1.6) + (wc>=10?1:(wc>=6?0.5:0));
         note = (q?"kata tanya ada":"kata tanya belum tertangkap")+", "+kh+" kata kunci nyambung, "+wc+" kata";
       } else if(step.type==="speak3"){
         max = 2;
@@ -3290,7 +3313,7 @@
   }
   function speakStepLabel(step){
     if(step.type==="speak1") return "Teil 1 · "+["Perkenalan diri","Eja nama keluarga","Nomor telepon"][step.idx];
-    if(step.type==="speak2") return "Teil 2 · Kartu "+step.item.word;
+    if(step.type==="speak2") return "Teil 2 · Thema "+step.item.thema+" ("+step.item.word+")";
     return "Teil 3 · "+step.item.situation;
   }
 
@@ -3330,7 +3353,7 @@
         fb.className = "feedback show " + (ok ? "ok" : "no");
         fb.style.marginTop = "10px";
         var b = document.createElement("b");
-        b.textContent = (ok ? "✓ " : "✗ ")+"Soal "+(i+1)+": "+q.q;
+        b.textContent = (ok ? "✓ Benar, Schatz ♥ — " : "✗ Belum benar, Schatz ♥ — ")+"Soal "+(i+1)+": "+q.q;
         var p = document.createElement("p");
         p.textContent = "Jawaban benar: "+q.opts[q.a]+". "+q.ex +
           (sim.key==="hoeren" ? "\nTranskrip audio: “"+q.audio+"”" : "");
@@ -3346,7 +3369,7 @@
       score = Math.round((formOk/SIM_SCHREIBEN.fields.length*10 + msgGrade.score)*10)/10;
       body.appendChild(labelEl("Schreiben selesai"));
       body.appendChild(textEl(fmtScore(score)+" / 25", "q-text"));
-      body.appendChild(textEl("Dinilai otomatis: formulir "+formOk+" dari "+SIM_SCHREIBEN.fields.length+" kolom tepat (maks 10), pesan "+fmtScore(msgGrade.score)+" dari 15. Rinciannya di bawah.", "sub"));
+      body.appendChild(textEl("Dinilai otomatis: formulir "+formOk+" dari "+SIM_SCHREIBEN.fields.length+" kolom yang hilang tepat (maks 10), pesan "+fmtScore(msgGrade.score)+" dari 15, total maks 25. Rinciannya di bawah, Schatz.", "sub"));
       msgGrade.parts.forEach(function(part){
         var fb2 = document.createElement("div");
         fb2.className = "feedback show " + (part.ok ? "ok" : "no");
