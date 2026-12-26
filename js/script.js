@@ -2016,10 +2016,23 @@
     } else { gambar.hidden = true; }
     highlightArticles(ft, c.de);
     ft.className = "de" + (mode==="kosakata" ? " word" : "");
-    $("backArti").textContent = c.id;
+    var isGrammatik = mode === "grammatik";
+    $("backTag").textContent = isGrammatik ? "Penjelasan" : "Artinya";
+    $("frontHint").textContent = isGrammatik
+      ? "Ketuk kartu untuk lihat penjelasan + cara bacanya"
+      : "Ketuk kartu untuk lihat arti + cara bacanya";
+    var backArti = $("backArti");
+    backArti.textContent = c.id;
+    backArti.className = "id-arti" + (isGrammatik ? " grammatik-topic" : "");
     $("backBaca").textContent = c.baca;
     var note = $("backNote");
     if(c.note){ note.textContent = c.note; note.hidden = false; } else { note.hidden = true; }
+    note.className = "note" + (isGrammatik ? " grammatik-note" : "");
+    /* Grammatik: penjelasan (note) langsung di bawah judul topik,
+       sebelum Cara baca. Mode lain: catatan tetap di bawah. */
+    var backMid = backArti.parentNode;
+    if(isGrammatik){ backMid.insertBefore(note, $("backBacaLabel")); }
+    else { backMid.appendChild(note); }
     $("frontBadge").className = "hafal-badge" + (isHafal ? " on" : "");
     $("backBadge").className = "hafal-badge" + (isHafal ? " on" : "");
     flipped = false;
