@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" id="themeColorMeta" content="#eef3fa" />
-<script src="js/theme.js?v=20261226-modellsatz1"></script>
+<script src="js/theme.js?v=20261226-penjelasan1"></script>
 <link rel="icon" href="data:," />
 <title>Flashcard Bahasa Jerman A1 + Simulasi Goethe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226-modellsatz1">
+<link rel="stylesheet" href="css/style.css?v=20261226-penjelasan1">
 </head>
 <body>
 <div class="skeleton-screen" id="skeletonScreen" role="status" aria-label="Memuat kartu belajar">
@@ -376,16 +376,16 @@
             <span class="hafal-badge" id="frontBadge">✓ Sudah hafal</span>
           </div>
           <div class="face-mid"><div class="kosakata-gambar" id="frontGambar" hidden aria-hidden="true"><span class="gambar-sparkle s1">✦</span><span class="gambar-sparkle s2">✦</span><span class="gambar-emoji">🧀</span><span class="gambar-pipi kiri"></span><span class="gambar-pipi kanan"></span></div><p class="de" id="frontText">Hallo! Ich heiße Sari.</p><button class="card-sound" id="btnCardListenFront" type="button" data-keep-label="1" aria-label="Dengar bunyi kartu ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span class="sound-idle">Dengar</span><span class="sound-playing">Bunyi…</span></button></div>
-          <div class="face-bottom">Ketuk kartu untuk lihat arti + cara bacanya</div>
+          <div class="face-bottom" id="frontHint">Ketuk kartu untuk lihat arti + cara bacanya</div>
         </div>
         <div class="face back">
           <div class="face-top">
-            <span class="tag">Artinya</span>
+            <span class="tag" id="backTag">Artinya</span>
             <span class="hafal-badge" id="backBadge">✓ Sudah hafal</span>
           </div>
           <div class="face-mid">
             <p class="id-arti" id="backArti">Halo! Nama saya Sari.</p>
-            <p class="baca-label">Cara baca</p>
+            <p class="baca-label" id="backBacaLabel">Cara baca</p>
             <span class="baca" id="backBaca">ha-lo ikh hai-se Sari</span><button class="card-sound" id="btnCardListenBack" type="button" data-keep-label="1" aria-label="Dengar bunyi kartu ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span class="sound-idle">Dengar</span><span class="sound-playing">Bunyi…</span></button>
             <p class="note" id="backNote" hidden></p>
           </div>
@@ -569,11 +569,11 @@
 <audio id="voicePlayer" preload="none" hidden></audio>
 
 <!-- Penanda ?v= di asset lokal: naikkan tiap edit JS/CSS supaya HP tidak memakai cache lama. -->
-<script src="js/lame.min.js?v=20261226-modellsatz1"></script>
-<script src="js/script.js?v=20261226-modellsatz1"></script>
+<script src="js/lame.min.js?v=20261226-penjelasan1"></script>
+<script src="js/script.js?v=20261226-penjelasan1"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="js/animation.js?v=20261226-modellsatz1"></script>
+<script src="js/animation.js?v=20261226-penjelasan1"></script>
 </body>
 </html>
