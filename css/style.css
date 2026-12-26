@@ -186,6 +186,10 @@
   .baca-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
   .baca{display:inline-block;align-self:flex-start;background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:9px 14px;font-size:16.5px;font-weight:700}
   .note{margin:14px 0 0;color:var(--muted);font-size:14px;line-height:1.55;white-space:pre-line}
+  /* Grammatik: judul topik lebih kecil, penjelasan asli naik ke atas
+     sebelum Cara baca (bukan catatan kecil di paling bawah). */
+  .id-arti.grammatik-topic{font-size:clamp(18px,4.6vw,24px);margin:0 0 10px}
+  .note.grammatik-note{color:var(--ink);font-size:15.5px;margin:0 0 16px}
   .face-bottom{position:relative;z-index:1;font-size:13px;font-weight:600}
   .front .face-bottom{color:rgba(238,244,253,.76)}
   .back .face-bottom{color:var(--muted)}
