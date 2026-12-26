@@ -1,4 +1,4 @@
-/* Flashcard Bahasa Jerman A1 — logika aplikasi: data 300 kartu, reading teks panjang, kuis, tulis, artikel, simulasi Goethe, progres localStorage. */
+/* Flashcard Bahasa Jerman A1 — logika aplikasi: data 324 kartu, reading teks panjang, kuis, tulis, artikel, simulasi Goethe, progres localStorage. */
 (function(){
   "use strict";
 
@@ -351,7 +351,35 @@
     {bab:10,de:"weil ich krank bin",id:"weil = karena (kata kerja ke akhir)",baca:"vail ikh krank bin",note:"Ich bleibe zu Hause, weil ich krank bin.\nDi anak kalimat weil, kata kerja pindah paling akhir."},
     {bab:10,de:"und · aber · oder · denn",id:"Kata sambung dasar",baca:"unt, a-ber, o-der, den",note:"und = dan · aber = tetapi · oder = atau · denn = karena\nUrutan kata tidak berubah: Ich lerne Deutsch, denn ich will reisen."},
     {bab:1,de:"Entschuldigung! · Tut mir leid.",id:"Frasa sopan wajib A1",baca:"ent-shul-di-gung, tut mir lait",note:"Entschuldigung = permisi/maaf\nTut mir leid = maaf ya\nKein Problem! = tidak masalah\nVielen Dank! = terima kasih banyak"},
-    {bab:6,de:"Sehr geehrte Damen und Herren,",id:"Sapaan surat/email resmi",baca:"zer ge-er-te da-men unt he-ren",note:"Pembuka resmi: Sehr geehrte Frau … / Sehr geehrter Herr …\nPenutup: Mit freundlichen Grüßen\nUntuk teman: Liebe … / Lieber … + Viele Grüße"}
+    {bab:6,de:"Sehr geehrte Damen und Herren,",id:"Sapaan surat/email resmi",baca:"zer ge-er-te da-men unt he-ren",note:"Pembuka resmi: Sehr geehrte Frau … / Sehr geehrter Herr …\nPenutup: Mit freundlichen Grüßen\nUntuk teman: Liebe … / Lieber … + Viele Grüße"},
+    /* 24 kartu tambahan (indeks 37–60): ditambah di akhir array supaya
+       nomor audio & tanda hafal kartu lama tidak bergeser. Tampilan
+       Grammatik diurutkan per bab lewat defaultOrder(). Tiap kartu
+       punya latihan gaya Goethe A1 orisinal (bukan soal resmi). */
+    {bab:1,de:"ich · du · er · sie · es · wir · ihr · sie · Sie",id:"Kata ganti orang (Personalpronomen)",baca:"ikh, du, er, zi, es, vir, ir, zi, zi",note:"ich = saya · du = kamu · er = dia (laki-laki)\nsie = dia (perempuan) · es = dia/itu (netral)\nwir = kami/kita · ihr = kalian · sie = mereka · Sie = Anda\nKata kerja ikut orangnya: ich lerne, du lernst, wir lernen.",latihan:{text:"— Hallo, ich bin Lena. Und wer bist du?\n— Ich bin Marco. Er ist mein Bruder, er heißt Tom.",q:"Siapa yang bernama Tom?",opts:["Lena","Marco","Saudara laki-laki Marco"],a:2,ex:"“Er ist mein Bruder, er heißt Tom” artinya “Dia saudara laki-lakiku, namanya Tom”. er = dia laki-laki, jadi yang bernama Tom itu saudaranya Marco."}},
+    {bab:1,de:"die Bücher · die Kinder · die Frauen",id:"Bentuk jamak kata benda (Plural)",baca:"di by-kher, di kin-der, di frau-en",note:"Artikel jamak selalu die, apa pun artikel tunggalnya.\nAkhirannya macam-macam, hafalkan bareng katanya:\ndas Buch → die Bücher · das Kind → die Kinder\ndie Frau → die Frauen · der Tisch → die Tische\ndas Auto → die Autos · der Apfel → die Äpfel",latihan:{text:"ANGEBOT IM BUCHLADEN:\nZwei Bücher nur 10 Euro!\nKinder zahlen die Hälfte.",q:"Berapa harga dua buku?",opts:["5 Euro","10 Euro","20 Euro"],a:1,ex:"“Zwei Bücher nur 10 Euro” = dua buku hanya 10 Euro. Bücher adalah jamak dari das Buch, Kinder jamak dari das Kind."}},
+    {bab:3,de:"mein · dein · sein · ihr · unser · euer · Ihr",id:"Kata milik lengkap (Possessiv)",baca:"main, dain, zain, ir, un-zer, oi-er, ir",note:"mein = milik saya · dein = milikmu · sein = milik dia (lk)\nihr = milik dia (pr) / milik mereka · unser = milik kami/kita\neuer = milik kalian · Ihr = milik Anda\nAkhirannya ikut kata bendanya: mein Vater, meine Mutter,\nmeinen Vater (objek). euer berubah jadi eure: eure Wohnung.",latihan:{text:"Hallo Mama und Papa,\nunser Zug kommt um 18 Uhr an. Ist euer Auto kaputt? Wir nehmen dann den Bus.\nLiebe Grüße, Anna",q:"Kereta siapa yang datang jam 18.00?",opts:["Anna dan rombongannya","Mama dan Papa","Sopir bus"],a:0,ex:"“unser Zug” = kereta kami/kita, jadi keretanya Anna dan rombongannya. euer Auto = mobil kalian (Mama dan Papa)."}},
+    {bab:5,de:"mich · dich · ihn · sie · es · uns · euch",id:"Kata ganti objek (Pronomen Akkusativ)",baca:"mikh, dikh, in, zi, es, uns, oikh",note:"Dipakai kalau orangnya jadi objek kalimat:\nich → mich (saya) · du → dich (kamu) · er → ihn (dia lk)\nsie → sie (dia pr) · es → es · wir → uns · ihr → euch\nIch sehe dich. Kennst du ihn? Sie kauft es.",latihan:{text:"— Kennst du den Mann dort?\n— Ja, ich kenne ihn. Er arbeitet im Café.",q:"Kata “ihn” merujuk ke siapa?",opts:["Laki-laki itu","Kafe","Orang yang bertanya"],a:0,ex:"“den Mann” (laki-laki itu) jadi objek, jadi kata gantinya ihn. ich kenne ihn = saya kenal dia (laki-laki)."}},
+    {bab:6,de:"mir · dir · ihm · ihr · uns · euch · Ihnen",id:"Kata ganti penerima (Pronomen Dativ)",baca:"mir, dir, im, ir, uns, oikh, i-nen",note:"Untuk “kepada/untuk siapa”:\nich → mir · du → dir · er/es → ihm · sie → ihr\nwir → uns · ihr → euch · Sie → Ihnen\nKannst du mir helfen? Ich gebe dir das Buch.\nWie geht es Ihnen? = Apa kabar Anda?",latihan:{text:"Hallo Herr Braun,\nich schicke Ihnen heute die Rechnung. Können Sie mir bitte antworten?\nViele Grüße, Frau Klein",q:"Siapa yang diminta membalas pesan itu?",opts:["Herr Braun","Frau Klein","Rekeningnya"],a:0,ex:"Ihnen = kepada Anda (Herr Braun), mir = kepada saya (Frau Klein). Jadi Frau Klein minta Herr Braun membalas."}},
+    {bab:5,de:"Doch! = Iya, justru iya!",id:"Menjawab pertanyaan negatif dengan doch",baca:"dokh",note:"Kalau pertanyaannya negatif tapi jawabanmu iya, pakai doch, bukan ja.\n— Möchtest du keinen Kaffee? — Doch, gern!\n— Bist du nicht müde? — Doch, ich bin müde.\nKalau memang tidak: Nein, danke.",latihan:{text:"— Du trinkst keinen Tee, oder?\n— Doch, ich trinke gern Tee. Nur heute nicht.",q:"Apakah dia suka minum teh?",opts:["Ya, dia suka teh","Dia tidak pernah minum teh","Dia hanya minum teh hari ini"],a:0,ex:"Pertanyaannya negatif (“keinen Tee”), jawabannya doch = justru iya. Dia suka teh, hanya hari ini saja tidak."}},
+    {bab:2,de:"der erste · der zweite · der dritte Mai",id:"Angka urutan & tanggal (Ordinalzahlen)",baca:"der er-ste, der tsvai-te, der dri-te mai",note:"1–19 akhirannya -te: der vierte, der fünfte …\n20 ke atas akhirannya -ste: der zwanzigste, der dreißigste.\nPengecualian: erste (1), dritte (3), siebte (7), achte (8).\nTanggal pakai am: Mein Geburtstag ist am dritten Mai.",latihan:{text:"INFORMATION:\nDer Deutschkurs beginnt am zweiten September.\nDer erste Termin ist um 9 Uhr im Raum 12.",q:"Kursus bahasa Jermannya mulai tanggal berapa?",opts:["1 September","2 September","9 September"],a:1,ex:"“am zweiten September” = tanggal 2 September. erste di kalimat berikutnya untuk pertemuan pertama, bukan tanggal mulai."}},
+    {bab:2,de:"hundert · tausend · zweitausend",id:"Angka ratusan & ribuan",baca:"hun-dert, tau-zent, tsvai-tau-zent",note:"100 = (ein)hundert · 200 = zweihundert\n250 = zweihundertfünfzig · 1.000 = (ein)tausend\n5.000 = fünftausend · tahun 2026 = zweitausendsechsundzwanzig\nDas Auto kostet fünftausend Euro.",latihan:{text:"ZU VERKAUFEN:\nFahrrad, fast neu und sehr gut!\nNur dreihundert Euro. Telefon: 0171 555 203",q:"Berapa harga sepedanya?",opts:["30 Euro","300 Euro","3.000 Euro"],a:1,ex:"dreihundert = tiga ratus, jadi harganya 300 Euro. hundert = ratus, tausend = ribu."}},
+    {bab:4,de:"immer · oft · manchmal · nie",id:"Seberapa sering (Häufigkeit)",baca:"i-mer, oft, mankh-mal, ni",note:"immer = selalu · oft = sering · manchmal = kadang-kadang\nselten = jarang · nie = tidak pernah\nPosisinya sesudah kata kerja:\nIch stehe immer um 6 Uhr auf. Er kommt nie zu spät.",latihan:{text:"Hallo Sara,\nich gehe oft ins Kino, aber meine Schwester geht nie ins Kino. Sie liest lieber zu Hause.\nBis bald, Mia",q:"Siapa yang tidak pernah pergi ke bioskop?",opts:["Mia","Saudara perempuan Mia","Sara"],a:1,ex:"“meine Schwester geht nie ins Kino” = saudara perempuanku tidak pernah ke bioskop. Mia sendiri oft = sering."}},
+    {bab:5,de:"ein Kilo Äpfel · eine Flasche Wasser",id:"Satuan & jumlah (Mengen)",baca:"ain ki-lo ep-fel, ai-ne fla-she va-ser",note:"ein Kilo Äpfel = sekilo apel · ein Liter Milch = seliter susu\neine Flasche Wasser = sebotol air · ein Stück Kuchen = sepotong kue\neine Tasse Kaffee = secangkir kopi\nSesudah satuan, bendanya tanpa artikel. viel = banyak,\nwenig = sedikit, ein bisschen = sedikit saja.",latihan:{text:"— Guten Tag! Was möchten Sie?\n— Ein Kilo Tomaten und eine Flasche Milch, bitte.",q:"Berapa banyak tomat yang dibeli?",opts:["Sekilo","Sebotol","Seliter"],a:0,ex:"“ein Kilo Tomaten” = sekilo tomat. Yang sebotol itu susunya: eine Flasche Milch."}},
+    {bab:7,de:"Es gibt einen Park in der Nähe.",id:"Ada … (es gibt + Akkusativ)",baca:"es gipt ai-nen park in der ne-e",note:"es gibt = ada. Sesudahnya Akkusativ:\nes gibt einen Park (der), eine Schule (die), ein Café (das),\nviele Geschäfte (jamak).\nBertanya: Gibt es hier eine Apotheke?",latihan:{text:"Unser Viertel:\nHier gibt es eine Bäckerei, einen Supermarkt und viele kleine Cafés. Ein Park ist auch in der Nähe.",q:"Apa saja yang ada di lingkungan itu?",opts:["Toko roti, supermarket, dan kafe-kafe kecil","Hanya taman","Apotek dan sekolah"],a:0,ex:"“es gibt eine Bäckerei, einen Supermarkt und viele kleine Cafés” = ada toko roti, supermarket, dan banyak kafe kecil."}},
+    {bab:10,de:"für dich · ohne Zucker · durch die Stadt",id:"Preposisi Akkusativ: für, ohne, durch, gegen, um",baca:"fyr dikh, o-ne tsu-ker, durkh di shtat",note:"für, ohne, durch, gegen, um selalu diikuti Akkusativ.\nDas Geschenk ist für dich. Kaffee ohne Zucker, bitte.\nWir gehen durch den Park. Um 8 Uhr = jam 8,\num die Ecke = di tikungan sana.",latihan:{text:"Hallo Schatz,\ndas Buch ist für dich. Ich komme um sieben Uhr und bringe es mit.\nBis gleich!",q:"Buku itu untuk siapa?",opts:["Pengirim pesan","Penerima pesan","Teman pengirim"],a:1,ex:"“für dich” = untukmu, jadi bukunya untuk penerima pesan. um sieben Uhr = jam tujuh."}},
+    {bab:10,de:"aus Berlin · seit einem Jahr · von meiner Mutter",id:"Preposisi Dativ: aus, bei, mit, nach, seit, von, zu",baca:"aus ber-lin, zait ai-nem yar, fon mai-ner mu-ter",note:"aus, bei, mit, nach, seit, von, zu selalu diikuti Dativ.\nIch komme aus Indonesien. Seit einem Jahr lerne ich Deutsch.\nDas Geschenk ist von meiner Mutter. Nach dem Essen schlafe ich.",latihan:{text:"— Woher kommen Sie?\n— Ich komme aus der Türkei, aber ich wohne seit zwei Jahren in Köln.",q:"Sudah berapa lama dia tinggal di Köln?",opts:["Dua tahun","Sejak lahir","Dua bulan"],a:0,ex:"“seit zwei Jahren” = sejak dua tahun lalu, jadi sudah dua tahun tinggal di Köln. aus der Türkei = berasal dari Turki."}},
+    {bab:7,de:"Das Buch liegt auf dem Tisch.",id:"Terletak vs meletakkan: liegen / legen",baca:"das bukh likt auf dem tish",note:"liegen = terletak (di mana? → Dativ): Das Buch liegt auf dem Tisch.\nlegen = meletakkan (ke mana? → Akkusativ):\nIch lege das Buch auf den Tisch.\nPasangan lain: stehen/stellen (berdiri/menaruh tegak),\nsitzen/setzen (duduk/mendudukkan), hängen (menggantung).",latihan:{text:"Hallo Lena,\ndeine Schlüssel liegen auf dem Küchentisch. Ich lege sie morgen in deine Tasche.\nLiebe Grüße, Papa",q:"Sekarang kuncinya ada di mana?",opts:["Di meja dapur","Di dalam tas Lena","Di saku Papa"],a:0,ex:"“liegen auf dem Küchentisch” = terletak di meja dapur. Besok baru diletakkan ke tas: Ich lege sie in deine Tasche."}},
+    {bab:3,de:"Ich weiß das. · Ich kenne ihn.",id:"wissen vs kennen",baca:"ikh vais das, ikh ke-ne in",note:"wissen = tahu fakta/info: Ich weiß nicht, wo er wohnt.\nkennen = kenal orang/tempat/benda: Kennst du Berlin?\nich weiß, du weißt, er weiß · ich kenne, du kennst, er kennt\nOrang selalu pakai kennen, bukan wissen.",latihan:{text:"— Kennst du Frau Sommer?\n— Ja, ich kenne sie gut. Aber ich weiß nicht, wo sie jetzt arbeitet.",q:"Apa yang tidak diketahui orang itu?",opts:["Di mana Frau Sommer bekerja sekarang","Siapa Frau Sommer","Nama Frau Sommer"],a:0,ex:"Dia kenal Frau Sommer (ich kenne sie), tapi tidak tahu fakta tempat kerjanya sekarang (ich weiß nicht, wo …)."}},
+    {bab:6,de:"Hier darf man nicht rauchen.",id:"man = orang pada umumnya",baca:"hir darf man nikht rau-khen",note:"man dipakai untuk aturan/kebiasaan umum, seperti “orang/kita”\ntanpa menyebut siapa. Kata kerjanya bentuk er/sie:\nMan kann hier gut essen. In Deutschland sagt man “Guten Tag”.\nHier darf man nicht parken.",latihan:{text:"SCHILD IM PARK:\nHier darf man keine Hunde mitbringen.\nVielen Dank für Ihr Verständnis!",q:"Apa yang dilarang di taman itu?",opts:["Membawa anjing","Duduk di taman","Makan di taman"],a:0,ex:"“Hier darf man keine Hunde mitbringen” = di sini orang tidak boleh membawa anjing. man = orang pada umumnya."}},
+    {bab:10,de:"gelernt · gemacht · getrunken · gefahren",id:"Pola Partizip II (kata kerja masa lalu)",baca:"ge-lernt, ge-makht, ge-trung-ken, ge-fa-ren",note:"Kata kerja biasa: ge- + batang + -t → gelernt, gemacht, gekauft.\nKata kerja kuat: ge- + batang berubah + -en →\ngetrunken, gefahren, gesehen, geschrieben.\nTanpa ge-: studiert (-ieren), verstanden, bekommen.\nKata kerja pisah: aufgestanden, eingekauft.",latihan:{text:"Hallo Ben,\ngestern habe ich lange gearbeitet und danach einen Film gesehen. Heute bin ich müde.\nBis morgen, Clara",q:"Apa yang dilakukan Clara sesudah bekerja kemarin?",opts:["Menonton film","Belajar bahasa Jerman","Tidur siang"],a:0,ex:"“danach einen Film gesehen” = setelah itu menonton film. gesehen adalah Partizip II dari sehen."}},
+    {bab:10,de:"Ich war krank. · Ich hatte keine Zeit.",id:"Masa lalu sein & haben: war / hatte",baca:"ikh var krank, ikh ha-te kai-ne tsait",note:"war = masa lalu sein (adalah/berada), hatte = masa lalu haben (punya).\nich war, du warst, er war, wir waren\nich hatte, du hattest, er hatte, wir hatten\nGestern war ich zu Hause. Wir hatten viel Spaß.",latihan:{text:"Hallo Tim,\ngestern war ich krank und hatte Fieber. Heute geht es mir besser. Wir sehen uns morgen!\nLiebe Grüße, Nina",q:"Kemarin Nina kenapa?",opts:["Sakit dan demam","Bekerja sampai malam","Pergi liburan"],a:0,ex:"“gestern war ich krank und hatte Fieber” = kemarin saya sakit dan demam. war dari sein, hatte dari haben."}},
+    {bab:6,de:"Darf ich hier sitzen? · Du sollst mehr schlafen.",id:"dürfen (boleh) & sollen (seharusnya)",baca:"darf ikh hir zi-tsen, du zolst mer shla-fen",note:"dürfen = boleh/izin: Darf ich hier sitzen? Hier darf man nicht parken.\nsollen = seharusnya (saran/perintah dari orang lain):\nDer Arzt sagt, ich soll viel Wasser trinken.\nich darf, du darfst · ich soll, du sollst",latihan:{text:"Liebe Schüler,\nihr sollt morgen eure Bücher mitbringen. Im Klassenzimmer dürft ihr nicht essen.\nEure Lehrerin",q:"Apa yang harus dibawa murid-murid besok?",opts:["Buku mereka","Makanan","Tas baru"],a:0,ex:"“ihr sollt morgen eure Bücher mitbringen” = kalian harus membawa buku kalian besok. dürft … nicht essen = tidak boleh makan di kelas."}},
+    {bab:8,de:"Ich trinke gern Kaffee, lieber Tee.",id:"Suka, lebih suka, paling suka: gern / lieber / am liebsten",baca:"ikh tring-ke gern ka-fe, li-ber te",note:"gern = suka melakukan, lieber = lebih suka,\nam liebsten = paling suka.\nIch spiele gern Fußball. Ich trinke lieber Tee.\nAm liebsten höre ich Musik.",latihan:{text:"— Spielst du gern Tennis?\n— Ja, aber am liebsten schwimme ich. Und du?",q:"Olahraga apa yang paling dia sukai?",opts:["Tenis","Renang","Sepak bola"],a:1,ex:"“am liebsten schwimme ich” = yang paling saya sukai adalah berenang. Tenis dia suka, tapi renang nomor satu."}},
+    {bab:5,de:"Möchtest du etwas trinken? — Nein, nichts.",id:"etwas (sesuatu) & nichts (tidak ada apa-apa)",baca:"moekh-test du et-vas tring-ken, nain, nikhts",note:"etwas = sesuatu: Ich brauche etwas Zeit. Möchtest du etwas essen?\nnichts = tidak ada apa-apa: Er sagt nichts. Ich habe nichts gekauft.\nHati-hati: nicht = tidak (menolak kalimat),\nnichts = tidak ada apa-apa (bendanya yang kosong).",latihan:{text:"— Guten Tag, kann ich Ihnen helfen?\n— Danke, ich suche nur etwas für meine Mutter.",q:"Pelanggan itu mencari apa?",opts:["Sesuatu untuk ibunya","Tidak mencari apa-apa","Sesuatu untuk dirinya sendiri"],a:0,ex:"“ich suche nur etwas für meine Mutter” = saya hanya mencari sesuatu untuk ibu saya. etwas = sesuatu."}},
+    {bab:9,de:"der rote Mantel · die rote Hose · das rote Kleid",id:"Kata sifat sesudah der/die/das",baca:"der ro-te man-tel, di ro-te ho-ze, das ro-te klait",note:"Sesudah der/die/das, kata sifat subjek akhirannya -e:\nder rote Mantel, die rote Hose, das rote Kleid.\nJamak akhirannya -en: die roten Schuhe.\nObjek laki-laki juga -en: Ich kaufe den roten Mantel.\nBandingkan sesudah ein: ein roter Mantel, ein rotes Kleid.",latihan:{text:"ANGEBOT:\nDer blaue Mantel kostet nur 40 Euro.\nDie blaue Hose kostet 25 Euro.",q:"Berapa harga mantel birunya?",opts:["25 Euro","40 Euro","65 Euro"],a:1,ex:"“Der blaue Mantel kostet nur 40 Euro” = mantel biru harganya hanya 40 Euro. Yang 25 Euro itu celananya."}},
+    {bab:5,de:"Dieser Apfel ist süß. · Diese Hose ist schön.",id:"Menunjuk yang ini: dieser / diese / dieses",baca:"di-zer ap-fel ist zys, di-ze ho-ze ist shoen",note:"dieser + der · diese + die/jamak · dieses + das = ini (yang ini).\nDieser Apfel ist süß. Diese Hose ist schön. Dieses Buch ist neu.\nObjek laki-laki berubah: Ich möchte diesen Apfel.\nDiese Schuhe sind neu.",latihan:{text:"— Diese Schuhe sind schön, aber sie sind zu klein. Haben Sie sie größer?\n— Ja, natürlich. Hier, bitte.",q:"Apa masalah sepatu itu?",opts:["Terlalu kecil","Terlalu besar","Terlalu mahal"],a:0,ex:"“sie sind zu klein” = sepatunya terlalu kecil, makanya dia minta yang lebih besar (größer). Diese Schuhe = sepatu ini."}},
+    {bab:7,de:"Ich bin zu Hause. · Ich gehe nach Hause.",id:"Di rumah vs pulang: zu Hause / nach Hause",baca:"ikh bin tsu hau-ze, ikh ge-e nakh hau-ze",note:"zu Hause = di rumah (posisi): Ich bin zu Hause. Ich bleibe zu Hause.\nnach Hause = ke rumah/pulang (arah): Ich gehe nach Hause.\nVon zu Hause arbeite ich oft. Jangan tertukar ya, Schatz!",latihan:{text:"Hallo Liebling,\nich bin schon zu Hause. Kommst du auch bald nach Hause? Das Essen ist fertig.\nKuss!",q:"Di mana pengirim pesan sekarang?",opts:["Di rumah","Dalam perjalanan pulang","Di kantor"],a:0,ex:"“ich bin schon zu Hause” = saya sudah di rumah. nach Hause untuk yang masih mau pulang: Kommst du auch bald nach Hause?"}}
   ];
 
   /* ================= READING =================
@@ -568,8 +596,19 @@
   var filter = "semua";
   var babFilter = 0;
   var order = {}, pos = {}, hafal = {};
+  /* Urutan awal tampilan: Grammatik urut per bab (bab 1 dulu, dst),
+     deck lain urut seperti datanya. Ini cuma urutan tampil — indeks
+     data tidak berubah, jadi nomor audio & tanda hafal kartu lama
+     tetap menunjuk kartu yang sama. */
+  function defaultOrder(k){
+    var idx = DECKS[k].map(function(_,i){return i;});
+    if(k === "grammatik"){
+      idx.sort(function(a,b){ return (DECKS[k][a].bab - DECKS[k][b].bab) || (a - b); });
+    }
+    return idx;
+  }
   Object.keys(DECKS).forEach(function(k){
-    order[k] = DECKS[k].map(function(_,i){return i;});
+    order[k] = defaultOrder(k);
     pos[k] = 0; hafal[k] = {};
   });
 
@@ -1818,6 +1857,98 @@
     $("btnVerbGuide").setAttribute("aria-expanded", guideOpen.verb ? "true" : "false");
     $("btnArtikelGuide").setAttribute("aria-expanded", guideOpen.artikel ? "true" : "false");
   }
+
+  /* ===== Latihan gaya Goethe A1 di bawah kartu Grammatik baru =====
+     Teks pendek orisinal (dialog/pesan/formulir/pengumuman/iklan/
+     papan tanda) + satu isian 3 pilihan, dinilai langsung pas
+     diklik. Benar = pink tulisan navy label ✓ Benar + pujian
+     romantis; salah = navy tulisan cream label ✕ Salah +
+     penjelasan. Tombol pilihannya diam total (lihat CSS
+     .latihan-opt). Kotaknya dibangun ulang tiap renderDeck, jadi
+     jawaban otomatis ke-reset pas ganti kartu/mode/bab/saringan. */
+  var LATIHAN_PRAISE = [
+    "Richtig, mein Schatz! ♥",
+    "Betul, Liebling! 💙",
+    "Ja, genau, sweetheart! ♥",
+    "Wunderbar, Schatz! 💙",
+    "Sehr gut, mein Herz! ♥"
+  ];
+  function renderLatihan(c){
+    var box = $("latihanBox");
+    if(!box) return;
+    box.innerHTML = "";
+    if(!c || !c.latihan){ box.hidden = true; return; }
+    var L = c.latihan;
+    box.hidden = false;
+    var h = document.createElement("h2");
+    h.textContent = "Latihan gaya Goethe A1 ♥";
+    box.appendChild(h);
+    var sub = document.createElement("p");
+    sub.className = "sub";
+    sub.textContent = "Baca teks pendeknya pelan-pelan, lalu jawab satu pertanyaannya, Schatz. Langsung dinilai di sini.";
+    box.appendChild(sub);
+    var text = document.createElement("div");
+    text.className = "latihan-text";
+    text.textContent = L.text;
+    box.appendChild(text);
+    var q = document.createElement("p");
+    q.className = "latihan-q";
+    q.textContent = L.q;
+    box.appendChild(q);
+    var opts = document.createElement("div");
+    opts.className = "options latihan-options";
+    box.appendChild(opts);
+    var fb = document.createElement("div");
+    fb.className = "feedback romantic latihan-feedback";
+    fb.setAttribute("role", "status");
+    fb.setAttribute("aria-live", "polite");
+    box.appendChild(fb);
+    var btns = [];
+    L.opts.forEach(function(opt, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "option latihan-opt";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = "ABC".charAt(i);
+      b.appendChild(letter);
+      var label = document.createElement("span");
+      label.textContent = opt;
+      b.appendChild(label);
+      b.addEventListener("click", function(){
+        var correct = (i === L.a);
+        btns.forEach(function(x, j){
+          x.disabled = true;
+          if(j === L.a) x.classList.add("correct", "romantic");
+          else if(j === i) x.classList.add("wrong", "romantic-wrong");
+          else x.classList.add("dim");
+        });
+        fb.className = "feedback show romantic latihan-feedback " + (correct ? "ok" : "romantic-no");
+        fb.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = correct
+          ? LATIHAN_PRAISE[Math.floor(Math.random() * LATIHAN_PRAISE.length)]
+          : "Belum benar, Schatz ♥";
+        fb.appendChild(head);
+        var body = document.createElement("span");
+        body.className = "love-body";
+        body.textContent = L.ex;
+        fb.appendChild(body);
+        if(!correct){
+          var sol = document.createElement("span");
+          sol.className = "love-solution";
+          var solLabel = document.createElement("span");
+          solLabel.className = "solution-label";
+          solLabel.textContent = "Jawaban benar: ";
+          sol.appendChild(solLabel);
+          sol.appendChild(document.createTextNode(L.opts[L.a]));
+          fb.appendChild(sol);
+        }
+      });
+      btns.push(b);
+      opts.appendChild(b);
+    });
+  }
   function renderDeck(){
     lastDeckMode = mode;
     syncGuides();
@@ -1837,6 +1968,7 @@
     $("dots").hidden = !has;
     $("vnBox").hidden = !has;
     if(!has){
+      renderLatihan(null);
       clearDeckRecorder();
       $("counter").innerHTML = "Kartu 0 <span>dari 0</span>";
       $("progressBar").style.width = "0%";
@@ -1904,6 +2036,7 @@
       });
     }
     ensureDeckRecorder(c, idx);
+    renderLatihan(c);
     saveProgress();
   }
   function flip(){ flipped = !flipped; cardEl.classList.toggle("flipped", flipped); }
@@ -1953,7 +2086,7 @@
     deckFeedback(this, "Sudah diacak \u2665 urutan kartunya baru.");
   });
   $("btnOrder").addEventListener("click", function(){
-    order[mode] = DECKS[mode].map(function(_,i){return i;});
+    order[mode] = defaultOrder(mode);
     pos[mode] = 0; renderDeck();
     deckFeedback(this, "Urutan dikembalikan seperti semula \u2665");
   });
